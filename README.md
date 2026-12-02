@@ -40,9 +40,9 @@ The static site builds into `dist/`. The default site URL is `http://localhost:4
 
 ## GitHub Pages preview
 
-The repository's [deployment workflow](.github/workflows/deploy.yml) builds the Markdown site for `https://SoWiEee.github.io/Blog/`. It runs when you select **Actions → Deploy to GitHub Pages → Run workflow**. The workflow uses Node.js 24 and pnpm 10.12.4 and deploys the generated `dist/` directory.
+The repository's [deployment workflow](.github/workflows/deploy.yml) builds the Markdown site for `https://SoWiEee.github.io/Blog/`. It runs automatically on every push to `main`; you can also start it manually from **Actions → Deploy to GitHub Pages → Run workflow**. The workflow uses Node.js 24 and pnpm 10.12.4 and deploys the generated `dist/` directory.
 
-In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. Commit and push the site files and the workflow to `main`, then run the workflow from **Actions**. Once the deployment succeeds, visit [SoWiEee.github.io/Blog](https://SoWiEee.github.io/Blog/).
+In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. Push the site files and workflow to `main` to deploy automatically, or start a deployment manually from **Actions**. Once the deployment succeeds, visit [SoWiEee.github.io/Blog](https://SoWiEee.github.io/Blog/).
 
 The workflow reads the site's origin and base path from GitHub Pages, so a repository name or domain change does not require editing deployment variables. The local draft archive under `src/drafts/` is ignored by Git.
 
