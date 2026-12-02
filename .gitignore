@@ -26,7 +26,5 @@ pnpm-debug.log*
 # local agent configuration
 /.claude/
 
-# generated content
-/.noblog/
-/src/pages/posts/*.md
-/src/pages/posts/subpages/*.md
+# local draft archive
+/src/drafts/

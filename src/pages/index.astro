@@ -1,12 +1,118 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { Content as Selfie } from "#/selfie.md";
+import { frontmatter as profile } from "#/selfie.md";
+import ThemeToggle from "$lib/components/site/theme-toggle.svelte";
+import Head from "@/layouts/Head.astro";
+import { getPostSummaries } from "@/lib/posts";
+import { urlFromBase } from "@/lib/server-utils";
+import "@/styles/self-esteem-home.css";
 
-const pageTitle = "About";
+const url = (path: string) => urlFromBase(import.meta.env.BASE_URL, path);
+const navigation = [
+  { label: "Home", href: url("/") },
+  { label: "About", href: url("about") },
+  { label: "Blogs", href: url("blog") },
+  { label: "Archive", href: url("archive") },
+  { label: "Search", href: url("tags") },
+];
+const posts = getPostSummaries();
+const [pinned, ...remaining] = posts;
+const featured = remaining.slice(0, 2);
+const cover = pinned?.url === url("posts/rainy-morning-notes")
+  ? url("images/home-rain-cover.webp")
+  : undefined;
+
+const formatDate = (date: string) => {
+  const plain = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  return plain ? [plain[3], plain[2], plain[1]].join(".") : date;
+};
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-  <article class="prose">
-    <Selfie />
-  </article>
-</BaseLayout>
+<!doctype html>
+<html lang="zh-Hant">
+  <Head description="noblog 的最新文章與閱讀筆記。" />
+  <body id="page-top" class="magazine-page">
+    <a class="skip-link" href="#content">跳至主要內容</a>
+    <div class="magazine">
+      <nav class="blog-part is-menu" aria-label="主選單" lang="en">
+        {
+          navigation.map(({ label, href }) => (
+            <a class="blog-menu" href={href} aria-current={label === "Home" ? "page" : undefined}>{label}</a>
+          ))
+        }
+        <div class="mention">
+          <a href={url("about")} class="blog-menu mention-link">@{profile.author}</a>
+          <ThemeToggle client:load />
+        </div>
+        <a href={url("rss.xml")} class="blog-menu subscribe">Subscribe</a>
+      </nav>
+
+      <main class="blog-header-container" id="content" tabindex="-1">
+        <h1 class="blog-big__title" lang="en">noblog</h1>
+
+        {
+          pinned ? (
+            <>
+              <div class="header-article pinned-label" lang="en">
+                <div class="blog-menu rounded small-title">Pinned Issue</div>
+              </div>
+              <div class="header-article">
+                <div class="blog-menu small-title date">
+                  <time datetime={pinned.pubDate}>{formatDate(pinned.pubDate)}</time>
+                </div>
+              </div>
+              <div class="page-number" aria-hidden="true">NO. 01</div>
+              <article class="blog-article">
+                {cover && <img src={cover} width="1280" height="854" alt="" fetchpriority="high" />}
+                <h2>{pinned.title}</h2>
+                <div class="blog-detail">
+                  <span lang="en">By {profile.author}</span>
+                  <span lang="en">{pinned.readingTime}</span>
+                </div>
+                {pinned.description && <p>{pinned.description}</p>}
+                <a class="see-more" href={pinned.url} lang="en">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 10l5 5-5 5M4 4v7a4 4 0 004 4h12" />
+                  </svg>
+                  See More<span class="sr-only"> — {pinned.title}</span>
+                </a>
+              </article>
+            </>
+          ) : <p class="blog-empty">目前還沒有文章。</p>
+        }
+      </main>
+
+      <aside class="blog-part right-blog" aria-labelledby="featured-heading">
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            {
+              [0, 1].map(() => (
+                <div class="marquee-items">
+                  {posts.length ? posts.slice(0, 3).map((post) => <span>{post.title}</span>) : <span>noblog</span>}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="blog-right-title-container" lang="en">
+          <h2 id="featured-heading" class="blog-right-title">Featured Articles</h2>
+          <a href={url("blog")} class="blog-menu rounded">See All</a>
+        </div>
+        <div class="blog-right">
+          {
+            featured.map((post, index) => (
+              <article class="blog-right-container">
+                <div class="blog-title-date">
+                  <span class="blog-right-page" aria-hidden="true">{index + 1}</span>
+                  <time class="date" datetime={post.pubDate}>{formatDate(post.pubDate)}</time>
+                </div>
+                <h3 class="blog-right-page-title"><a href={post.url}>{post.title}</a></h3>
+                {post.description && <p class="blog-right-page-subtitle">{post.description}</p>}
+              </article>
+            ))
+          }
+        </div>
+      </aside>
+    </div>
+    <script src="@/scripts/page-scrollbar.ts"></script>
+  </body>
+</html>

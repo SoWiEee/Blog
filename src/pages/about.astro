@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { urlFromBase } from "@/lib/server-utils";
+import { Content as Selfie, frontmatter as profile } from "#/selfie.md";
+
+const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
+---
+
+<BaseLayout pageTitle="About" description={profile.bio} lang="zh-Hant">
+  <aside
+    aria-label="作者資料"
+    class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-4 border-b border-border pb-6 sm:mb-10"
+  >
+    <img
+      src={avatarUrl}
+      alt=""
+      width="96"
+      height="96"
+      decoding="async"
+      class="size-24 shrink-0 object-cover"
+    />
+    <div class="min-w-0" lang="en">
+      <p class="m-0 text-lg font-semibold">{profile.author}</p>
+      <p class="mt-1 mb-3 text-ui text-muted-foreground">{profile.bio}</p>
+      <ul role="list" class="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-ui">
+        <li><a class="text-primary underline underline-offset-4" href={profile.github}>GitHub</a></li>
+        <li><a class="text-primary underline underline-offset-4" href={profile.discord}>Discord</a></li>
+      </ul>
+    </div>
+  </aside>
+  <article class="prose">
+    <Selfie />
+  </article>
+</BaseLayout>

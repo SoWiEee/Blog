@@ -4,17 +4,18 @@
 
   interface Props {
     rssUrl: string;
+    githubUrl: string;
   }
 
-  let { rssUrl }: Props = $props();
+  let { rssUrl, githubUrl }: Props = $props();
 </script>
 
 <nav class="footer-nav" aria-label="Footer">
-  <a class="footer-link" href="https://github.com/humbornjo/noblog-starter">
+  <a class="footer-link" href={githubUrl}>
     <span class="footer-link__icon" aria-hidden="true">
       <CodeRounded />
     </span>
-    <span>Source</span>
+    <span>GitHub</span>
   </a>
   <a class="footer-link" href={rssUrl}>
     <span class="footer-link__icon" aria-hidden="true">

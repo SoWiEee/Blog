@@ -5,19 +5,18 @@ import TagList from "$lib/components/site/tag-list.svelte";
 import type { MarkdownHeading } from "astro";
 import type { PostFrontmatter } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
-import { urlFromBase } from "@/lib/server-utils";
+import { tagUrl } from "@/lib/posts";
 
 const { frontmatter, headings } = Astro.props as {
   frontmatter: PostFrontmatter;
   headings: MarkdownHeading[];
 };
-const base = import.meta.env.BASE_URL;
 const description = frontmatter.description?.trim();
 const pubDate = frontmatter.pubDate.trim();
 const tocHeadings = headings.filter((heading) => heading.depth <= 4);
 const tags = (frontmatter.tags ?? []).map((name) => ({
   name,
-  url: urlFromBase(base, `tags/${name}`),
+  url: tagUrl(name),
 }));
 ---
 

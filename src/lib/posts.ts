@@ -1,3 +1,4 @@
+import { type HastNode, markdownToHast } from "satteri";
 import { parse } from "yaml";
 import { formatDate } from "./utils";
 import {
@@ -34,7 +35,7 @@ function parseFrontmatter(path: string, source: string): PostFrontmatter {
   return parse(match[1]) as PostFrontmatter;
 }
 
-function tagUrl(name: string) {
+export function tagUrl(name: string) {
   return `${urlFromBase(base, "tags")}?tag=${encodeURIComponent(name)}`;
 }
 
@@ -52,8 +53,47 @@ function toPostSummary(post: PostEntry): PostSummary {
   };
 }
 
-export function getPostSummaries(): PostSummary[] {
-  return posts.map(toPostSummary);
+function inlineText(node: HastNode): string {
+  if (node.type === "text") return node.value;
+  if (node.type !== "element") return "";
+  if (node.tagName === "br") return " ";
+  return node.children.map(inlineText).join("");
+}
+
+function postExcerpt(source: string): string | undefined {
+  const tree = markdownToHast(source, {
+    features: { frontmatter: true },
+    position: false,
+  });
+  if (tree.type !== "root") return;
+
+  const quoteParagraphs = tree.children.flatMap((node) =>
+    node.type === "element" && node.tagName === "blockquote"
+      ? node.children
+      : [],
+  );
+
+  for (const node of [...tree.children, ...quoteParagraphs]) {
+    if (node.type !== "element" || node.tagName !== "p") continue;
+    const text = inlineText(node).replace(/\s+/g, " ").trim();
+    if (!text) continue;
+    const characters = Array.from(text);
+    return characters.length > 180
+      ? `${characters.slice(0, 179).join("").trimEnd()}…`
+      : text;
+  }
+}
+
+export function getPostSummaries({
+  includeExcerpt = false,
+} = {}): PostSummary[] {
+  return posts.map((post) => {
+    const summary = toPostSummary(post);
+    if (includeExcerpt && !summary.description?.trim()) {
+      summary.description = postExcerpt(post.source);
+    }
+    return summary;
+  });
 }
 
 export function getTagSummaries(): TagSummary[] {

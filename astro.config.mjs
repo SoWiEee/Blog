@@ -3,21 +3,14 @@ import svelte from "@astrojs/svelte";
 import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
 import Icons from "unplugin-icons/vite";
-import satteriNoblogChildLinks from "./src/lib/satteri-noblog-child-links.js";
 import satteriNoblogSummary from "./src/lib/satteri-noblog-summary.js";
 
-// Pages project sites live under /<repo>; set BASE_PATH for those builds.
-// A custom domain serves from the root and keeps the default.
 const base = process.env.BASE_PATH || "/";
-const selfiePage = process.env.SELFIE_PAGE || "";
 
 // https://astro.build/config
 export default defineConfig({
   integrations: [svelte()],
   vite: {
-    define: {
-      __SELFIE_PAGE__: JSON.stringify(selfiePage),
-    },
     resolve: {
       alias: {
         "@icons": "~icons",
@@ -26,7 +19,7 @@ export default defineConfig({
     plugins: [tailwindcss(), Icons({ compiler: "svelte" })],
   },
   compressHTML: true,
-  site: process.env.SITE_URL || "https://humbornjo.github.io",
+  site: process.env.SITE_URL || "http://localhost:4321",
   base,
   prefetch: {
     prefetchAll: true,
@@ -39,7 +32,7 @@ export default defineConfig({
       features: {
         rawHtml: true,
       },
-      hastPlugins: [satteriNoblogChildLinks({ base }), satteriNoblogSummary()],
+      hastPlugins: [satteriNoblogSummary()],
     }),
     shikiConfig: {
       theme: "css-variables",

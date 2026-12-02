@@ -6,16 +6,18 @@ import { getPostSummaries } from "@/lib/posts";
 import { urlFromBase } from "@/lib/server-utils";
 
 interface NavigationItem {
-  name: "about" | "blog" | "tags";
-  label: "About" | "Blogs" | "Search";
+  name: "home" | "about" | "blog" | "archive" | "tags";
+  label: "Home" | "About" | "Blogs" | "Archive" | "Search";
   url: string;
 }
 
 const posts = getPostSummaries();
 const base = import.meta.env.BASE_URL;
 const navigation: NavigationItem[] = [
-  { name: "about", label: "About", url: urlFromBase(base, "/") },
+  { name: "home", label: "Home", url: urlFromBase(base, "/") },
+  { name: "about", label: "About", url: urlFromBase(base, "about") },
   { name: "blog", label: "Blogs", url: urlFromBase(base, "blog") },
+  { name: "archive", label: "Archive", url: urlFromBase(base, "archive") },
   { name: "tags", label: "Search", url: urlFromBase(base, "tags") },
 ];
 const normalize = (value: string) => value.replace(/\/+$/, "") || "/";
@@ -24,7 +26,9 @@ const currentPath = normalize(Astro.url.pathname);
 function isCurrent(item: NavigationItem) {
   const destination = normalize(item.url);
 
-  if (item.name === "about") return currentPath === destination;
+  if (item.name === "home" || item.name === "about") {
+    return currentPath === destination;
+  }
   if (item.name === "blog" && /\/posts(?:\/|$)/.test(currentPath)) return true;
 
   return (

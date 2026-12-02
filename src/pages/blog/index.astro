@@ -1,15 +1,11 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import BlogYears from "@/lib/components/site/blog-years.svelte";
-import PostList from "@/lib/components/site/post-list.svelte";
 import { getPostSummaries } from "@/lib/posts";
 import type { PostSummary } from "@/lib/types";
 import { yearSectionId } from "@/lib/utils";
 
-const selfiePage = __SELFIE_PAGE__;
-const posts = getPostSummaries().filter(
-  (post) => !selfiePage || post.title !== selfiePage,
-);
+const posts = getPostSummaries({ includeExcerpt: true });
 const pageTitle = "Blog";
 
 function postYear(pubDate: string) {
@@ -55,8 +51,82 @@ for (const { year, posts: yearPosts } of yearGroups) {
           No posts yet.
         </p>
       ) : (
-        <PostList {posts} {anchorIds} />
+        <ul id="post-list" class="m-0 list-none divide-y divide-border p-0" role="list">
+          {posts.map((post) => (
+            <li id={anchorIds[post.url]} class="scroll-mt-24 py-6 first:pt-0 last:pb-0 sm:py-8">
+              <div class="post-meta">
+                {post.pubDate && (
+                  <>
+                    <time datetime={post.pubDate}>{post.formattedDate}</time>
+                    <span aria-hidden="true">·</span>
+                  </>
+                )}
+                <span>{post.readingTime}</span>
+              </div>
+              <h2 class="post-title">
+                <a href={post.url}>{post.title}</a>
+              </h2>
+              {post.description && <p class="post-excerpt">{post.description}</p>}
+              {post.tags.length > 0 && (
+                <ul class="post-tags" aria-label="Tags" role="list">
+                  {post.tags.map((tag) => <li><a href={tag.url}>{tag.name}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
       )
     }
   </div>
 </BaseLayout>
+
+<style>
+  .post-meta,
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.125em 0.5em;
+    color: var(--muted-foreground);
+  }
+
+  .post-meta {
+    font-family: Georgia, var(--font-ui);
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  .post-title {
+    margin-block: 0.3em 0;
+    font-size: clamp(1.5rem, 4vw, 2.125rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .post-excerpt {
+    max-width: 65ch;
+    margin-block: 0.65em 0;
+    color: var(--foreground);
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .post-tags {
+    margin-block: 1em 0;
+    padding: 0;
+    font-family: var(--font-ui);
+    font-size: var(--text-meta);
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  .post-title a:hover,
+  .post-tags a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>
