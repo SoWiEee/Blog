@@ -50,7 +50,7 @@
       </div>
       {#if post.description?.trim()}
         <p
-          class="mb-0 mt-3 text-base leading-relaxed text-muted-foreground [text-wrap:pretty]"
+          class="font-iansui mb-0 mt-3 text-base leading-relaxed text-muted-foreground [text-wrap:pretty]"
         >
           {post.description}
         </p>

@@ -60,7 +60,7 @@
       <Dialog.Description class="sr-only">Primary navigation</Dialog.Description>
     </Dialog.Header>
 
-    <nav aria-label="Menu" class="flex-1 overflow-y-auto px-4 py-2">
+    <nav aria-label="Menu" class="site-menu-nav flex-1 overflow-y-auto px-4 py-2">
       <ul class="m-0 flex list-none flex-col gap-0.5 p-0">
         {#each pages as page (page.url)}
           <li>

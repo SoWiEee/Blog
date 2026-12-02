@@ -164,6 +164,20 @@ const monthDay = (date: string) =>
     text-decoration: underline;
   }
 
+  .archive-tags a {
+    display: inline-flex;
+    border-radius: 9999px;
+    background: var(--secondary);
+    padding: 0.125rem 0.625rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
+
+  .archive-tags a:hover {
+    background: var(--accent);
+    text-decoration: none;
+  }
+
   @media (min-width: 40rem) {
     .archive-grid {
       grid-template-columns: 4rem 4rem minmax(0, 1fr) minmax(6rem, 18%);

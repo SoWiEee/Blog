@@ -55,6 +55,22 @@
 }
 
 @font-face {
+  font-family: "Bricolage Grotesque";
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/BricolageGrotesque-Latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Iansui";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Iansui-Regular.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "LINE Seed TW";
   font-weight: 400;
   font-style: normal;
@@ -94,6 +110,9 @@
     --font-ui:
       Arimo, "LINE Seed TW", Helvetica, Arial, "PingFang TC",
       "Microsoft JhengHei", sans-serif;
+    --font-editorial:
+      "Bricolage Grotesque", "LINE Seed TW", Helvetica, Arial, sans-serif;
+    --font-iansui: Iansui, "LINE Seed TW", sans-serif;
     --font-terminal:
       "Hack", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     --font-code:
@@ -101,31 +120,31 @@
     --font-markdown: var(--font-ui);
     --font-markdown-heading: var(--font-ui);
 
-    --background: light-dark(#f7f6f1, #151815);
-    --foreground: light-dark(#242722, #e6e9e2);
+    --background: light-dark(#f7f6f1, #1d1e20);
+    --foreground: light-dark(#242722, #dadadb);
     --card: var(--background);
     --card-foreground: var(--foreground);
     --popover: var(--background);
     --popover-foreground: var(--foreground);
-    --primary: light-dark(#356852, #98c3a9);
-    --primary-foreground: light-dark(#f7f6f1, #151815);
-    --primary-hover: light-dark(#264e3e, #b9d8c4);
+    --primary: light-dark(#386ea9, #91b2f0);
+    --primary-foreground: light-dark(#ffffff, #1d1e20);
+    --primary-hover: light-dark(#28537f, #bad0ff);
     --year-watermark: light-dark(
       color-mix(in srgb, var(--primary) 7%, transparent),
       color-mix(in srgb, var(--primary) 9%, transparent)
     );
-    --secondary: light-dark(#efeee8, #1d211d);
+    --secondary: light-dark(#efeee8, #292d31);
     --secondary-foreground: var(--foreground);
-    --muted: light-dark(#efeee8, #1d211d);
-    --muted-foreground: light-dark(#5e635b, #a8afa4);
-    --accent: light-dark(#e5ebe3, #273229);
+    --muted: light-dark(#efeee8, #292d31);
+    --muted-foreground: light-dark(#5e635b, #b7b3b2);
+    --accent: light-dark(#e4ebf5, #303b50);
     --accent-foreground: var(--primary-hover);
     --destructive: light-dark(#a53c3c, #f0a6a6);
     --destructive-foreground: light-dark(#ffffff, #1b1515);
-    --border: light-dark(#d6d8d0, #343b34);
-    --input: light-dark(#7b8278, #7d897b);
+    --border: light-dark(#d6d8d0, #41454a);
+    --input: light-dark(#7b8278, #aaa7a9);
     --ring: var(--primary);
-    --selection: light-dark(#d8e4d9, #334a3b);
+    --selection: light-dark(#dbe8f8, #374d75);
     --radius: 0;
 
     --astro-code-foreground: var(--foreground);
@@ -637,47 +656,6 @@
     > svg {
     display: inline-block;
   }
-
-  /* Keep the footer links styled on routes that do not load their Svelte CSS. */
-  .footer-nav {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
-  .footer-link {
-    display: inline-flex;
-    min-height: 2.25rem;
-    align-items: center;
-    gap: 0.375rem;
-    color: var(--muted-foreground);
-    font-family: var(--font-ui);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    text-decoration: none;
-  }
-
-  .footer-link__icon {
-    display: inline-flex;
-    width: 0.9375rem;
-    height: 0.9375rem;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary);
-  }
-
-  .footer-link__icon svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  @media (hover: hover) {
-    .footer-link:hover {
-      color: var(--foreground);
-    }
-  }
 }
 
 @layer utilities {
@@ -738,6 +716,15 @@
 
   .site-header__nav {
     margin-left: -0.625rem;
+    font-family: var(--font-editorial);
+  }
+
+  .site-menu-nav {
+    font-family: var(--font-editorial);
+  }
+
+  .font-iansui {
+    font-family: var(--font-iansui);
   }
 
   .site-header__controls {
@@ -770,7 +757,7 @@
     inset: 0;
     border: 1px solid var(--border);
     border-radius: 0;
-    background: light-dark(rgb(247 246 241 / 0.82), rgb(21 24 21 / 0.78));
+    background: light-dark(rgb(247 246 241 / 0.82), rgb(29 30 32 / 0.78));
     box-shadow: 0 8px 32px rgb(0 0 0 / 0.08);
     backdrop-filter: blur(16px) saturate(1.4);
     opacity: 0;

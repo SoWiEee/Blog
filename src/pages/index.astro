@@ -29,7 +29,7 @@ const formatDate = (date: string) => {
 
 <!doctype html>
 <html lang="zh-Hant">
-  <Head description="noblog 的最新文章與閱讀筆記。" />
+  <Head description="SoWiEee 的最新文章與閱讀筆記。" />
   <body id="page-top" class="magazine-page">
     <a class="skip-link" href="#content">跳至主要內容</a>
     <div class="magazine">
@@ -47,7 +47,7 @@ const formatDate = (date: string) => {
       </nav>
 
       <main class="blog-header-container" id="content" tabindex="-1">
-        <h1 class="blog-big__title" lang="en">noblog</h1>
+        <h1 class="blog-big__title" lang="en">SoWiEee</h1>
 
         {
           pinned ? (
@@ -87,7 +87,7 @@ const formatDate = (date: string) => {
             {
               [0, 1].map(() => (
                 <div class="marquee-items">
-                  {posts.length ? posts.slice(0, 3).map((post) => <span>{post.title}</span>) : <span>noblog</span>}
+                  {posts.length ? posts.slice(0, 3).map((post) => <span>{post.title}</span>) : <span>SoWiEee</span>}
                 </div>
               ))
             }

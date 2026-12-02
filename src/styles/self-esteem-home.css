@@ -1,22 +1,6 @@
 /* Homepage layout adapted from Self Esteem (Astro Template) by Miro Durana.
    See self-esteem-astro-LICENSE.txt for the MIT notice. */
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/self-esteem/space-grotesk.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Inter;
-  src: url("/fonts/self-esteem/inter.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Playfair Display";
   src: url("/fonts/self-esteem/playfair-display-italic.woff2") format("woff2");
   font-style: italic;
@@ -25,12 +9,12 @@
 }
 
 .magazine-page {
-  --magazine-bg: light-dark(#e9e6e4, #22201f);
-  --magazine-text: light-dark(#161419, #f2eeec);
+  --magazine-bg: light-dark(#e9e6e4, #1d1e20);
+  --magazine-text: light-dark(#161419, #dadadb);
   --magazine-rule: light-dark(#94918f, #7f7874);
   --magazine-ink: #121418;
-  --magazine-title-font: "Space Grotesk", "LINE Seed TW", sans-serif;
-  --magazine-body-font: Inter, "LINE Seed TW", sans-serif;
+  --magazine-title-font: var(--font-editorial);
+  --magazine-body-font: var(--font-editorial);
   --magazine-italic-font: "Playfair Display", "LINE Seed TW", serif;
   margin: 0;
   background: var(--magazine-bg);
@@ -210,6 +194,7 @@
 
 .magazine .blog-article p {
   margin: 18px 0 20px;
+  font-family: var(--font-iansui);
   font-size: clamp(16px, 1.35vw, 23px);
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -335,6 +320,7 @@
 .magazine .blog-right-page-subtitle {
   max-width: 33ch;
   margin: 14px 0 0;
+  font-family: var(--font-iansui);
   font-size: clamp(16px, 1.3vw, 22px);
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -408,7 +394,7 @@
 
   .magazine .blog-big__title {
     margin-inline: 0;
-    font-size: clamp(58px, 18vw, 110px);
+    font-size: clamp(42px, 15vw, 110px);
   }
 
   .magazine .header-article {
