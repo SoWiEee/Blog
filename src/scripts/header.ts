@@ -1,17 +1,17 @@
 const header = document.querySelector<HTMLElement>("[data-site-header]");
 const shell = document.querySelector<HTMLElement>("[data-header-shell]");
-const navigation = document.querySelector<HTMLElement>("[data-header-nav]");
+const headerNavigation = document.querySelector<HTMLElement>("[data-header-nav]");
 const controls = document.querySelector<HTMLElement>("[data-header-controls]");
 const background = document.querySelector<HTMLElement>(
   "[data-header-background]",
 );
 
-if (header && shell && navigation && controls && background) {
+if (header && shell && headerNavigation && controls && background) {
   const headerElement = header;
   const backgroundElement = background;
   const desktop = window.matchMedia("(min-width: 64rem)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const movingParts = [navigation, controls];
+  const movingParts = [headerNavigation, controls];
   const scrollThreshold = 24;
   let animations: Animation[] = [];
   let scrolled = window.scrollY > scrollThreshold;
