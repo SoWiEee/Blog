@@ -156,7 +156,7 @@
 <Command.Dialog
   bind:open
   bind:value={selectedValue}
-  title="Command menu"
+  title="Search"
   description="Search pages and posts"
   loop
   shouldFilter={false}
@@ -164,14 +164,17 @@
   <Command.Input
     bind:value={query}
     aria-label="Search pages and posts"
-    placeholder="Type a command or search…"
+    placeholder="Search pages and posts…"
     autocomplete="off"
     spellcheck="false"
     class="px-0 text-base sm:text-sm"
   />
+  <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+    {searching ? `${filteredPages.length + filteredPosts.length} results` : ""}
+  </p>
   <Command.List class="flex max-h-[min(25rem,50dvh)] flex-col gap-0 p-1">
     <Command.Empty class="px-3 py-5 text-muted-foreground">
-      No results.
+      No matches. Try another search.
     </Command.Empty>
     {#if filteredPages.length > 0}
       <Command.Group heading="Go to">

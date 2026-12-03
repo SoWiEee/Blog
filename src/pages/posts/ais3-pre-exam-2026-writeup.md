@@ -697,7 +697,7 @@ IL_0011:  stfld string GameManager::'<GachaServerUrl>k__BackingField'
 
 4. `GachaServer/<RollCoroutine>d__7::MoveNext` 會組出 POST body。重點 IL 如下：
 
-```il
+```text
 IL_001f:  ldc.r4 0.
 IL_0024:  ldc.r4 0.30000001192092896
 IL_0029:  call float32 class [UnityEngine.CoreModule]UnityEngine.Random::Range(float32, float32)
@@ -1599,7 +1599,7 @@ zone_buf[0:20]  = ff ff ff fd ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
 zone_buf[20:40] = 72 26 ef ee f6 66 f4 e8 7f ef 3e fc 13 6c 57 f3 ec 92 de 2b
 ```
 
-11. 有了 `zone_buf` 後可以本地計算任意 label 的 NSEC6 hash。[nsec6_crack_labels.py](nsec6_crack_labels.py) 會從 stdin 讀候選 label，計算 `<label>.curious.sleeping.` 的 NSEC6 hash，並和目標比對：
+11. 有了 `zone_buf` 後可以本地計算任意 label 的 NSEC6 hash。`nsec6_crack_labels.py`（附件未隨文章保存）會從 stdin 讀候選 label，計算 `<label>.curious.sleeping.` 的 NSEC6 hash，並和目標比對：
 
 ```bash
 printf '%s\n' status azft0azxct7utcyw \

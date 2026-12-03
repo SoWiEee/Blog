@@ -370,6 +370,22 @@
     margin-block: 1.5rem;
   }
 
+  .prose .code-figure {
+    margin-block: 1.5rem;
+  }
+
+  .prose .code-figure__caption {
+    margin-bottom: 0.5rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-terminal);
+    font-size: 0.875rem;
+  }
+
+  .prose .code-figure .code-block,
+  .prose .code-figure pre {
+    margin: 0;
+  }
+
   .prose .code-block > pre {
     margin: 0;
   }

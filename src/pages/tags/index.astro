@@ -48,9 +48,10 @@ const posts = getPostSummaries();
 
   <!-- Search results (shown when searching) -->
   <div class="tags-results" id="tags-results" hidden>
+    <p class="tags-results__count" id="tags-results-count" role="status" aria-live="polite" aria-atomic="true"></p>
     <PostList posts={posts} id="tags-results-list" />
     <div class="tags-results__empty" id="tags-results-empty" hidden>
-      No results found.
+      No posts match. Try another search or tag.
     </div>
   </div>
 
@@ -176,6 +177,13 @@ const posts = getPostSummaries();
     padding-top: 0.5rem;
   }
 
+  .tags-results__count {
+    margin-bottom: 0.75rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+  }
+
   .tags-results__empty {
     padding-block: 2rem;
     text-align: center;
@@ -209,9 +217,10 @@ const posts = getPostSummaries();
     const tagsRow = document.getElementById("tags-row");
     const results = document.getElementById("tags-results");
     const resultsList = document.getElementById("tags-results-list");
+    const resultsCount = document.getElementById("tags-results-count");
     const resultsEmpty = document.getElementById("tags-results-empty");
 
-    if (!bar || !input || !tagsRow || !results || !resultsList || !resultsEmpty)
+    if (!bar || !input || !tagsRow || !results || !resultsList || !resultsCount || !resultsEmpty)
       return;
 
     const postItems = Array.from(resultsList.children) as HTMLElement[];
@@ -349,6 +358,7 @@ const posts = getPostSummaries();
       if (!query && selectedTags.size === 0) {
         results!.hidden = true;
         resultsEmpty!.hidden = true;
+        resultsCount!.textContent = "";
         return;
       }
 
@@ -370,6 +380,7 @@ const posts = getPostSummaries();
       });
 
       resultsEmpty!.hidden = visibleCount > 0;
+      resultsCount!.textContent = `${visibleCount} ${visibleCount === 1 ? "post" : "posts"} found`;
     }
 
     function toggleTag(tag: string) {

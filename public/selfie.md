@@ -7,9 +7,10 @@ discord: "https://discord.com/users/465679192843878420#"
 
 # About Me
 
-> **Highlight**
->
-> 記錄思考、成長與實踐的軌跡，同時也想鍛鍊文筆。
+<aside class="about-highlight" aria-labelledby="about-highlight-title">
+  <p id="about-highlight-title" class="about-highlight__label">Highlight</p>
+  <p class="about-highlight__text">記錄思考、成長與實踐的軌跡，同時也想鍛鍊文筆。</p>
+</aside>
 
 - 資工系學士，研究興趣是開發、資訊安全、HPC，是理工仔但混入一點人文的東西，相信不同 domain 的知識會加乘
 - 努力把學分在前三年排滿，然後在第四年可以探索自己想做的事

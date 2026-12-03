@@ -703,10 +703,10 @@ while (!glfwWindowShouldClose(window))
 4. Clip Space：經過投影變換後的空間，準備進行裁剪
 5. Screen Space：最終映射到視窗像素的 2D 座標
 
-一個頂點 $V_{local}$​ 經過變換成為裁剪座標 $V_{clip}$​ 的公式為：
+一個頂點 $V_{local}$ 經過變換成為裁剪座標 $V_{clip}$ 的公式為：
 
 $$
-V_{clip}​ = M_{projection​} \times M_{view​} \times M_{model}​ \times V_{local}​
+V_{clip} = M_{projection} \times M_{view} \times M_{model} \times V_{local}
 $$
 
 ## Local Space

@@ -4,8 +4,10 @@ import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
 import Icons from "unplugin-icons/vite";
 import satteriNoblogSummary from "./src/lib/satteri-noblog-summary.js";
+import satteriCodeTitle from "./src/lib/satteri-code-title.js";
 
 const base = process.env.BASE_PATH || "/";
+const codeTitle = satteriCodeTitle();
 
 // https://astro.build/config
 export default defineConfig({
@@ -32,7 +34,8 @@ export default defineConfig({
       features: {
         rawHtml: true,
       },
-      hastPlugins: [satteriNoblogSummary()],
+      mdastPlugins: [codeTitle.mdast],
+      hastPlugins: [codeTitle.hast, satteriNoblogSummary()],
     }),
     shikiConfig: {
       theme: "css-variables",

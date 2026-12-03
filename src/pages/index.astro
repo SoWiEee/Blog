@@ -34,16 +34,20 @@ const formatDate = (date: string) => {
     <a class="skip-link" href="#content">跳至主要內容</a>
     <div class="magazine">
       <nav class="blog-part is-menu" aria-label="主選單" lang="en">
-        {
-          navigation.map(({ label, href }) => (
-            <a class="blog-menu" href={href} aria-current={label === "Home" ? "page" : undefined}>{label}</a>
-          ))
-        }
-        <div class="mention">
-          <a href={url("about")} class="blog-menu mention-link">@{profile.author}</a>
-          <ThemeToggle client:load />
+        <div class="menu-links">
+          {
+            navigation.map(({ label, href }) => (
+              <a class="blog-menu" href={href} aria-current={label === "Home" ? "page" : undefined}>{label}</a>
+            ))
+          }
         </div>
-        <a href={url("rss.xml")} class="blog-menu subscribe">Subscribe</a>
+        <div class="menu-utilities">
+          <div class="mention">
+            <a href={url("about")} class="blog-menu mention-link">@{profile.author}</a>
+            <ThemeToggle client:load />
+          </div>
+          <a href={url("rss.xml")} class="blog-menu subscribe">Subscribe via RSS</a>
+        </div>
       </nav>
 
       <main class="blog-header-container" id="content" tabindex="-1">
@@ -73,7 +77,7 @@ const formatDate = (date: string) => {
                   <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M15 10l5 5-5 5M4 4v7a4 4 0 004 4h12" />
                   </svg>
-                  See More<span class="sr-only"> — {pinned.title}</span>
+                  Read article<span class="sr-only"> — {pinned.title}</span>
                 </a>
               </article>
             </>
@@ -82,8 +86,8 @@ const formatDate = (date: string) => {
       </main>
 
       <aside class="blog-part right-blog" aria-labelledby="featured-heading">
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-track">
+        <div class="marquee">
+          <div class="marquee-track" aria-hidden="true">
             {
               [0, 1].map(() => (
                 <div class="marquee-items">
@@ -92,10 +96,11 @@ const formatDate = (date: string) => {
               ))
             }
           </div>
+          <button class="marquee-toggle" type="button" aria-label="Pause scrolling headlines" hidden>Pause</button>
         </div>
         <div class="blog-right-title-container" lang="en">
           <h2 id="featured-heading" class="blog-right-title">Featured Articles</h2>
-          <a href={url("blog")} class="blog-menu rounded">See All</a>
+          <a href={url("blog")} class="blog-menu rounded">All articles</a>
         </div>
         <div class="blog-right">
           {
@@ -113,6 +118,22 @@ const formatDate = (date: string) => {
         </div>
       </aside>
     </div>
+    <script>
+      const marquee = document.querySelector<HTMLElement>(".marquee");
+      const toggle = marquee?.querySelector<HTMLButtonElement>(".marquee-toggle");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const syncMotion = () => {
+        marquee?.classList.toggle("is-ready", !reducedMotion.matches);
+        if (toggle) toggle.hidden = reducedMotion.matches;
+      };
+      syncMotion();
+      reducedMotion.addEventListener("change", syncMotion);
+      toggle?.addEventListener("click", () => {
+        const paused = marquee?.classList.toggle("is-paused") ?? false;
+        toggle.setAttribute("aria-label", paused ? "Resume scrolling headlines" : "Pause scrolling headlines");
+        toggle.textContent = paused ? "Play" : "Pause";
+      });
+    </script>
     <script src="@/scripts/page-scrollbar.ts"></script>
   </body>
 </html>
