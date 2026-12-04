@@ -353,6 +353,32 @@
 
   .prose {
     overflow-wrap: break-word;
+
+    /* Shiki's css-variables theme emits these token roles per span. Keep the
+       palette on the article so terminal and UI code keep their own colors. */
+    --astro-code-token-constant: light-dark(#9a5b12, #e6b36a);
+    --astro-code-token-string: light-dark(#52754b, #a8cf91);
+    --astro-code-token-comment: light-dark(#6c6d64, #a3a39a);
+    --astro-code-token-keyword: light-dark(#386ea9, #91b2f0);
+    --astro-code-token-parameter: light-dark(#9a5b12, #e6b36a);
+    --astro-code-token-function: light-dark(#79519a, #c6a2e4);
+    --astro-code-token-string-expression: light-dark(#52754b, #a8cf91);
+    --astro-code-token-punctuation: light-dark(#6c6d64, #a3a39a);
+    --astro-code-token-link: light-dark(#386ea9, #91b2f0);
+    --astro-code-token-inserted: light-dark(#52754b, #a8cf91);
+    --astro-code-token-deleted: light-dark(#a53c3c, #f0a6a6);
+    --astro-code-token-changed: light-dark(#9a5b12, #e6b36a);
+  }
+
+  .prose blockquote {
+    border-inline-start-color: var(--primary);
+    background: color-mix(in srgb, var(--muted) 58%, transparent);
+    padding: 0.75rem 1rem;
+  }
+
+  .prose h2 {
+    padding-block-end: 0.35rem;
+    border-block-end: 1px solid var(--border);
   }
 
   .prose :where(pre, table) {
