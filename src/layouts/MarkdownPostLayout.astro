@@ -6,22 +6,24 @@ import type { MarkdownHeading } from "astro";
 import type { PostFrontmatter } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 import { tagUrl } from "@/lib/posts";
+import { normalizePostFrontmatter } from "@/lib/post-frontmatter";
 
 const { frontmatter, headings } = Astro.props as {
   frontmatter: PostFrontmatter;
   headings: MarkdownHeading[];
 };
-const description = frontmatter.description?.trim();
-const pubDate = frontmatter.pubDate.trim();
+const post = normalizePostFrontmatter(frontmatter);
+const description = post.description;
+const pubDate = post.pubDate;
 const tocHeadings = headings.filter((heading) => heading.depth <= 4);
-const tags = (frontmatter.tags ?? []).map((name) => ({
+const tags = (post.tags ?? []).map((name) => ({
   name,
   url: tagUrl(name),
 }));
 ---
 
 <BaseLayout
-  pageTitle={frontmatter.title}
+  pageTitle={post.title}
   description={description}
   mainClass="pb-12 pt-6 sm:pb-16 sm:pt-8"
   showFooter={false}
@@ -31,7 +33,7 @@ const tags = (frontmatter.tags ?? []).map((name) => ({
       <h1
         class="m-0 text-title font-semibold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]"
       >
-        {frontmatter.title}
+        {post.title}
       </h1>
       {
         (pubDate || tags.length > 0) && (

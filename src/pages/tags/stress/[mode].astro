@@ -1,0 +1,14 @@
+---
+import SearchPage from "@/lib/components/site/search-page.astro";
+import type { SearchDataMode } from "@/lib/search-stress-fixtures";
+
+export function getStaticPaths() {
+  return import.meta.env.DEV
+    ? (["worst", "empty", "one", "large"] as const).map((mode) => ({ params: { mode } }))
+    : [];
+}
+
+const mode = Astro.params.mode as SearchDataMode;
+---
+
+<SearchPage {mode} />

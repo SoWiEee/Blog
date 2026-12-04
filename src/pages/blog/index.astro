@@ -124,11 +124,20 @@ for (const { year, posts: yearPosts } of yearGroups) {
     overflow-wrap: anywhere;
   }
 
-  .post-title a:hover,
-  .post-tags a:hover {
+  .post-title a:focus-visible,
+  .post-tags a:focus-visible {
     color: var(--primary);
     background: var(--accent);
     text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .post-title a:hover,
+    .post-tags a:hover {
+      color: var(--primary);
+      background: var(--accent);
+      text-decoration: none;
+    }
   }
 
   .post-tags a {

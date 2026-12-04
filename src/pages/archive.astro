@@ -158,10 +158,18 @@ const monthDay = (date: string) =>
     overflow-wrap: anywhere;
   }
 
-  .archive-title:hover,
-  .archive-tags a:hover {
+  .archive-title:focus-visible,
+  .archive-tags a:focus-visible {
     color: var(--primary);
     text-decoration: underline;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .archive-title:hover,
+    .archive-tags a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
   }
 
   .archive-tags a {
@@ -173,9 +181,16 @@ const monthDay = (date: string) =>
     text-decoration: none;
   }
 
-  .archive-tags a:hover {
+  .archive-tags a:focus-visible {
     background: var(--accent);
     text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .archive-tags a:hover {
+      background: var(--accent);
+      text-decoration: none;
+    }
   }
 
   @media (min-width: 40rem) {

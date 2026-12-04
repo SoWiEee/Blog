@@ -1,5 +1,6 @@
 import rss from "@astrojs/rss";
 import { markdownIdFromGlobKey, urlFromBase } from "@/lib/server-utils";
+import { normalizePostFrontmatter } from "@/lib/post-frontmatter";
 
 const base = import.meta.env.BASE_URL;
 
@@ -10,9 +11,13 @@ export async function GET(context) {
     Object.entries(import.meta.glob("./posts/*.{md,mdx}")).map(
       async ([path, loadPage]) => {
         const page = await loadPage();
-        const { pubDate, ...frontmatter } = page.frontmatter;
+        const { title, description, pubDate, tags } = normalizePostFrontmatter(
+          page.frontmatter,
+        );
         return {
-          ...frontmatter,
+          title,
+          ...(description ? { description } : {}),
+          tags,
           ...(pubDate ? { pubDate } : {}),
           link: urlFromBase(base, `posts/${markdownIdFromGlobKey(path)}`),
         };

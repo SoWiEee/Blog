@@ -1,5 +1,6 @@
 import { type HastNode, markdownToHast } from "satteri";
 import { parse } from "yaml";
+import { normalizePostFrontmatter } from "./post-frontmatter";
 import { formatDate } from "./utils";
 import {
   markdownIdFromGlobKey,
@@ -32,7 +33,7 @@ const posts = Object.entries(
 function parseFrontmatter(path: string, source: string): PostFrontmatter {
   const match = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(source);
   if (!match) throw new Error(`Missing Markdown frontmatter: ${path}`);
-  return parse(match[1]) as PostFrontmatter;
+  return normalizePostFrontmatter(parse(match[1]));
 }
 
 export function tagUrl(name: string) {

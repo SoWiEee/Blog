@@ -34,13 +34,13 @@
           class="rounded-none no-underline decoration-border underline-offset-4 transition-[color]! hover:underline"
           href={post.url}
         >
-          {post.title}
+          {post.title.trim() || "Untitled post"}
         </a>
       </h2>
       <div
         class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-meta text-muted-foreground"
       >
-        {#if post.pubDate}
+        {#if post.pubDate && !Number.isNaN(Date.parse(post.pubDate))}
           <time class="whitespace-nowrap" datetime={post.pubDate}>
             {post.formattedDate}
           </time>

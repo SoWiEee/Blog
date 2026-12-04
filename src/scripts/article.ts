@@ -202,38 +202,6 @@ if (prose) {
     }
   }
 
-  const enhancedImages = new WeakSet<HTMLImageElement>();
-
-  function enhanceImages() {
-    if (!prose) return;
-
-    for (const image of prose.querySelectorAll<HTMLImageElement>("img")) {
-      if (enhancedImages.has(image)) continue;
-
-      image.classList.add("prose-image");
-      image.addEventListener(
-        "load",
-        () => {
-          image.classList.add("is-loaded");
-        },
-        { once: true },
-      );
-      image.addEventListener(
-        "error",
-        () => {
-          image.classList.add("is-failed");
-          image.setAttribute("aria-label", "Image failed to load");
-        },
-        { once: true },
-      );
-      if (image.complete) {
-        image.classList.add(image.naturalWidth > 0 ? "is-loaded" : "is-failed");
-      }
-
-      enhancedImages.add(image);
-    }
-  }
-
   function observeRegions() {
     if (!prose) return;
 
@@ -259,7 +227,6 @@ if (prose) {
   function enhanceContent() {
     enhanceDisclosures();
     enhanceCodeBlocks();
-    enhanceImages();
     observeRegions();
   }
 

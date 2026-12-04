@@ -32,7 +32,7 @@ const formatDate = (date: string) => {
   <Head description="SoWiEee 的最新文章與閱讀筆記。" />
   <body id="page-top" class="magazine-page">
     <a class="skip-link" href="#content">跳至主要內容</a>
-    <div class="magazine">
+    <div class:list={["magazine", { "magazine--single": featured.length === 0 }]}>
       <nav class="blog-part is-menu" aria-label="主選單" lang="en">
         <div class="menu-links">
           {
@@ -59,11 +59,11 @@ const formatDate = (date: string) => {
               <div class="header-article pinned-label" lang="en">
                 <div class="blog-menu rounded small-title">Pinned Issue</div>
               </div>
-              <div class="header-article">
+              {pinned.pubDate && <div class="header-article">
                 <div class="blog-menu small-title date">
                   <time datetime={pinned.pubDate}>{formatDate(pinned.pubDate)}</time>
                 </div>
-              </div>
+              </div>}
               <div class="page-number" aria-hidden="true">NO. 01</div>
               <article class="blog-article">
                 {cover && <img src={cover} width="1280" height="854" alt="" fetchpriority="high" />}
@@ -85,13 +85,13 @@ const formatDate = (date: string) => {
         }
       </main>
 
-      <aside class="blog-part right-blog" aria-labelledby="featured-heading">
+      {featured.length > 0 && <aside class="blog-part right-blog" aria-labelledby="featured-heading">
         <div class="marquee">
           <div class="marquee-track" aria-hidden="true">
             {
               [0, 1].map(() => (
                 <div class="marquee-items">
-                  {posts.length ? posts.slice(0, 3).map((post) => <span>{post.title}</span>) : <span>SoWiEee</span>}
+                  {posts.slice(0, 3).map((post) => <span>{post.title}</span>)}
                 </div>
               ))
             }
@@ -108,7 +108,7 @@ const formatDate = (date: string) => {
               <article class="blog-right-container">
                 <div class="blog-title-date">
                   <span class="blog-right-page" aria-hidden="true">{index + 1}</span>
-                  <time class="date" datetime={post.pubDate}>{formatDate(post.pubDate)}</time>
+                  {post.pubDate && <time class="date" datetime={post.pubDate}>{formatDate(post.pubDate)}</time>}
                 </div>
                 <h3 class="blog-right-page-title"><a href={post.url}>{post.title}</a></h3>
                 {post.description && <p class="blog-right-page-subtitle">{post.description}</p>}
@@ -116,7 +116,7 @@ const formatDate = (date: string) => {
             ))
           }
         </div>
-      </aside>
+      </aside>}
     </div>
     <script>
       const marquee = document.querySelector<HTMLElement>(".marquee");
