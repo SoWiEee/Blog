@@ -6,8 +6,8 @@ import { getPostSummaries } from "@/lib/posts";
 import { urlFromBase } from "@/lib/server-utils";
 
 interface NavigationItem {
-  name: "home" | "about" | "blog" | "archive" | "tags";
-  label: "Home" | "About" | "Blogs" | "Archive" | "Search";
+  name: "home" | "about" | "portfolio" | "blog" | "archive" | "tags";
+  label: "Home" | "About" | "Portfolio" | "Blogs" | "Archive" | "Search";
   url: string;
 }
 
@@ -16,6 +16,7 @@ const base = import.meta.env.BASE_URL;
 const navigation: NavigationItem[] = [
   { name: "home", label: "Home", url: urlFromBase(base, "/") },
   { name: "about", label: "About", url: urlFromBase(base, "about") },
+  { name: "portfolio", label: "Portfolio", url: urlFromBase(base, "portfolio") },
   { name: "blog", label: "Blogs", url: urlFromBase(base, "blog") },
   { name: "archive", label: "Archive", url: urlFromBase(base, "archive") },
   { name: "tags", label: "Search", url: urlFromBase(base, "tags") },

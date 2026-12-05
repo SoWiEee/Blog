@@ -6,8 +6,8 @@
   import { cn } from "$lib/utils.js";
 
   interface PageLink {
-    name: "home" | "about" | "blog" | "archive" | "tags";
-    label: "Home" | "About" | "Blogs" | "Archive" | "Search";
+    name: "home" | "about" | "portfolio" | "blog" | "archive" | "tags";
+    label: "Home" | "About" | "Portfolio" | "Blogs" | "Archive" | "Search";
     url: string;
     current: boolean;
   }

@@ -6,7 +6,7 @@
   import type { PostSummary } from "$lib/types";
 
   interface PageLink {
-    name: "home" | "about" | "blog" | "archive" | "tags";
+    name: "home" | "about" | "portfolio" | "blog" | "archive" | "tags";
     url: string;
   }
 
@@ -18,6 +18,7 @@
   const pageLabels = {
     home: "Home",
     about: "About",
+    portfolio: "Portfolio",
     blog: "Blogs",
     archive: "Archive",
     tags: "Search",
@@ -25,6 +26,7 @@
   const pageDescriptions = {
     home: "Featured and recent posts",
     about: "About this blog",
+    portfolio: "Projects and research",
     blog: "All posts",
     archive: "Posts by year",
     tags: "Search posts and filter by tag",
