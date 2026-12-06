@@ -44,7 +44,7 @@ const monthDay = (date: string) =>
                 {post.tags.length > 0 && (
                   <ul class="archive-tags" aria-label="Tags" role="list">
                     {post.tags.map((tag) => (
-                      <li><a href={tag.url}>#{tag.name}</a></li>
+                      <li><a class="lg-glass" href={tag.url} data-glass="press" data-interactive>#{tag.name}</a></li>
                     ))}
                   </ul>
                 )}
@@ -175,20 +175,18 @@ const monthDay = (date: string) =>
   .archive-tags a {
     display: inline-flex;
     border-radius: 9999px;
-    background: var(--secondary);
     padding: 0.125rem 0.625rem;
     color: var(--muted-foreground);
     text-decoration: none;
+    cursor: pointer;
   }
 
   .archive-tags a:focus-visible {
-    background: var(--accent);
     text-decoration: none;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .archive-tags a:hover {
-      background: var(--accent);
       text-decoration: none;
     }
   }

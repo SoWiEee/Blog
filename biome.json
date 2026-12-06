@@ -7,7 +7,9 @@
       "src/**/*.ts",
       "*.json",
       "*.mjs",
-      "*.ts"
+      "*.ts",
+      "!src/lib/glisse/internal",
+      "!src/lib/glisse/glass.css"
     ],
     "ignoreUnknown": true
   },

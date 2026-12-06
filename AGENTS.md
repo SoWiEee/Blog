@@ -6,7 +6,7 @@ Guidance for working on noblog-starter. Keep changes consistent with the existin
 
 noblog-starter is the static site starter for [noblog](https://github.com/humbornjo/noblog). Astro generates every page at build time; there is no application server or client-side router. Markdown routes, RSS, and metadata must keep working without JavaScript.
 
-The visual identity is "terminal on paper": local Arimo typography for interface and Markdown text, Hack for terminal accents and metadata, local Iosevka for code, warm neutral colors, a moss accent, `#` tags, `::` punctuation, and mostly square controls. Prefer space and typography over generic cards, heavy shadows, and decorative animation.
+The visual identity is "liquid glass on paper": the warm paper page and its typography (local Arimo for interface and Markdown text, Hack for terminal accents and metadata, local Iosevka for code) carry the content, and every control and overlay is Glisse liquid glass: rounded, frosted, lit at the rim and answering a press. Article prose stays plain paper. Prefer space and typography over decoration; motion comes from the glass itself, never from extra entrance animation.
 
 The bundled Hack and Iosevka webfonts are subset to keep the payload small. Preserve their default OpenType features and character coverage when regenerating them; do not replace them with full upstream files without checking the size budget.
 
@@ -39,6 +39,7 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - `src/components/`: static Astro header, footer, and page-heading components.
 - `src/lib/components/site/`: site-specific Svelte components.
 - `src/lib/components/ui/`: locally adapted shadcn-svelte primitives and their barrels.
+- `src/lib/glisse/`: the vendored Glisse liquid-glass port (`glass.svelte`, `button.svelte`, `segmented-control.svelte`, `lens.svelte.ts` and `static.ts` for starting glass, `internal/`, `glass.css`, MIT `LICENSE`); `internal/` and `glass.css` are excluded from Biome so they stay diffable against upstream.
 - `src/lib/attachments/`: browser-safe Svelte attachments, including shared TOC scroll-edge fades.
 - `src/lib/posts.ts`: build-time post/tag discovery and serializable summaries.
 - `src/lib/satteri-noblog-summary.js`: inline Markdown parsing and responsive label wrapping for disclosure summaries.
@@ -48,6 +49,7 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - `src/scripts/article.ts`: article-only overflow, keyboard, copy, and disclosure behavior.
 - `src/scripts/custom-scrollbar.ts`: shared page/code scrollbar geometry and pointer handling.
 - `src/scripts/page-scrollbar.ts`: document scrollbar bootstrap and native-scrollbar fallback.
+- `src/scripts/static-glass.ts`: starts Glisse glass on static markup marked `data-glass`.
 - `src/styles/global.css`: Tailwind entry point, semantic tokens, shared layout primitives, and global content styles.
 - `tailwind.config.mjs`: the detailed typography/prose specification retained through `@config`.
 - `public/`: local webfonts, favicons, and the authored `selfie.md` home-page content.
@@ -94,9 +96,9 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
   - Arimo, Hack, and Iosevka carry body text, navigation, metadata, tags, and code.
   - Iansui (`--font-iansui`) is reserved for personal voice: post excerpts, the home tagline, About/Portfolio reflections, Portfolio work titles, and `<aside class="reflection">` asides in Markdown. Do not use it for body text, code-adjacent content, or controls.
   - One accent: `--primary` blue. Do not introduce page-specific accent hues.
-  - Glass (`backdrop-filter`) belongs only to the scrolled header pill and must keep an opaque fallback for missing support and `prefers-reduced-transparency`.
+  - Glass is Glisse's liquid glass (`src/lib/glisse/`: a Svelte port of the MIT React library, its optics vendored unchanged but for the two React hooks, now `refract()` and `press()`; `glass.css` loads in the `components` layer from `global.css`). Every control and overlay is made of it: buttons, inputs, the search dialog, the mobile menu, the theme switch, tags, and the footer, TOC, highlight and Portfolio panels. Use `<Glass>` or the ported Glisse components in Svelte; static Astro markup takes the `lg-glass` class and starts `refract()` from a script after first paint: mark it `data-glass` (`data-glass="press"` for a control) and `src/scripts/static-glass.ts` starts it on every BaseLayout page. The theme switch is Glisse's segmented control (`segmented-control.svelte`, light/dark/system). Glisse's `--lg-*` colour tokens are mapped to the site's in `global.css`; tokens Glisse's script reads (`--lg-edge`, `--lg-tint`, `--lg-*-shine`) must stay plain colours, never `light-dark()`. Glass must keep its opaque fallback for missing support, `prefers-reduced-transparency` and `prefers-contrast: more`.
   - The warm paper background is shared by every page.
-- Keep controls mostly square. Rounded surfaces are reserved for search chrome, the header pill, tag pills, the footer panel, and Portfolio work cards; avoid generic rounded cards, heavy shadows, and manual `dark:` color branches.
+- Controls and glass surfaces are rounded, their shape set by `border-radius` (Glisse bends light along it); content stays unboxed. Avoid heavy shadows beyond the glass's own, and manual `dark:` color branches.
 - Use `gap-*` for spacing, `size-*` for equal dimensions, `cn()` for conditional classes, and logical properties for direction-dependent layout.
 - Transition only named properties, restrict hover styling to hover-capable pointers, and honor reduced motion.
 - Theme initialization has two coordinated parts: the early inline bootstrap in `src/layouts/Head.astro` prevents flashes, and `theme-toggle.svelte` owns interaction after hydration. Do not duplicate either responsibility.

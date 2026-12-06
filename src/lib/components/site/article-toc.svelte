@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { scrollFade } from "$lib/attachments/scroll-fade";
+  import { glassLens } from "$lib/glisse/lens.svelte";
 
   interface Heading {
     depth: number;
@@ -111,7 +112,9 @@
 
 <nav
   aria-label="Table of Contents"
-  class="flex min-h-0 flex-col"
+  class="lg-glass flex min-h-0 flex-col rounded-[22px] p-4"
+  data-variant="regular"
+  {@attach glassLens(() => null)}
 >
   <a
     href="#page-top"

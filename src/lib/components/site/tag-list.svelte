@@ -19,7 +19,13 @@
 >
   {#each tags as tag (tag.url)}
     <li>
-      <Badge variant="tag" href={tag.url} class={linkClass}>
+      <Badge
+        variant="tag"
+        href={tag.url}
+        class={linkClass}
+        data-glass="press"
+        data-interactive=""
+      >
         {tag.name}
       </Badge>
     </li>

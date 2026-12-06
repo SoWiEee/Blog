@@ -4,6 +4,7 @@
 	import Command from "./command.svelte";
 	import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from "bits-ui";
 	import type { Snippet } from "svelte";
+	import { glassOn } from "$lib/glisse/lens.svelte";
 
 	let {
 		open = $bindable(false),
@@ -25,6 +26,10 @@
 			showCloseButton?: boolean;
 			class?: string;
 		} = $props();
+
+	// The palette is Glisse glass (regular: frosted enough for its list to read over the page).
+	let content = $state<HTMLElement | null>(null);
+	glassOn(() => content);
 </script>
 
 <Dialog.Root bind:open {...restProps}>
@@ -33,7 +38,9 @@
 		<Dialog.Description>{description}</Dialog.Description>
 	</Dialog.Header>
 	<Dialog.Content
-		class={cn("command-palette top-[max(12dvh,calc(50dvh-220px))] sm:max-w-lg! translate-y-0 gap-0 overflow-hidden rounded-[12px] border border-border bg-popover p-0 shadow-[0_6px_18px_rgb(0_0_0/0.12),0_3px_9px_rgb(0_0_0/0.16),0_1px_1px_rgb(0_0_0/0.16)] ring-0", className)}
+		bind:ref={content}
+		data-variant="regular"
+		class={cn("lg-glass command-palette top-[max(12dvh,calc(50dvh-220px))] sm:max-w-lg! translate-y-0 gap-0 overflow-hidden rounded-[22px] border-0 bg-(--lg-glass) p-0 shadow-[0_6px_18px_rgb(0_0_0/0.12),0_3px_9px_rgb(0_0_0/0.16),0_1px_1px_rgb(0_0_0/0.16)] ring-0", className)}
 		{showCloseButton}
 		{portalProps}
 		fadeOnly

@@ -1,3 +1,4 @@
+import { startGlass } from "@/lib/glisse/static";
 import { createCustomScrollbar } from "./custom-scrollbar";
 
 const prose = document.querySelector<HTMLElement>(".prose");
@@ -125,7 +126,9 @@ if (prose) {
 
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "code-block__copy";
+      button.className = "code-block__copy lg-glass lg-button";
+      button.dataset.icon = "only";
+      button.dataset.size = "sm";
       button.title = "Copy code";
       button.setAttribute("aria-label", "Copy code");
       button.innerHTML = `
@@ -163,6 +166,8 @@ if (prose) {
           if (status) status.textContent = "";
         }, 1500);
       });
+
+      startGlass(button, { press: true });
 
       wrapper.addEventListener("pointerleave", () => {
         if (!button.matches(":focus-visible")) button.blur();

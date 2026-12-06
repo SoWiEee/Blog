@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import Search from "@icons/lucide/search";
-  import { Button } from "$lib/components/ui/button";
+  import { Button as GlassButton } from "$lib/glisse";
   import * as Command from "$lib/components/ui/command";
   import type { PostSummary } from "$lib/types";
 
@@ -130,30 +130,32 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<Button
+<GlassButton
   id="site-search"
-  variant="ghost"
   size="sm"
-  class="command-palette hidden h-7 w-auto justify-start gap-2 rounded-full border-0 bg-[var(--palette-trigger)] px-2 text-[13px] text-muted-foreground hover:bg-[var(--palette-trigger)] hover:text-foreground dark:hover:bg-[var(--palette-trigger)] has-data-[icon=inline-start]:pl-2 md:flex md:pr-1.5 md:has-data-[icon=inline-start]:pl-2.5"
+  class="command-palette hidden pr-1.5 text-muted-foreground md:inline-flex"
   aria-label="Search pages and posts"
   aria-keyshortcuts="Meta+K Control+K"
   onclick={openSearch}
 >
-  <Search data-icon="inline-start" strokeWidth={1.5} aria-hidden="true" />
+  {#snippet icon()}
+    <Search class="size-[16px]" strokeWidth={1.5} aria-hidden="true" />
+  {/snippet}
   <span>Search</span>
-  <kbd class="rounded-full border-0 bg-background px-1.5 py-px font-mono text-[11px] font-medium leading-normal">⌘K</kbd>
-</Button>
-<Button
+  <kbd class="rounded-full border-0 bg-background/60 px-1.5 py-px font-mono text-[11px] font-medium leading-normal">⌘K</kbd>
+</GlassButton>
+<GlassButton
   id="site-search-mobile"
-  variant="ghost"
-  size="icon-lg"
-  class="size-[36px] rounded-full text-muted-foreground hover:bg-transparent md:hidden dark:hover:bg-transparent"
+  size="md"
+  class="md:hidden"
   aria-label="Search pages and posts"
   aria-keyshortcuts="Meta+K Control+K"
   onclick={openSearch}
 >
-  <Search strokeWidth={1.5} aria-hidden="true" />
-</Button>
+  {#snippet icon()}
+    <Search class="size-[16px]" strokeWidth={1.5} aria-hidden="true" />
+  {/snippet}
+</GlassButton>
 
 <Command.Dialog
   bind:open

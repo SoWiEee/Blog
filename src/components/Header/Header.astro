@@ -51,7 +51,7 @@ const mobileNavigation = navigation.map((item) => ({
     class="site-header__shell relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 lg:h-10 lg:gap-x-6 lg:self-center lg:pointer-events-auto"
     data-header-shell
   >
-    <span class="site-header__background" data-header-background aria-hidden="true"></span>
+    <span class="site-header__background lg-glass" data-header-background aria-hidden="true"></span>
 
     <div class="-ml-2.5 col-start-1 row-start-1 flex items-center lg:hidden">
       <MobileMenu pages={mobileNavigation} client:load />

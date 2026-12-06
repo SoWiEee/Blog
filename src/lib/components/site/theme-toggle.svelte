@@ -1,18 +1,29 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
+  import Monitor from "@icons/lucide/monitor";
   import Moon from "@icons/lucide/moon";
   import Sun from "@icons/lucide/sun";
-  import { Button } from "$lib/components/ui/button";
+  import SegmentedControl from "$lib/glisse/segmented-control.svelte";
 
-  type ResolvedTheme = "light" | "dark";
+  type Theme = "light" | "dark" | "system";
 
-  let theme = $state<ResolvedTheme>("light");
-  let nextTheme = $derived<ResolvedTheme>(theme === "dark" ? "light" : "dark");
+  const themes: { value: Theme; label: string }[] = [
+    { value: "light", label: "Light theme" },
+    { value: "dark", label: "Dark theme" },
+    { value: "system", label: "System theme" },
+  ];
+
+  // Null until mounted, so the control shows no selection it can't yet know.
+  let theme = $state<Theme | null>(null);
   let transitionRunning = false;
   let headerClonePopover: HTMLElement | null = null;
 
-  function applyTheme(selectedTheme: ResolvedTheme) {
-    document.documentElement.setAttribute("data-theme", selectedTheme);
+  function applyTheme(selectedTheme: Theme) {
+    if (selectedTheme === "system") {
+      document.documentElement.removeAttribute("data-theme");
+    } else {
+      document.documentElement.setAttribute("data-theme", selectedTheme);
+    }
 
     try {
       localStorage.setItem("theme", selectedTheme);
@@ -87,11 +98,22 @@
     transitionRunning = false;
   }
 
-  async function toggleTheme(event: MouseEvent) {
-    if (transitionRunning) return;
+  function resolved(selectedTheme: Theme) {
+    if (selectedTheme !== "system") return selectedTheme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
 
+  function changeTheme(selectedTheme: Theme, segment: HTMLElement) {
     const root = document.documentElement;
-    const selectedTheme = nextTheme;
+    // The same colours either way (system resolving to the current theme): no circle to draw.
+    if (transitionRunning || resolved(selectedTheme) === resolved(previous)) {
+      applyTheme(selectedTheme);
+      previous = selectedTheme;
+      return;
+    }
+    previous = selectedTheme;
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -104,8 +126,7 @@
       return;
     }
 
-    const button = event.currentTarget as HTMLButtonElement;
-    const rect = button.getBoundingClientRect();
+    const rect = segment.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     const radius = Math.hypot(
@@ -138,43 +159,36 @@
     );
   }
 
-  onMount(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const syncTheme = () => {
-      const explicitTheme = document.documentElement.dataset.theme;
-      theme =
-        explicitTheme === "light" || explicitTheme === "dark"
-          ? explicitTheme
-          : media.matches
-            ? "dark"
-            : "light";
-    };
+  // The theme in effect before a change: the control's value has already moved on by then.
+  let previous: Theme = "system";
 
-    syncTheme();
-    media.addEventListener("change", syncTheme);
-    return () => media.removeEventListener("change", syncTheme);
+  onMount(() => {
+    // Head.astro's bootstrap has applied the stored theme; read back what it chose.
+    const explicitTheme = document.documentElement.dataset.theme;
+    theme = previous =
+      explicitTheme === "light" || explicitTheme === "dark"
+        ? explicitTheme
+        : "system";
   });
 </script>
 
-<Button
+<SegmentedControl
   id="theme-toggle"
-  variant="ghost"
-  size="icon-lg"
-  class="size-[36px] text-muted-foreground hover:bg-transparent hover:text-muted-foreground hover:shadow-none sm:size-7 dark:hover:bg-transparent"
-  aria-label={`Switch to ${nextTheme} theme`}
-  title={`Switch to ${nextTheme} theme`}
-  onclick={toggleTheme}
+  aria-label="Theme"
+  size="sm"
+  items={themes}
+  bind:value={theme}
+  onValueChange={changeTheme}
 >
-  <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
-    <Sun
-      class="motion-safe:transition-transform motion-safe:group-hover/button:rotate-[30deg]"
-      strokeWidth={1.5}
-    />
-  </span>
-  <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
-    <Moon
-      class="motion-safe:transition-transform motion-safe:group-hover/button:-rotate-[18deg]"
-      strokeWidth={1.5}
-    />
-  </span>
-</Button>
+  {#snippet content(item)}
+    <span class="lg-tab-text theme-toggle__icon">
+      {#if item.value === "light"}
+        <Sun strokeWidth={1.5} />
+      {:else if item.value === "dark"}
+        <Moon strokeWidth={1.5} />
+      {:else}
+        <Monitor strokeWidth={1.5} />
+      {/if}
+    </span>
+  {/snippet}
+</SegmentedControl>

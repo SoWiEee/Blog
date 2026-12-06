@@ -56,5 +56,6 @@ The static site builds into `dist/`. The default site URL is `http://localhost:4
   - [Iosevka](https://typeof.net/Iosevka/)
   - [iansui](https://github.com/ButTaiwan/iansui)
 - Style: [Terminimal](https://github.com/pawroman/zola-theme-terminimal/) and [astro-nano](https://github.com/markhorn-dev/astro-nano)
+- Liquid glass: a Svelte port of [Glisse](https://glisse.kelvinzhang.com/) (MIT), in `src/lib/glisse/`
 - Math rendering: [MathJax](https://docs.mathjax.org/en/latest/web/configuration.html)
 - License: [MIT](./LICENSE)

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Command as CommandPrimitive } from "bits-ui";
-	import * as InputGroup from "$lib/components/ui/input-group/index.js";
 	import SearchIcon from "@icons/lucide/search";
 	import { cn } from "$lib/utils.js";
+	import { glassLens } from "$lib/glisse/lens.svelte";
 
 	let {
 		ref = $bindable(null),
@@ -12,23 +12,18 @@
 	}: CommandPrimitive.InputProps = $props();
 </script>
 
-<div data-slot="command-input-wrapper" class="border-b border-border/60">
-	<InputGroup.Root class="h-10 gap-2.5 rounded-none border-0 bg-transparent px-4 shadow-none has-[[data-slot=input-group-control]:focus-visible]:ring-0 *:data-[slot=input-group-addon]:pl-0">
+<!-- A Glisse field (lg-glass lg-input) at the palette's top -->
+<div data-slot="command-input-wrapper" class="p-2 pb-1">
+	<div class="lg-glass lg-input max-w-none" data-size="lg" {@attach glassLens(() => null)}>
+		<span class="lg-input-icon" aria-hidden="true">
+			<SearchIcon strokeWidth={1.5} />
+		</span>
 		<CommandPrimitive.Input
-			{value}
+			bind:value
+			bind:ref
 			data-slot="command-input"
-			class={cn(
-				"h-full w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
-				className
-			)}
+			class={cn("disabled:cursor-not-allowed disabled:opacity-50", className)}
 			{...restProps}
-		>
-			{#snippet child({ props })}
-				<InputGroup.Input {...props} bind:value bind:ref />
-			{/snippet}
-		</CommandPrimitive.Input>
-		<InputGroup.Addon>
-			<SearchIcon class="size-4 shrink-0 opacity-70" strokeWidth={1.5} />
-		</InputGroup.Addon>
-	</InputGroup.Root>
+		/>
+	</div>
 </div>

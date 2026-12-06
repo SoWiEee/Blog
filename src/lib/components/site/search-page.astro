@@ -25,10 +25,11 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
   <!-- Full-width search bar at page top -->
   <div class="tags-page-search" id="tags-page-search">
     <div
-      class="tags-page-search__bar command-palette is-portal-pending"
+      class="tags-page-search__bar lg-glass lg-input command-palette is-portal-pending"
       id="tags-page-search-bar"
+      data-size="lg"
     >
-      <span class="tags-page-search__icon" aria-hidden="true">
+      <span class="tags-page-search__icon lg-input-icon" aria-hidden="true">
         <SearchIcon />
       </span>
       <input
@@ -42,6 +43,12 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
         aria-label="Search posts"
         aria-describedby="tags-page-search-hint"
       />
+      <!-- Glisse's clear button: shown once there is text; empties the field and keeps the focus in it -->
+      <button type="button" class="lg-input-clear" id="tags-page-search-clear" aria-label="Clear search" hidden>
+        <svg viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1ZM8.00 8.99 9.80 10.79 10.79 9.80 8.99 8.00 10.79 6.20 9.80 5.21 8.00 7.01 6.20 5.21 5.21 6.20 7.01 8.00 5.21 9.80 6.20 10.79Z" />
+        </svg>
+      </button>
     </div>
     <p class="tags-page-search__hint" id="tags-page-search-hint">Search article titles and summaries, or choose a tag.</p>
   </div>
@@ -52,7 +59,9 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
       tags.map((tag) => (
         <button
           type="button"
-          class="tags-row__tag"
+          class="tags-row__tag lg-glass"
+          data-glass="press"
+          data-interactive
           data-tag={tag.name}
           aria-pressed="false"
         >
@@ -92,16 +101,14 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     padding-bottom: 0.75rem;
   }
 
+  /* A Glisse field (lg-glass lg-input, lg): here only the full width and the portal's origin. */
   .tags-page-search__bar {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.5rem 0.875rem;
-    border: 0;
-    border-radius: 9999px;
-    background: var(--palette-trigger);
+    max-width: none;
     transform-origin: right center;
+  }
+
+  .tags-page-search__bar :global(.lg-input-clear[hidden]) {
+    display: none;
   }
 
   .tags-page-search__bar.is-portal-pending {
@@ -109,31 +116,9 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     transform: scaleX(0);
   }
 
-  .tags-page-search__icon {
-    display: inline-flex;
-    flex-shrink: 0;
-    color: var(--muted-foreground);
-    font-size: 1rem;
-  }
-
-  .tags-page-search__icon :global(svg) {
-    width: 1em;
-    height: 1em;
-  }
-
   .tags-page-search__input {
-    flex: 1;
-    min-width: 0;
-    border: none;
-    outline: none;
-    background: transparent;
     font-family: var(--font-ui);
     font-size: 1rem;
-    color: var(--foreground);
-  }
-
-  .tags-page-search__input::placeholder {
-    color: var(--muted-foreground);
   }
 
   .tags-page-search__hint {
@@ -219,7 +204,6 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     padding: 0.35em 0.75em;
     border: 0;
     border-radius: 9999px;
-    background: var(--secondary);
     color: var(--foreground);
     font-family: var(--font-mono);
     font-size: 0.8rem;
@@ -228,28 +212,15 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     white-space: nowrap;
     flex-shrink: 0;
     cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
     transition:
       color 150ms ease,
       background-color 150ms ease;
   }
 
+  /* A chosen tag is glass tinted with the accent; a press is the glass's own. */
   .tags-row__tag.is-active {
     color: var(--primary);
-    background: var(--accent);
-  }
-
-  .tags-row__tag:active {
-    background: var(--accent);
-    transform: scale(0.97);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .tags-row__tag:hover {
-      background: var(--accent);
-    }
+    background-color: color-mix(in srgb, var(--accent) 86%, transparent);
   }
 
   /* ── Results ── */
@@ -274,6 +245,8 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
 </style>
 
 <script>
+  import { startGlass } from "@/lib/glisse/static";
+
   (() => {
     const dataEl = document.getElementById("tags-search-data");
     if (!dataEl) return;
@@ -509,13 +482,31 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
       toggleTag(tag);
     });
 
-    input.addEventListener("input", renderResults);
+    const clear = document.getElementById("tags-page-search-clear");
+    const syncClear = () => {
+      if (clear) clear.hidden = !input!.value;
+    };
+    input.addEventListener("input", () => {
+      syncClear();
+      renderResults();
+    });
+    // Kept from taking the focus, so the field keeps it as it empties.
+    clear?.addEventListener("pointerdown", (event) => event.preventDefault());
+    clear?.addEventListener("click", () => {
+      input!.value = "";
+      syncClear();
+      renderResults();
+      input!.focus();
+    });
+    startGlass(bar);
+    syncClear();
 
     input.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
 
       if (input!.value) {
         input!.value = "";
+        syncClear();
         renderResults();
       } else if (selectedTags.size > 0) {
         selectedTags.clear();

@@ -169,7 +169,7 @@ const works: Work[] = [
         {
           works.map((work, index) => (
             <li>
-              <article class="work-card" aria-labelledby={`work-${work.id}`}>
+              <article class="work-card lg-glass" data-variant="regular" data-glass aria-labelledby={`work-${work.id}`}>
                 <figure class="work-plate">
                   <div class="work-preview">
                     <svg role="img" aria-label={`${work.title} 的概念示意圖`} viewBox="0 0 320 220">
@@ -301,26 +301,8 @@ const works: Work[] = [
     gap: 1.75rem;
     overflow: hidden;
     padding: 1.25rem;
-    border: 1px solid var(--portfolio-rule);
-    border-radius: 0.85rem;
-    background:
-      radial-gradient(
-        ellipse 80% 95% at -8% -32%,
-        color-mix(in oklab, var(--portfolio-accent) 13%, transparent),
-        transparent 75%
-      ),
-      linear-gradient(
-        160deg,
-        var(--portfolio-paper),
-        color-mix(in oklab, var(--muted) 70%, var(--background))
-      );
-    box-shadow:
-      inset 0 1px 0 light-dark(rgb(255 255 255 / 70%), rgb(255 255 255 / 8%)),
-      0 18px 38px -32px color-mix(in oklab, var(--foreground) 45%, transparent);
-    transition:
-      border-color 220ms ease,
-      box-shadow 220ms ease,
-      transform 220ms ease;
+    border-radius: 28px;
+    transition: transform 220ms ease;
   }
 
   /* Light sweep, as in Scholar-Space, softened for paper. */
@@ -347,14 +329,6 @@ const works: Work[] = [
     .work-card:hover {
       transform: translateY(-2px);
     }
-  }
-
-  .work-card:hover,
-  .work-card:focus-within {
-    border-color: var(--portfolio-accent);
-    box-shadow:
-      inset 0 1px 0 light-dark(rgb(255 255 255 / 80%), rgb(255 255 255 / 12%)),
-      0 24px 48px -32px color-mix(in oklab, var(--portfolio-accent) 60%, transparent);
   }
 
   .work-card:hover::before,
