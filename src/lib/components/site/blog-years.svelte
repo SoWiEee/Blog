@@ -235,9 +235,9 @@
     inset-inline-end: -0.04em;
     inset-block-end: -0.16em;
     color: var(--year-watermark);
-    font-family: var(--font-pixel);
+    font-family: var(--font-ui);
     font-size: clamp(9rem, 27vw, 27rem);
-    font-weight: 400;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.055em;
     line-height: 0.72;

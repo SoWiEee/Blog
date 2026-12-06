@@ -28,8 +28,3 @@ pnpm-debug.log*
 
 # local draft archive
 /src/drafts/
-
-# pixelcore art projects: keep briefs and pages, not the copied engine or review shots
-/art/*/engine/
-/art/*/shots/
-/art/*/.t0

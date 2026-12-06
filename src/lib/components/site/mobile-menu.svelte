@@ -66,7 +66,7 @@
           <li>
             <a
               class={cn(
-                "flex min-h-11 items-center rounded-full px-3 text-xs no-underline hover:bg-muted hover:text-foreground",
+                "flex min-h-11 items-center rounded-full px-3 text-base no-underline hover:bg-muted hover:text-foreground",
                 page.current ? "text-foreground" : "text-muted-foreground",
               )}
               href={page.url}

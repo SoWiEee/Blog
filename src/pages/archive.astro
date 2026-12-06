@@ -18,7 +18,7 @@ const monthDay = (date: string) =>
   /^\d{4}-(\d{2}-\d{2})/.exec(date.trim())?.[1] ?? date;
 ---
 
-<BaseLayout pageTitle="Archive" scene="archive">
+<BaseLayout pageTitle="Archive">
   <PageHeading title="Archive" />
   {
     groups.size === 0 ? (
@@ -74,9 +74,8 @@ const monthDay = (date: string) =>
 
   .archive-heading h2 {
     margin: 0;
-    font-family: var(--font-pixel);
-    font-size: 1.5rem;
-    font-weight: 400;
+    font-size: clamp(1rem, 3vw, 1.625rem);
+    font-weight: 700;
     text-align: end;
   }
 
@@ -85,7 +84,6 @@ const monthDay = (date: string) =>
   .archive-no-date,
   .archive-tags {
     color: var(--muted-foreground);
-    font-family: var(--font-pixel);
     font-size: var(--text-meta);
   }
 

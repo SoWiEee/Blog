@@ -7,7 +7,7 @@
 			variant: {
 				default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
 				secondary: "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
-				tag: "h-auto min-h-6 rounded-full bg-secondary px-2.5 font-pixel text-xs font-normal whitespace-normal text-muted-foreground no-underline [overflow-wrap:anywhere] [a]:hover:bg-accent [a]:hover:text-accent-foreground",
+				tag: "h-auto min-h-6 rounded-full bg-secondary px-2.5 font-sans font-normal whitespace-normal text-muted-foreground no-underline [overflow-wrap:anywhere] [a]:hover:bg-accent [a]:hover:text-accent-foreground",
 				destructive: "bg-destructive/10 [a]:hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 text-destructive dark:bg-destructive/20",
 				outline: "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
 				ghost: "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",

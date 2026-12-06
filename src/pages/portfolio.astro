@@ -33,8 +33,10 @@ const linkIcons = {
   slides: lucide.icons.presentation.body,
   video: lucide.icons.youtube.body,
 };
-const plateImage = (id: string) =>
-  urlFromBase(import.meta.env.BASE_URL, `assets/portfolio/plates/${id}.png`);
+const previews = urlFromBase(
+  import.meta.env.BASE_URL,
+  "assets/portfolio/previews.svg",
+);
 const plate = (index: number) => String(index + 1).padStart(2, "0");
 
 const works: Work[] = [
@@ -140,7 +142,6 @@ const works: Work[] = [
   pageTitle="Portfolio"
   description="從資安實作出發，走向系統建造與可量測的 GPU AI Infrastructure 研究。"
   lang="zh-Hant"
-  scene="portfolio"
 >
   <PageHeading title="Portfolio">
     從資安實作出發，走向系統建造與可量測的 GPU AI Infrastructure 研究。
@@ -171,14 +172,9 @@ const works: Work[] = [
               <article class="work-card" aria-labelledby={`work-${work.id}`}>
                 <figure class="work-plate">
                   <div class="work-preview">
-                    <img
-                      src={plateImage(work.id)}
-                      alt={`${work.title} 的像素插圖`}
-                      width="160"
-                      height="110"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <svg role="img" aria-label={`${work.title} 的概念示意圖`} viewBox="0 0 320 220">
+                      <use href={`${previews}#${work.id}`} />
+                    </svg>
                   </div>
                   <figcaption lang="en">
                     <span>Plate</span> {plate(index)}
@@ -248,10 +244,10 @@ const works: Work[] = [
   .portfolio-eyebrow {
     margin: 0 0 0.35rem;
     color: var(--portfolio-accent);
-    font-family: var(--font-pixel);
-    font-size: 0.75rem;
-    font-weight: 400;
-    letter-spacing: 0.08em;
+    font-family: var(--font-editorial);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
   }
 
@@ -259,9 +255,10 @@ const works: Work[] = [
   .portfolio-work h2 {
     margin: 0 0 1rem;
     color: var(--foreground);
-    font-family: var(--font-pixel);
-    font-size: 1.5rem;
-    font-weight: 400;
+    font-family: var(--font-editorial);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
 
   .portfolio-overview {
@@ -300,7 +297,7 @@ const works: Work[] = [
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
     gap: 1.75rem;
     overflow: hidden;
     padding: 1.25rem;
@@ -366,7 +363,7 @@ const works: Work[] = [
     transform: translateX(32%) rotate(-8deg);
   }
 
-  /* The preview sits in a mat, like a plate in an exhibition catalogue; kept square so the pixels stay crisp. */
+  /* The preview sits in a mat, like a plate in an exhibition catalogue. */
   .work-plate {
     display: grid;
     gap: 0.6rem;
@@ -375,32 +372,41 @@ const works: Work[] = [
     padding: 0.6rem;
     border: 1px solid var(--portfolio-rule);
     background: var(--background);
+    rotate: -0.6deg;
+    transition: rotate 300ms ease;
   }
 
+  .work-list > li:nth-child(even) .work-plate {
+    rotate: 0.6deg;
+  }
 
+  .work-card:hover .work-plate,
+  .work-card:focus-within .work-plate {
+    rotate: 0deg;
+  }
 
-  /* 2x the 160x110 plate; narrower screens fall back to fitting the column. */
   .work-preview {
-    inline-size: 320px;
-    max-inline-size: 100%;
     overflow: hidden;
     aspect-ratio: 16 / 11;
     background: #171a29;
   }
 
-  /* Pixel art: whole-pixel scaling only, so no hover zoom on the plate. */
-  .work-preview img {
+  .work-preview svg {
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    image-rendering: pixelated;
+    transition: transform 400ms ease;
+  }
+
+  .work-card:hover .work-preview svg {
+    transform: scale(1.06);
   }
 
   .work-plate figcaption {
     color: var(--muted-foreground);
-    font-family: var(--font-pixel);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-editorial);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
     text-align: center;
     text-transform: uppercase;
   }
@@ -422,9 +428,9 @@ const works: Work[] = [
   .work-type {
     margin: 0 0 0.35rem;
     color: var(--portfolio-accent);
-    font-family: var(--font-pixel);
+    font-family: var(--font-editorial);
     font-size: 0.75rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
@@ -552,11 +558,14 @@ const works: Work[] = [
   @media (prefers-reduced-motion: reduce) {
     .work-card,
     .work-card::before,
+    .work-plate,
+    .work-preview svg,
     .work-link {
       transition: none;
     }
 
     .work-card:hover,
+    .work-card:hover .work-preview svg,
     .work-link:active {
       transform: none;
     }

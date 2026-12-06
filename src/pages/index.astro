@@ -4,19 +4,22 @@ import ThemeToggle from "$lib/components/site/theme-toggle.svelte";
 import Head from "@/layouts/Head.astro";
 import { getPostSummaries } from "@/lib/posts";
 import { urlFromBase } from "@/lib/server-utils";
-import "@/styles/home-street.css";
+import "@/styles/self-esteem-home.css";
 
 const url = (path: string) => urlFromBase(import.meta.env.BASE_URL, path);
-// door ids match DOORS in src/game/street.js
-const doors = [
-  { id: "about", label: "About", href: url("about") },
-  { id: "portfolio", label: "Portfolio", href: url("portfolio") },
-  { id: "blog", label: "Blogs", href: url("blog") },
-  { id: "archive", label: "Archive", href: url("archive") },
-  { id: "search", label: "Search", href: url("tags") },
+const navigation = [
+  { label: "Home", href: url("/") },
+  { label: "About", href: url("about") },
+  { label: "Blogs", href: url("blog") },
+  { label: "Archive", href: url("archive") },
+  { label: "Search", href: url("tags") },
 ];
-const posts = getPostSummaries().slice(0, 8);
-const still = url("assets/pixel/street.png");
+const posts = getPostSummaries();
+const [pinned, ...remaining] = posts;
+const featured = remaining.slice(0, 2);
+const cover = pinned?.url === url("posts/rainy-morning-notes")
+  ? url("images/home-rain-cover.webp")
+  : undefined;
 
 const formatDate = (date: string) => {
   const plain = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
@@ -26,128 +29,111 @@ const formatDate = (date: string) => {
 
 <!doctype html>
 <html lang="zh-Hant">
-  <Head description="SoWiEee 的部落格：走進夜晚的像素街道，從門口進入各個分頁。" />
-  <body class="street-page">
-    <a class="skip-link" href="#street-nav">跳至選單</a>
-    <main class="street" id="content" tabindex="-1">
-      <h1 class="sr-only">SoWiEee</h1>
-
-      <header class="street-hud">
-        <a class="street-hud__name" href={url("about")} lang="en">@{profile.author}</a>
-        <nav id="street-nav" class="street-hud__nav" aria-label="主選單" lang="en">
-          {doors.map(({ id, label, href }) => <a href={href} data-door={id}>{label}</a>)}
-        </nav>
-        <div class="street-hud__tools">
-          <button type="button" class="street-hud__board" popovertarget="street-board">布告欄</button>
-          <ThemeToggle client:load />
-          <a href={url("rss.xml")} lang="en">RSS</a>
+  <Head description="SoWiEee 的最新文章與閱讀筆記。" />
+  <body id="page-top" class="magazine-page">
+    <a class="skip-link" href="#content">跳至主要內容</a>
+    <div class:list={["magazine", { "magazine--single": featured.length === 0 }]}>
+      <nav class="blog-part is-menu" aria-label="主選單" lang="en">
+        <div class="menu-links">
+          {
+            navigation.map(({ label, href }) => (
+              <a class="blog-menu" href={href} aria-current={label === "Home" ? "page" : undefined}>{label}</a>
+            ))
+          }
         </div>
-      </header>
+        <div class="menu-utilities">
+          <div class="mention">
+            <a href={url("about")} class="blog-menu mention-link">@{profile.author}</a>
+            <ThemeToggle client:load />
+          </div>
+          <a href={url("rss.xml")} class="blog-menu subscribe">Subscribe via RSS</a>
+        </div>
+      </nav>
 
-      <div class="street-stage">
-        <img
-          class="street-still"
-          src={still}
-          width="320"
-          height="180"
-          alt="夜晚的街道：路燈下五間店面依序是 About、Portfolio、Blog、Archive 與 Search，最左邊立著一面布告欄。"
-        />
-        <canvas class="street-view" hidden tabindex="0" aria-label="像素街道：用方向鍵走路，在門口按 Enter 或上鍵進入；也可以直接點門或上方選單。"></canvas>
-      </div>
+      <main class="blog-header-container" id="content" tabindex="-1">
+        <h1 class="blog-big__title" lang="en">SoWiEee</h1>
 
-      <p class="street-hint" aria-live="polite" hidden></p>
-
-      <section id="street-board" class="street-board" popover aria-labelledby="street-board-title">
-        <h2 id="street-board-title">布告欄</h2>
         {
-          posts.length > 0 ? (
-            <ol role="list">
-              {posts.map((post) => (
-                <li>
-                  <a href={post.url}>{post.title}</a>
-                  {post.pubDate && <time datetime={post.pubDate}>{formatDate(post.pubDate)}</time>}
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p>目前還沒有文章。</p>
-          )
+          pinned ? (
+            <>
+              <div class="header-article pinned-label" lang="en">
+                <div class="blog-menu rounded small-title">Pinned Issue</div>
+              </div>
+              {pinned.pubDate && <div class="header-article">
+                <div class="blog-menu small-title date">
+                  <time datetime={pinned.pubDate}>{formatDate(pinned.pubDate)}</time>
+                </div>
+              </div>}
+              <div class="page-number" aria-hidden="true">NO. 01</div>
+              <article class="blog-article">
+                {cover && <img src={cover} width="1280" height="854" alt="" fetchpriority="high" />}
+                <h2>{pinned.title}</h2>
+                <div class="blog-detail">
+                  <span lang="en">By {profile.author}</span>
+                  <span lang="en">{pinned.readingTime}</span>
+                </div>
+                {pinned.description && <p>{pinned.description}</p>}
+                <a class="see-more" href={pinned.url} lang="en">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 10l5 5-5 5M4 4v7a4 4 0 004 4h12" />
+                  </svg>
+                  Read article<span class="sr-only"> — {pinned.title}</span>
+                </a>
+              </article>
+            </>
+          ) : <p class="blog-empty">目前還沒有文章。</p>
         }
-        <p class="street-board__more"><a href={url("blog")}>所有文章 →</a></p>
-        <button type="button" popovertarget="street-board" popovertargetaction="hide">關閉</button>
-      </section>
-    </main>
+      </main>
 
+      {featured.length > 0 && <aside class="blog-part right-blog" aria-labelledby="featured-heading">
+        <div class="marquee">
+          <div class="marquee-track" aria-hidden="true">
+            {
+              [0, 1].map(() => (
+                <div class="marquee-items">
+                  {posts.slice(0, 3).map((post) => <span>{post.title}</span>)}
+                </div>
+              ))
+            }
+          </div>
+          <button class="marquee-toggle" type="button" aria-label="Pause scrolling headlines" hidden>Pause</button>
+        </div>
+        <div class="blog-right-title-container" lang="en">
+          <h2 id="featured-heading" class="blog-right-title">Featured Articles</h2>
+          <a href={url("blog")} class="blog-menu rounded">All articles</a>
+        </div>
+        <div class="blog-right">
+          {
+            featured.map((post, index) => (
+              <article class="blog-right-container">
+                <div class="blog-title-date">
+                  <span class="blog-right-page" aria-hidden="true">{index + 1}</span>
+                  {post.pubDate && <time class="date" datetime={post.pubDate}>{formatDate(post.pubDate)}</time>}
+                </div>
+                <h3 class="blog-right-page-title"><a href={post.url}>{post.title}</a></h3>
+                {post.description && <p class="blog-right-page-subtitle">{post.description}</p>}
+              </article>
+            ))
+          }
+        </div>
+      </aside>}
+    </div>
     <script>
-      const stage = document.querySelector<HTMLElement>(".street-stage")!;
-      const canvas = document.querySelector<HTMLCanvasElement>(".street-view")!;
-      const still = document.querySelector<HTMLImageElement>(".street-still")!;
-      const hint = document.querySelector<HTMLElement>(".street-hint")!;
-      const board = document.getElementById("street-board")!;
-      const links = new Map(
-        [...document.querySelectorAll<HTMLAnchorElement>("[data-door]")].map((a) => [a.dataset.door!, a]),
-      );
-      const labels: Record<string, string> = { board: "布告欄" };
-      for (const [id, a] of links) labels[id] = a.textContent ?? id;
-
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const webgl2 = !!document.createElement("canvas").getContext("webgl2");
-
-      async function boot() {
-        const { mountStreet, viewWidth } = await import("@/game/street.js");
-        const rect = stage.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        // whole-number scale set by the height; the width fills the stage at that scale
-        const k = Math.max(1, Math.floor((rect.height * dpr) / 180));
-        const width = viewWidth((rect.width * dpr) / k / 180);
-        canvas.hidden = false;
-        const street = await mountStreet({
-          canvas,
-          width,
-          onNear(id) {
-            hint.hidden = !id;
-            if (id) hint.textContent = id === "board" ? "按 Enter 或 ↑ 看布告欄" : `按 Enter 或 ↑ 進入 ${labels[id]}`;
-          },
-          onBoard: () => board.showPopover(),
-          onEnter(id) {
-            const href = links.get(id)?.href;
-            if (!href) return;
-            sessionStorage.setItem("street:door", id);
-            document.body.classList.add("is-leaving");
-            setTimeout(() => location.assign(href), 320);
-          },
-        });
-        still.hidden = true;
-        street.app.start();
-
-        for (const [id, a] of links) {
-          a.addEventListener("click", (event) => {
-            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            street.walkTo(id);
-            canvas.focus({ preventScroll: true });
-          });
-        }
-        window.addEventListener("keydown", (event) => {
-          const free = document.activeElement === canvas || document.activeElement === document.body;
-          if (event.key === "Enter" && free) street.activate();
-          if (free && ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(event.key)) event.preventDefault();
-        });
-        // back from a page that was entered through a door: the bfcache keeps the closed-door state
-        window.addEventListener("pageshow", (event) => {
-          if (!event.persisted) return;
-          document.body.classList.remove("is-leaving");
-          street.reset();
-        });
-      }
-
-      if (!reduced && webgl2) {
-        boot().catch((error) => {
-          console.error(error);
-          canvas.hidden = true;
-          still.hidden = false;
-        });
-      }
+      const marquee = document.querySelector<HTMLElement>(".marquee");
+      const toggle = marquee?.querySelector<HTMLButtonElement>(".marquee-toggle");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const syncMotion = () => {
+        marquee?.classList.toggle("is-ready", !reducedMotion.matches);
+        if (toggle) toggle.hidden = reducedMotion.matches;
+      };
+      syncMotion();
+      reducedMotion.addEventListener("change", syncMotion);
+      toggle?.addEventListener("click", () => {
+        const paused = marquee?.classList.toggle("is-paused") ?? false;
+        toggle.setAttribute("aria-label", paused ? "Resume scrolling headlines" : "Pause scrolling headlines");
+        toggle.textContent = paused ? "Play" : "Pause";
+      });
     </script>
+    <script src="@/scripts/page-scrollbar.ts"></script>
   </body>
 </html>

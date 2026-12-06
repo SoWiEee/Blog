@@ -1,6 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "exclude": ["dist", "art", "src/game/engine"],
   "compilerOptions": {
     "strictNullChecks": true,
     "paths": {

@@ -38,7 +38,7 @@
         </a>
       </h2>
       <div
-        class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-pixel text-meta text-muted-foreground"
+        class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-meta text-muted-foreground"
       >
         {#if post.pubDate && !Number.isNaN(Date.parse(post.pubDate))}
           <time class="whitespace-nowrap" datetime={post.pubDate}>
