@@ -181,6 +181,19 @@
     scrollbar-color: var(--border) transparent;
   }
 
+  /* The site's artwork, faded behind every page so the content stays the clearest thing on it. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* A veil of the page's own colour over the artwork: lighter on paper, deeper at night. */
+    background:
+      linear-gradient(light-dark(rgb(247 246 241 / 0.82), rgb(29 30 32 / 0.9))),
+      url("/images/site-background.webp") center / cover no-repeat;
+  }
+
   html::-webkit-scrollbar {
     width: 6px;
     height: 6px;
