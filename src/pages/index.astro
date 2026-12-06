@@ -17,9 +17,6 @@ const navigation = [
 const posts = getPostSummaries();
 const [pinned, ...remaining] = posts;
 const featured = remaining.slice(0, 2);
-const cover = pinned?.url === url("posts/rainy-morning-notes")
-  ? url("images/home-rain-cover.webp")
-  : undefined;
 
 const formatDate = (date: string) => {
   const plain = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
@@ -66,7 +63,6 @@ const formatDate = (date: string) => {
               </div>}
               <div class="page-number" aria-hidden="true">NO. 01</div>
               <article class="blog-article">
-                {cover && <img src={cover} width="1280" height="854" alt="" fetchpriority="high" />}
                 <h2>{pinned.title}</h2>
                 <div class="blog-detail">
                   <span lang="en">By {profile.author}</span>
