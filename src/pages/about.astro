@@ -6,7 +6,7 @@ import { Content as Selfie, frontmatter as profile } from "#/selfie.md";
 const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
 ---
 
-<BaseLayout pageTitle="About" description={profile.bio} lang="zh-Hant">
+<BaseLayout pageTitle="About" description={profile.bio} lang="zh-Hant" scene="about">
   <aside
     aria-label="作者資料"
     class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-4 border-b border-border pb-6 sm:mb-10"

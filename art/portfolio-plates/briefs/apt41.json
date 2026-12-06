@@ -1,0 +1,377 @@
+{
+  "size": [
+    160,
+    110
+  ],
+  "scene": [
+    1,
+    1
+  ],
+  "planes": [
+    "mid",
+    "far"
+  ],
+  "backdrop": false,
+  "shapes": [
+    {
+      "id": "wall",
+      "plane": "far",
+      "box": [
+        0,
+        0,
+        1,
+        0.74
+      ],
+      "tone": "#2b3047",
+      "role": "mass",
+      "form": "flat",
+      "pattern": {
+        "kind": "panels",
+        "cell": 0.16
+      }
+    },
+    {
+      "id": "floor",
+      "plane": "play",
+      "box": [
+        0,
+        0.72,
+        1,
+        0.28
+      ],
+      "tone": "#3b4054",
+      "role": "mass",
+      "form": {
+        "kind": "plane",
+        "pitch": 62,
+        "horizon": 0.55
+      },
+      "pattern": {
+        "kind": "tiles",
+        "cell": 0.1
+      }
+    },
+    {
+      "id": "desk",
+      "plane": "play",
+      "box": [
+        0.52,
+        0.58,
+        0.44,
+        0.06
+      ],
+      "tone": "#6e5c49",
+      "role": "mass",
+      "form": "flat",
+      "pattern": {
+        "kind": "boards",
+        "cell": 0.04
+      }
+    },
+    {
+      "id": "desk-leg-l",
+      "plane": "play",
+      "box": [
+        0.54,
+        0.64,
+        0.035,
+        0.13
+      ],
+      "tone": "#4f4236",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "desk-leg-r",
+      "plane": "play",
+      "box": [
+        0.9049999999999999,
+        0.64,
+        0.035,
+        0.13
+      ],
+      "tone": "#4f4236",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "board",
+      "plane": "mid",
+      "box": [
+        0.08,
+        0.1,
+        0.56,
+        0.48
+      ],
+      "tone": "#9a7a55",
+      "role": "mass",
+      "form": "flat",
+      "pattern": {
+        "kind": "clumps",
+        "cell": 0.03
+      }
+    },
+    {
+      "id": "frame",
+      "plane": "mid",
+      "box": [
+        0.06,
+        0.08,
+        0.6,
+        0.02
+      ],
+      "tone": "#5a4636",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "note-1",
+      "plane": "mid",
+      "box": [
+        0.12,
+        0.16,
+        0.12,
+        0.12
+      ],
+      "tone": "#e8e0cc",
+      "role": "mass",
+      "form": "flat",
+      "group": "note"
+    },
+    {
+      "id": "note-2",
+      "plane": "mid",
+      "box": [
+        0.32,
+        0.14,
+        0.12,
+        0.14
+      ],
+      "tone": "#e3dac4",
+      "role": "mass",
+      "form": "flat",
+      "group": "note"
+    },
+    {
+      "id": "note-3",
+      "plane": "mid",
+      "box": [
+        0.48,
+        0.3,
+        0.12,
+        0.12
+      ],
+      "tone": "#e8e0cc",
+      "role": "mass",
+      "form": "flat",
+      "group": "note"
+    },
+    {
+      "id": "note-4",
+      "plane": "mid",
+      "box": [
+        0.16,
+        0.38,
+        0.14,
+        0.12
+      ],
+      "tone": "#ddd3bc",
+      "role": "mass",
+      "form": "flat",
+      "group": "note"
+    },
+    {
+      "id": "photo",
+      "plane": "mid",
+      "box": [
+        0.34,
+        0.36,
+        0.1,
+        0.14
+      ],
+      "tone": "#4b5470",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "string-1",
+      "plane": "mid",
+      "outline": [
+        [
+          0.18,
+          0.18
+        ],
+        [
+          0.38,
+          0.16
+        ],
+        [
+          0.38,
+          0.175
+        ],
+        [
+          0.18,
+          0.195
+        ]
+      ],
+      "tone": "#d8403f",
+      "role": "mass",
+      "form": "flat",
+      "unlit": true
+    },
+    {
+      "id": "string-2",
+      "plane": "mid",
+      "outline": [
+        [
+          0.38,
+          0.16
+        ],
+        [
+          0.54,
+          0.32
+        ],
+        [
+          0.53,
+          0.33
+        ],
+        [
+          0.37,
+          0.175
+        ]
+      ],
+      "tone": "#d8403f",
+      "role": "mass",
+      "form": "flat",
+      "unlit": true
+    },
+    {
+      "id": "string-3",
+      "plane": "mid",
+      "outline": [
+        [
+          0.54,
+          0.32
+        ],
+        [
+          0.23,
+          0.4
+        ],
+        [
+          0.23,
+          0.415
+        ],
+        [
+          0.54,
+          0.335
+        ]
+      ],
+      "tone": "#d8403f",
+      "role": "mass",
+      "form": "flat",
+      "unlit": true
+    },
+    {
+      "id": "lamp-arm",
+      "plane": "play",
+      "box": [
+        0.86,
+        0.34,
+        0.02,
+        0.24
+      ],
+      "tone": "#3c4258",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "lamp-head",
+      "plane": "play",
+      "outline": [
+        [
+          0.76,
+          0.3
+        ],
+        [
+          0.9,
+          0.3
+        ],
+        [
+          0.86,
+          0.38
+        ],
+        [
+          0.8,
+          0.38
+        ]
+      ],
+      "tone": "#3c4258",
+      "role": "mass",
+      "form": "relief"
+    },
+    {
+      "id": "bulb",
+      "plane": "play",
+      "box": [
+        0.8,
+        0.37,
+        0.06,
+        0.025
+      ],
+      "tone": "#ffd9a0",
+      "role": "light",
+      "emis": 110
+    }
+  ],
+  "light": {
+    "key": {
+      "azimuth": 140,
+      "elevation": 40,
+      "behind": false,
+      "color": "#a9bce6",
+      "intensity": 0.95
+    },
+    "fill": {
+      "near": 0.3,
+      "far": 0.38
+    },
+    "haze": {
+      "color": "#22273a",
+      "from": 0.2,
+      "to": 0.5
+    },
+    "lamps": [
+      {
+        "x": 0.83,
+        "y": 0.42,
+        "radius": 0.55,
+        "color": "#ffcf8a",
+        "plane": "play"
+      }
+    ],
+    "mirrors": []
+  },
+  "motion": [],
+  "regions": [
+    {
+      "name": "board",
+      "box": [
+        0.08,
+        0.1,
+        0.56,
+        0.48
+      ],
+      "shape": "board"
+    },
+    {
+      "name": "desk",
+      "box": [
+        0.52,
+        0.58,
+        0.44,
+        0.06
+      ],
+      "shape": "desk"
+    }
+  ]
+}

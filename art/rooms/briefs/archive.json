@@ -1,0 +1,649 @@
+{
+ "size": [
+  320,
+  96
+ ],
+ "scene": [
+  1,
+  1
+ ],
+ "start": [
+  0.1875,
+  1
+ ],
+ "planes": [
+  "mid",
+  "far"
+ ],
+ "backdrop": false,
+ "shapes": [
+  {
+   "id": "wall",
+   "plane": "far",
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    0.90625
+   ],
+   "tone": "#4a4f5c",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.12
+   }
+  },
+  {
+   "id": "skirting",
+   "plane": "mid",
+   "box": [
+    0.0,
+    0.84375,
+    1.0,
+    0.04167
+   ],
+   "tone": "#1c1820",
+   "role": "mass",
+   "form": "flat"
+  },
+  {
+   "id": "floor",
+   "plane": "play",
+   "box": [
+    0.0,
+    0.88542,
+    1.0,
+    0.11458
+   ],
+   "tone": "#4a4a52",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "tiles",
+    "cell": 0.08
+   },
+   "cast": "slab"
+  },
+  {
+   "id": "door-frame",
+   "plane": "mid",
+   "box": [
+    0.0375,
+    0.54167,
+    0.06875,
+    0.34375
+   ],
+   "tone": "#2a2230",
+   "role": "mass",
+   "form": "flat"
+  },
+  {
+   "id": "door",
+   "plane": "play",
+   "box": [
+    0.04375,
+    0.57292,
+    0.05625,
+    0.3125
+   ],
+   "tone": "#4a3428",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "boards",
+    "cell": 0.05
+   },
+   "cast": "none"
+  },
+  {
+   "id": "door-knob",
+   "plane": "play",
+   "box": [
+    0.0875,
+    0.71875,
+    0.00625,
+    0.02083
+   ],
+   "tone": "#c8a060",
+   "role": "accent",
+   "cast": "none"
+  },
+  {
+   "id": "cabinet-0",
+   "plane": "play",
+   "box": [
+    0.1625,
+    0.45833,
+    0.1125,
+    0.42708
+   ],
+   "tone": "#6a7080",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.1
+   },
+   "cast": "none",
+   "group": "cabinet"
+  },
+  {
+   "id": "handle-0-0",
+   "plane": "play",
+   "box": [
+    0.20938,
+    0.52083,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-0-1",
+   "plane": "play",
+   "box": [
+    0.20938,
+    0.65625,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-0-2",
+   "plane": "play",
+   "box": [
+    0.20938,
+    0.79167,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "cabinet-1",
+   "plane": "play",
+   "box": [
+    0.2875,
+    0.45833,
+    0.1125,
+    0.42708
+   ],
+   "tone": "#6a7080",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.1
+   },
+   "cast": "none",
+   "group": "cabinet"
+  },
+  {
+   "id": "handle-1-0",
+   "plane": "play",
+   "box": [
+    0.33437,
+    0.52083,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-1-1",
+   "plane": "play",
+   "box": [
+    0.33437,
+    0.65625,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-1-2",
+   "plane": "play",
+   "box": [
+    0.33437,
+    0.79167,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "cabinet-2",
+   "plane": "play",
+   "box": [
+    0.4125,
+    0.45833,
+    0.1125,
+    0.42708
+   ],
+   "tone": "#6a7080",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.1
+   },
+   "cast": "none",
+   "group": "cabinet"
+  },
+  {
+   "id": "handle-2-0",
+   "plane": "play",
+   "box": [
+    0.45937,
+    0.52083,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-2-1",
+   "plane": "play",
+   "box": [
+    0.45937,
+    0.65625,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-2-2",
+   "plane": "play",
+   "box": [
+    0.45937,
+    0.79167,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "cabinet-3",
+   "plane": "play",
+   "box": [
+    0.5375,
+    0.45833,
+    0.1125,
+    0.42708
+   ],
+   "tone": "#6a7080",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.1
+   },
+   "cast": "none",
+   "group": "cabinet"
+  },
+  {
+   "id": "handle-3-0",
+   "plane": "play",
+   "box": [
+    0.58437,
+    0.52083,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-3-1",
+   "plane": "play",
+   "box": [
+    0.58437,
+    0.65625,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-3-2",
+   "plane": "play",
+   "box": [
+    0.58437,
+    0.79167,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "cabinet-4",
+   "plane": "play",
+   "box": [
+    0.6625,
+    0.45833,
+    0.1125,
+    0.42708
+   ],
+   "tone": "#6a7080",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.1
+   },
+   "cast": "none",
+   "group": "cabinet"
+  },
+  {
+   "id": "handle-4-0",
+   "plane": "play",
+   "box": [
+    0.70937,
+    0.52083,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-4-1",
+   "plane": "play",
+   "box": [
+    0.70937,
+    0.65625,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-4-2",
+   "plane": "play",
+   "box": [
+    0.70937,
+    0.79167,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "cabinet-5",
+   "plane": "play",
+   "box": [
+    0.7875,
+    0.45833,
+    0.1125,
+    0.42708
+   ],
+   "tone": "#6a7080",
+   "role": "mass",
+   "form": "flat",
+   "pattern": {
+    "kind": "panels",
+    "cell": 0.1
+   },
+   "cast": "none",
+   "group": "cabinet"
+  },
+  {
+   "id": "handle-5-0",
+   "plane": "play",
+   "box": [
+    0.83437,
+    0.52083,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-5-1",
+   "plane": "play",
+   "box": [
+    0.83437,
+    0.65625,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "handle-5-2",
+   "plane": "play",
+   "box": [
+    0.83437,
+    0.79167,
+    0.01875,
+    0.02083
+   ],
+   "tone": "#c8ccd6",
+   "role": "accent",
+   "cast": "none",
+   "group": "handle"
+  },
+  {
+   "id": "box-0",
+   "plane": "play",
+   "box": [
+    0.175,
+    0.35417,
+    0.06875,
+    0.10417
+   ],
+   "tone": "#9a8058",
+   "role": "mass",
+   "form": "flat",
+   "cast": "none",
+   "group": "box"
+  },
+  {
+   "id": "box-1",
+   "plane": "play",
+   "box": [
+    0.30625,
+    0.33333,
+    0.0875,
+    0.125
+   ],
+   "tone": "#9a8058",
+   "role": "mass",
+   "form": "flat",
+   "cast": "none",
+   "group": "box"
+  },
+  {
+   "id": "box-2",
+   "plane": "play",
+   "box": [
+    0.5625,
+    0.36458,
+    0.0625,
+    0.09375
+   ],
+   "tone": "#9a8058",
+   "role": "mass",
+   "form": "flat",
+   "cast": "none",
+   "group": "box"
+  },
+  {
+   "id": "box-3",
+   "plane": "play",
+   "box": [
+    0.69375,
+    0.34375,
+    0.08125,
+    0.11458
+   ],
+   "tone": "#9a8058",
+   "role": "mass",
+   "form": "flat",
+   "cast": "none",
+   "group": "box"
+  },
+  {
+   "id": "box-4",
+   "plane": "play",
+   "box": [
+    0.83125,
+    0.35417,
+    0.06875,
+    0.10417
+   ],
+   "tone": "#9a8058",
+   "role": "mass",
+   "form": "flat",
+   "cast": "none",
+   "group": "box"
+  },
+  {
+   "id": "cord-0",
+   "plane": "mid",
+   "box": [
+    0.375,
+    0.0,
+    0.00313,
+    0.125
+   ],
+   "tone": "#1c1c22",
+   "role": "mass",
+   "form": "flat",
+   "group": "cord"
+  },
+  {
+   "id": "bulb-0",
+   "plane": "mid",
+   "box": [
+    0.36875,
+    0.125,
+    0.01562,
+    0.05208
+   ],
+   "tone": "#fff0c8",
+   "role": "light",
+   "kind": "ellipse",
+   "emis": 110,
+   "group": "bulb"
+  },
+  {
+   "id": "cord-1",
+   "plane": "mid",
+   "box": [
+    0.725,
+    0.0,
+    0.00313,
+    0.125
+   ],
+   "tone": "#1c1c22",
+   "role": "mass",
+   "form": "flat",
+   "group": "cord"
+  },
+  {
+   "id": "bulb-1",
+   "plane": "mid",
+   "box": [
+    0.71875,
+    0.125,
+    0.01562,
+    0.05208
+   ],
+   "tone": "#fff0c8",
+   "role": "light",
+   "kind": "ellipse",
+   "emis": 110,
+   "group": "bulb"
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 100,
+   "elevation": 50,
+   "behind": false,
+   "color": "#8fa4d8",
+   "intensity": 0.6
+  },
+  "fill": {
+   "near": 0.55,
+   "far": 0.55
+  },
+  "haze": {
+   "color": "#2a3050",
+   "from": 0.2,
+   "to": 0.35
+  },
+  "lamps": [
+   {
+    "x": 0.375,
+    "y": 0.15625,
+    "radius": 0.5,
+    "color": "#fff0c8",
+    "plane": "play"
+   },
+   {
+    "x": 0.725,
+    "y": 0.15625,
+    "radius": 0.5,
+    "color": "#fff0c8",
+    "plane": "play"
+   }
+  ],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": []
+}

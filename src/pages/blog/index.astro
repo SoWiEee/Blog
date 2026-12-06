@@ -40,7 +40,7 @@ for (const { year, posts: yearPosts } of yearGroups) {
 }
 ---
 
-<BaseLayout pageTitle={pageTitle} mainClass="pb-8 pt-4 sm:pb-10 sm:pt-5">
+<BaseLayout pageTitle={pageTitle} mainClass="pb-8 pt-4 sm:pb-10 sm:pt-5" scene="blog">
   <h1 class="sr-only">Blog</h1>
   <div id="blog-archive" class="relative">
     <BlogYears {years} client:load />
@@ -90,9 +90,8 @@ for (const { year, posts: yearPosts } of yearGroups) {
   }
 
   .post-meta {
-    font-family: Georgia, var(--font-ui);
-    font-size: 1rem;
-    font-style: italic;
+    font-family: var(--font-pixel);
+    font-size: var(--text-meta);
   }
 
   .post-title {
@@ -118,7 +117,7 @@ for (const { year, posts: yearPosts } of yearGroups) {
   .post-tags {
     margin-block: 1em 0;
     padding: 0;
-    font-family: var(--font-ui);
+    font-family: var(--font-pixel);
     font-size: var(--text-meta);
     list-style: none;
     overflow-wrap: anywhere;

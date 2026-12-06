@@ -10,7 +10,7 @@ The visual identity is "terminal on paper": local Arimo typography for interface
 
 The bundled Hack and Iosevka webfonts are subset to keep the payload small. Preserve their default OpenType features and character coverage when regenerating them; do not replace them with full upstream files without checking the size budget.
 
-Iansui (芫荽) is subset to the characters the site's source uses. The full font lives in `fonts-src/` and is never served; after adding content with new CJK characters, run `pnpm fonts:iansui` (Python with fonttools and brotli) and commit the regenerated `public/fonts/Iansui-Regular.woff2`. Missing glyphs fall back to LINE Seed TW.
+Iansui (芫荽) is subset to the characters the site's source uses. The full font lives in `fonts-src/` and is never served; after adding content with new CJK characters, run `pnpm fonts:subset` (Python with fonttools and brotli) and commit the regenerated `public/fonts/Iansui-Regular.woff2`. Missing glyphs fall back to LINE Seed TW.
 
 ## Stack and commands
 
@@ -45,13 +45,14 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - `src/lib/types.ts`: shared frontmatter and serializable data contracts.
 - `src/lib/server-utils.ts`: Node-only filesystem and URL utilities.
 - `src/lib/utils.ts`: browser-safe utilities shared by hydrated components.
+- `src/game/`: the live home street (`street.js`, its generated `street.plan.json`), the subpage rooms (`room.js`, `rooms/*.plan.json`, mounted by `src/components/PixelScene.astro` through `BaseLayout`'s `scene` prop), what they share (`kit.js`) and the vendored, patched pixelcore engine (`engine/`, see its README; excluded from type-checking and formatting).
 - `src/scripts/article.ts`: article-only overflow, keyboard, copy, and disclosure behavior.
 - `src/scripts/custom-scrollbar.ts`: shared page/code scrollbar geometry and pointer handling.
 - `src/scripts/page-scrollbar.ts`: document scrollbar bootstrap and native-scrollbar fallback.
 - `src/styles/global.css`: Tailwind entry point, semantic tokens, shared layout primitives, and global content styles.
 - `tailwind.config.mjs`: the detailed typography/prose specification retained through `@config`.
 - `public/`: local webfonts, favicons, and the authored `selfie.md` home-page content.
-- `asset/`: README screenshots; refresh only from a visually reviewed final build.
+- `art/`: pixelcore sources for the pixel art (briefs, `make_brief*.py`). `art/home-street/make_brief.py` writes `src/game/street.plan.json` and `art/rooms/make_briefs.py` the room briefs for `src/game/rooms/*.plan.json` (both via `refkit.mjs plan --brief`); `art/rooms/index.html?room=<id>` is where the room stills are shot (`shot.mjs --viewport 320x96`). Regenerating needs the pixelcore skill in `.claude/skills/pixelcore` (not committed), Chromium, and ffmpeg. Test live pages with `PX_GPU=hardware` (Windows default: Direct3D 11), not only Vulkan: D3D11 is what visitors get and the stricter backend.
 
 ## Content and routing invariants
 
@@ -92,10 +93,12 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - Reuse semantic tokens such as `bg-background`, `text-foreground`, `text-muted-foreground`, `text-primary`, `border-border`, and `border-input`. Add a role token when an existing role does not fit rather than borrowing an unrelated token.
 - Style roles: modern and quiet by default; handwriting only where the author's own voice speaks.
   - Arimo, Hack, and Iosevka carry body text, navigation, metadata, tags, and code.
+  - Cubic 11 (`--font-pixel`, also `font-mono`) is the pixel chrome face: navigation, buttons, tags, dates and other metadata, index-page titles, the footer, and the home magazine labels. Keep it at 12, 24, or 36px (its 12px em) and weight 400; never use it for article prose or article headings.
   - Iansui (`--font-iansui`) is reserved for personal voice: post excerpts, the home tagline, About/Portfolio reflections, Portfolio work titles, and `<aside class="reflection">` asides in Markdown. Do not use it for body text, code-adjacent content, or controls.
   - One accent: `--primary` blue. Do not introduce page-specific accent hues.
   - Glass (`backdrop-filter`) belongs only to the scrolled header pill and must keep an opaque fallback for missing support and `prefers-reduced-transparency`.
   - The warm paper background is shared by every page.
+  - Pixel art: the home page is a live pixelcore scene (`src/game/street.js`), loaded lazily after first paint, with the `gi` and `sun` light passes off and the rim patch kept (Direct3D 11). It shows its pre-rendered still (`public/assets/pixel/street.png`) without JavaScript, without WebGL2, and under `prefers-reduced-motion: reduce`, and every door also exists as a real link. About, Portfolio, Blog, Archive and Search (demo data only) each open with a live 320x96 room (`src/game/room.js`) under the same rules, with its still in `public/assets/pixel/rooms/`; a room reads keys from its focused canvas only, so the page keeps its arrow-key scrolling, and the site header is its real way home. Article pages have no room. Everything else is pre-rendered: PNG stills and H.264 loops under `public/assets/` (Portfolio plates, the 404 loop). All of it is shown at whole-number scales with `image-rendering: pixelated`; do not rotate or fractionally scale it.
 - Keep controls mostly square. Rounded surfaces are reserved for search chrome, the header pill, tag pills, the footer panel, and Portfolio work cards; avoid generic rounded cards, heavy shadows, and manual `dark:` color branches.
 - Use `gap-*` for spacing, `size-*` for equal dimensions, `cn()` for conditional classes, and logical properties for direction-dependent layout.
 - Transition only named properties, restrict hover styling to hover-capable pointers, and honor reduced motion.
@@ -117,6 +120,5 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 2. Run `pnpm format:check` and `pnpm build`.
 3. Serve the production build with `pnpm preview` and exercise the changed interface in a real browser; do not treat typechecking as behavioral verification.
 4. For discovery or routing changes, inspect the generated route manifest and confirm top-level/nested/RSS/tag membership explicitly.
-5. Review screenshots before updating `asset/preview_*.png`.
-6. Check `git diff --check` and confirm no unintended changes under `src/pages/posts/**` or `public/selfie.md`.
-7. Report checks actually run and any remaining warnings honestly. Do not commit or push unless the user asks.
+5. Check `git diff --check` and confirm no unintended changes under `src/pages/posts/**` or `public/selfie.md`.
+6. Report checks actually run and any remaining warnings honestly. Do not commit or push unless the user asks.

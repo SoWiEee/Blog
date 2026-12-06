@@ -4,6 +4,7 @@
     "includes": [
       "src/**/*.css",
       "src/**/*.js",
+      "!src/game/engine",
       "src/**/*.ts",
       "*.json",
       "*.mjs",

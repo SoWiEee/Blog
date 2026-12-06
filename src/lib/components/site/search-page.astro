@@ -20,7 +20,7 @@ const stressPreview = Boolean(fixture);
 const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
 ---
 
-<BaseLayout pageTitle="Search" mainClass="py-0 sm:py-0">
+<BaseLayout pageTitle="Search" mainClass="py-0 sm:py-0" scene={dataMode === "demo" ? "search" : undefined}>
   <h1 class="sr-only">Search posts</h1>
   <!-- Full-width search bar at page top -->
   <div class="tags-page-search" id="tags-page-search">

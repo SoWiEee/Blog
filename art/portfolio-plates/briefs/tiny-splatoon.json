@@ -1,0 +1,295 @@
+{
+  "size": [
+    160,
+    110
+  ],
+  "scene": [
+    1,
+    1
+  ],
+  "planes": [
+    "far"
+  ],
+  "backdrop": true,
+  "shapes": [
+    {
+      "id": "sky",
+      "plane": "sky",
+      "box": [
+        0,
+        0,
+        1,
+        0.6
+      ],
+      "tone": "#3d4a78",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "city",
+      "plane": "far",
+      "outline": [
+        [
+          0,
+          0.62
+        ],
+        [
+          0,
+          0.36
+        ],
+        [
+          0.12,
+          0.36
+        ],
+        [
+          0.12,
+          0.26
+        ],
+        [
+          0.22,
+          0.26
+        ],
+        [
+          0.22,
+          0.4
+        ],
+        [
+          0.36,
+          0.4
+        ],
+        [
+          0.36,
+          0.22
+        ],
+        [
+          0.46,
+          0.22
+        ],
+        [
+          0.46,
+          0.34
+        ],
+        [
+          0.62,
+          0.34
+        ],
+        [
+          0.62,
+          0.28
+        ],
+        [
+          0.76,
+          0.28
+        ],
+        [
+          0.76,
+          0.38
+        ],
+        [
+          0.9,
+          0.38
+        ],
+        [
+          0.9,
+          0.3
+        ],
+        [
+          1,
+          0.3
+        ],
+        [
+          1,
+          0.62
+        ]
+      ],
+      "tone": "#2a3152",
+      "role": "mass",
+      "form": "flat",
+      "pattern": {
+        "kind": "panels",
+        "cell": 0.06
+      }
+    },
+    {
+      "id": "arena",
+      "plane": "play",
+      "box": [
+        0,
+        0.6,
+        1,
+        0.4
+      ],
+      "tone": "#4a5066",
+      "role": "mass",
+      "form": {
+        "kind": "plane",
+        "pitch": 65,
+        "horizon": 0.5
+      },
+      "pattern": {
+        "kind": "tiles",
+        "cell": 0.12
+      }
+    },
+    {
+      "id": "splat-pink",
+      "plane": "play",
+      "box": [
+        0.06,
+        0.7,
+        0.36,
+        0.16
+      ],
+      "tone": "#e0607e",
+      "role": "mass",
+      "kind": "ellipse",
+      "form": "flat",
+      "edge": {
+        "kind": "scallop",
+        "amp": 0.03,
+        "cell": 0.05
+      },
+      "gloss": 0.4
+    },
+    {
+      "id": "splat-teal",
+      "plane": "play",
+      "box": [
+        0.56,
+        0.76,
+        0.4,
+        0.18
+      ],
+      "tone": "#43c2ae",
+      "role": "mass",
+      "kind": "ellipse",
+      "form": "flat",
+      "edge": {
+        "kind": "scallop",
+        "amp": 0.03,
+        "cell": 0.05
+      },
+      "gloss": 0.4
+    },
+    {
+      "id": "tower",
+      "plane": "play",
+      "box": [
+        0.42,
+        0.3,
+        0.16,
+        0.42
+      ],
+      "tone": "#6a7088",
+      "role": "mass",
+      "form": "flat",
+      "pattern": {
+        "kind": "panels",
+        "cell": 0.05
+      }
+    },
+    {
+      "id": "tower-pink",
+      "plane": "play",
+      "box": [
+        0.42,
+        0.3,
+        0.08,
+        0.1
+      ],
+      "tone": "#e0607e",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "tower-teal",
+      "plane": "play",
+      "box": [
+        0.5,
+        0.5,
+        0.08,
+        0.12
+      ],
+      "tone": "#43c2ae",
+      "role": "mass",
+      "form": "flat"
+    },
+    {
+      "id": "flag",
+      "plane": "play",
+      "box": [
+        0.49,
+        0.18,
+        0.08,
+        0.06
+      ],
+      "tone": "#f3d36b",
+      "role": "accent",
+      "form": "flat"
+    },
+    {
+      "id": "pole",
+      "plane": "play",
+      "box": [
+        0.48,
+        0.18,
+        0.012,
+        0.13
+      ],
+      "tone": "#d9dce6",
+      "role": "mass",
+      "form": "flat"
+    }
+  ],
+  "light": {
+    "key": {
+      "azimuth": 30,
+      "elevation": 35,
+      "behind": false,
+      "color": "#ffd8b0",
+      "intensity": 1.1
+    },
+    "fill": {
+      "near": 0.3,
+      "far": 0.38
+    },
+    "haze": {
+      "color": "#22273a",
+      "from": 0.2,
+      "to": 0.5
+    },
+    "lamps": [
+      {
+        "x": 0.5,
+        "y": 0.2,
+        "radius": 0.25,
+        "color": "#f3d36b",
+        "plane": "play"
+      }
+    ],
+    "mirrors": []
+  },
+  "motion": [],
+  "regions": [
+    {
+      "name": "arena",
+      "box": [
+        0,
+        0.6,
+        1,
+        0.4
+      ],
+      "shape": "arena"
+    },
+    {
+      "name": "tower",
+      "box": [
+        0.42,
+        0.3,
+        0.16,
+        0.42
+      ],
+      "shape": "tower"
+    }
+  ]
+}
