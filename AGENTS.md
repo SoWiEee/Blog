@@ -10,6 +10,8 @@ The visual identity is "terminal on paper": local Arimo typography for interface
 
 The bundled Hack and Iosevka webfonts are subset to keep the payload small. Preserve their default OpenType features and character coverage when regenerating them; do not replace them with full upstream files without checking the size budget.
 
+Iansui (芫荽) is subset to the characters the site's source uses. The full font lives in `fonts-src/` and is never served; after adding content with new CJK characters, run `pnpm fonts:iansui` (Python with fonttools and brotli) and commit the regenerated `public/fonts/Iansui-Regular.woff2`. Missing glyphs fall back to LINE Seed TW.
+
 ## Stack and commands
 
 - Astro 7 with static output and `@astrojs/svelte`.
@@ -88,7 +90,13 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 
 - Tailwind is configured through Vite and `src/styles/global.css`; do not reintroduce PostCSS configuration.
 - Reuse semantic tokens such as `bg-background`, `text-foreground`, `text-muted-foreground`, `text-primary`, `border-border`, and `border-input`. Add a role token when an existing role does not fit rather than borrowing an unrelated token.
-- Keep controls mostly square. Rounded surfaces are reserved for search chrome, tag pills, and the footer panel; avoid generic rounded cards, heavy shadows, and manual `dark:` color branches.
+- Style roles: modern and quiet by default; handwriting only where the author's own voice speaks.
+  - Arimo, Hack, and Iosevka carry body text, navigation, metadata, tags, and code.
+  - Iansui (`--font-iansui`) is reserved for personal voice: post excerpts, the home tagline, About/Portfolio reflections, Portfolio work titles, and `<aside class="reflection">` asides in Markdown. Do not use it for body text, code-adjacent content, or controls.
+  - One accent: `--primary` blue. Do not introduce page-specific accent hues.
+  - Glass (`backdrop-filter`) belongs only to the scrolled header pill and must keep an opaque fallback for missing support and `prefers-reduced-transparency`.
+  - The warm paper background is shared by every page.
+- Keep controls mostly square. Rounded surfaces are reserved for search chrome, the header pill, tag pills, the footer panel, and Portfolio work cards; avoid generic rounded cards, heavy shadows, and manual `dark:` color branches.
 - Use `gap-*` for spacing, `size-*` for equal dimensions, `cn()` for conditional classes, and logical properties for direction-dependent layout.
 - Transition only named properties, restrict hover styling to hover-capable pointers, and honor reduced motion.
 - Theme initialization has two coordinated parts: the early inline bootstrap in `src/layouts/Head.astro` prevents flashes, and `theme-toggle.svelte` owns interaction after hydration. Do not duplicate either responsibility.

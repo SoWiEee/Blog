@@ -382,6 +382,33 @@
     padding: 0.75rem 1rem;
   }
 
+  /* Handwritten aside for personal reflections: <aside class="reflection"> in Markdown. */
+  .prose .reflection {
+    margin-block: 1.75em;
+    padding-block: 0.25rem;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid var(--primary);
+    font-family: var(--font-iansui);
+    font-size: 1.08em;
+    line-height: 1.85;
+  }
+
+  .prose .reflection::before {
+    content: "::";
+    display: block;
+    color: var(--primary);
+    font-family: var(--font-terminal);
+    font-size: 0.8em;
+  }
+
+  .prose .reflection > :first-child {
+    margin-block-start: 0;
+  }
+
+  .prose .reflection > :last-child {
+    margin-block-end: 0;
+  }
+
   .prose h2 {
     padding-block-end: 0.35rem;
     border-block-end: 1px solid var(--border);

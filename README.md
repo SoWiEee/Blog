@@ -27,6 +27,16 @@ description: "A short summary of the article."
 Start writing here.
 ```
 
+For a handwritten personal aside inside a post, wrap Markdown in a reflection block (keep the blank lines):
+
+```html
+<aside class="reflection">
+
+這次最大的收穫是……
+
+</aside>
+```
+
 Top-level Markdown posts appear in the blog index, search, tags, and RSS. Add article images to `public/` and edit `public/selfie.md` for the About page.
 
 ## Build and preview
@@ -38,17 +48,13 @@ pnpm preview
 
 The static site builds into `dist/`. The default site URL is `http://localhost:4321`. Astro reads `SITE_URL` and `BASE_PATH` from the environment when provided.
 
-## GitHub Pages preview
+## Resources
 
-The repository's [deployment workflow](.github/workflows/deploy.yml) builds the Markdown site for `https://SoWiEee.github.io/Blog/`. It runs automatically on every push to `main`; you can also start it manually from **Actions → Deploy to GitHub Pages → Run workflow**. The workflow uses Node.js 24 and pnpm 10.12.4 and deploys the generated `dist/` directory.
-
-In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. Push the site files and workflow to `main` to deploy automatically, or start a deployment manually from **Actions**. Once the deployment succeeds, visit [SoWiEee.github.io/Blog](https://SoWiEee.github.io/Blog/).
-
-The workflow reads the site's origin and base path from GitHub Pages, so a repository name or domain change does not require editing deployment variables. The local draft archive under `src/drafts/` is ignored by Git.
-
-## References
-
-- Fonts: [Arimo](https://fonts.google.com/specimen/Arimo), [Hack](https://sourcefoundry.org/hack/), and [Iosevka](https://typeof.net/Iosevka/). The bundled Hack and Iosevka files are subset to keep the page payload small; extend the subsets if you add content in new character ranges.
+- Fonts
+  - [Arimo](https://fonts.google.com/specimen/Arimo)
+  - [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque?preview.script=Latn)
+  - [Iosevka](https://typeof.net/Iosevka/)
+  - [iansui](https://github.com/ButTaiwan/iansui)
 - Style: [Terminimal](https://github.com/pawroman/zola-theme-terminimal/) and [astro-nano](https://github.com/markhorn-dev/astro-nano)
 - Math rendering: [MathJax](https://docs.mathjax.org/en/latest/web/configuration.html)
 - License: [MIT](./LICENSE)
