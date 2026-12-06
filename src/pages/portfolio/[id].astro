@@ -1,0 +1,310 @@
+---
+import PageHeading from "@/components/PageHeading.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { linkIcons, works, type Work } from "@/lib/portfolio";
+import { urlFromBase } from "@/lib/server-utils";
+import lucide from "@iconify-json/lucide/icons.json";
+
+export function getStaticPaths() {
+  return works.map((work, index) => ({
+    params: { id: work.id },
+    props: { work, previous: works[index - 1], next: works[index + 1] },
+  }));
+}
+
+interface Props {
+  work: Work;
+  previous?: Work;
+  next?: Work;
+}
+
+const { work, previous, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const previews = urlFromBase(base, "assets/portfolio/previews.svg");
+const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
+---
+
+<BaseLayout pageTitle={`${work.title} · Portfolio`} description={work.points[0]} lang="zh-Hant">
+  <a class="work-back" href={urlFromBase(base, "portfolio")}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={lucide.icons["arrow-left"].body} />
+    所有作品
+  </a>
+
+  <PageHeading title={work.title}>
+    <span lang="en">{work.type}</span>
+  </PageHeading>
+
+  <article class="work" aria-label={work.title}>
+    <div class="work-preview">
+      <svg role="img" aria-label={`${work.title} 的概念示意圖`} viewBox="0 0 320 220">
+        <use href={`${previews}#${work.id}`} />
+      </svg>
+    </div>
+
+    <ul class="work-points">
+      {
+        work.points.map((point, pointIndex) => (
+          <li
+            class:list={[
+              pointIndex === 0 && "work-motivation",
+              work.points.length === 3 && pointIndex === 2 && "work-outcome",
+            ]}
+          >
+            {point}
+          </li>
+        ))
+      }
+    </ul>
+
+    <blockquote class="work-reflection">
+      <svg class="work-quote-mark" viewBox="0 0 24 24" aria-hidden="true" set:html={lucide.icons.quote.body} />
+      <p>{work.learning}</p>
+    </blockquote>
+
+    <ul class="work-actions" role="list">
+      {
+        work.links.map((link, linkIndex) => (
+          <li>
+            <a
+              class:list={["work-link", linkIndex > 0 && "work-link-secondary"]}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="work-link-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={linkIcons[link.kind]} />
+              {link.label}
+              <span class="sr-only">（{work.title}，另開新分頁）</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+
+  <nav class="work-pager" aria-label="其他作品">
+    {
+      previous && (
+        <a class="work-pager-link lg-glass" href={workUrl(previous.id)} data-glass="press" data-interactive rel="prev">
+          <span class="work-pager-label">上一件</span>
+          <span class="work-pager-title">{previous.title}</span>
+        </a>
+      )
+    }
+    {
+      next && (
+        <a
+          class="work-pager-link work-pager-next lg-glass"
+          href={workUrl(next.id)}
+          data-glass="press"
+          data-interactive
+          rel="next"
+        >
+          <span class="work-pager-label">下一件</span>
+          <span class="work-pager-title">{next.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</BaseLayout>
+
+<style>
+  .work-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-block-end: 1.25rem;
+    color: var(--muted-foreground);
+    font-size: var(--text-meta);
+    text-decoration: none;
+  }
+
+  .work-back svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .work {
+    --portfolio-rule: color-mix(in oklab, var(--primary) 30%, var(--border));
+
+    max-inline-size: 68ch;
+    padding-block-end: 2.5rem;
+  }
+
+  .work-preview {
+    overflow: hidden;
+    margin-block-end: 1.75rem;
+    aspect-ratio: 16 / 11;
+    max-inline-size: 30rem;
+    border-radius: 16px;
+    background: #171a29;
+  }
+
+  .work-preview svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .work-points {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1.5rem;
+    padding-inline-start: 1.25em;
+    list-style: disc;
+    line-height: 1.8;
+  }
+
+  .work-points li::marker {
+    color: var(--primary);
+    font-size: 1.2em;
+  }
+
+  .work-motivation {
+    color: var(--muted-foreground);
+  }
+
+  .work-outcome {
+    font-weight: 600;
+  }
+
+  .work-reflection {
+    position: relative;
+    margin: 0 0 1.5rem;
+    padding: 1rem 0 0 2rem;
+    border-block-start: 1px solid var(--portfolio-rule);
+  }
+
+  .work-reflection p {
+    margin: 0;
+    color: var(--foreground);
+    font-family: var(--font-iansui);
+    font-size: 1.1rem;
+    line-height: 1.85;
+  }
+
+  .work-quote-mark {
+    position: absolute;
+    inset-block-start: 1.05rem;
+    inset-inline-start: 0;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    color: var(--primary);
+    opacity: 0.7;
+  }
+
+  .work-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .work-link-icon {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 2.5rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--primary);
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .work-link:hover,
+  .work-link:focus-visible {
+    background: transparent;
+    color: var(--primary);
+  }
+
+  .work-link-secondary {
+    background: transparent;
+    color: var(--primary);
+  }
+
+  .work-link-secondary:hover,
+  .work-link-secondary:focus-visible {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .work-link:active {
+    transform: scale(0.97);
+  }
+
+  .work-pager {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.5rem 3rem;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .work-pager-link {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 18px;
+    color: var(--foreground);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .work-pager-next {
+    text-align: end;
+  }
+
+  @media (min-width: 40rem) {
+    .work-pager {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-pager-next {
+      grid-column: 2;
+    }
+  }
+
+  .work-pager-label {
+    color: var(--muted-foreground);
+    font-size: var(--text-meta);
+  }
+
+  .work-pager-title {
+    font-family: var(--font-iansui);
+    font-size: 1.05rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-back:hover,
+    .work-pager-link:hover .work-pager-title {
+      color: var(--primary);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-link {
+      transition: none;
+    }
+
+    .work-link:active {
+      transform: none;
+    }
+  }
+</style>
