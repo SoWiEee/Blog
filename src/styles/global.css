@@ -190,8 +190,23 @@
     pointer-events: none;
     /* A veil of the page's own colour over the artwork: lighter on paper, deeper at night. */
     background:
-      linear-gradient(light-dark(rgb(247 246 241 / 0.82), rgb(29 30 32 / 0.9))),
-      url("/images/site-background.webp") center / cover no-repeat;
+      linear-gradient(light-dark(rgb(247 246 241 / 0.82), rgb(29 30 32 / 0.8))),
+      var(--site-art) center / cover no-repeat;
+  }
+
+  /* Each theme has its own artwork; images can't go through light-dark(). */
+  :root {
+    --site-art: url("/images/site-background-light.webp");
+  }
+
+  :root[data-theme="dark"] {
+    --site-art: url("/images/site-background-dark.webp");
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --site-art: url("/images/site-background-dark.webp");
+    }
   }
 
   html::-webkit-scrollbar {
