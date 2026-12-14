@@ -41,13 +41,14 @@ export function tagUrl(name: string) {
 }
 
 function toPostSummary(post: PostEntry): PostSummary {
-  const { title, description, pubDate, tags = [] } = post.frontmatter;
+  const { title, description, pubDate, pinned, tags = [] } = post.frontmatter;
 
   return {
     title,
     url: urlFromBase(base, `posts/${markdownIdFromGlobKey(post.path)}`),
     description,
     pubDate,
+    pinned,
     formattedDate: formatDate(pubDate),
     readingTime: readingTime(post.source),
     tags: tags.map((name) => ({ name, url: tagUrl(name) })),

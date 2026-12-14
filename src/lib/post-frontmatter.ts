@@ -46,6 +46,7 @@ export function normalizePostFrontmatter(value: unknown): PostFrontmatter {
   return {
     title,
     pubDate: normalizePostDate(raw.pubDate),
+    pinned: raw.pinned === true,
     ...(description ? { description } : {}),
     tags,
   };

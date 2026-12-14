@@ -1,0 +1,6 @@
+/src/**/*.css text eol=lf
+/src/**/*.js text eol=lf
+/src/**/*.ts text eol=lf
+/*.json text eol=lf
+/*.mjs text eol=lf
+/*.ts text eol=lf

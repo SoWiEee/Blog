@@ -27,6 +27,8 @@ description: "A short summary of the article."
 Start writing here.
 ```
 
+Add `pinned: true` to a post's frontmatter to feature it in the home page's Pinned Issue. If several posts are pinned, the newest one is selected. Without a pinned post, the home page uses the latest article. Pinning only affects the home page, so the blog, archive, search, and RSS keep their chronological order.
+
 For a handwritten personal aside inside a post, wrap Markdown in a reflection block (keep the blank lines):
 
 ```html

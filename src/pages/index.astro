@@ -15,7 +15,8 @@ const navigation = [
   { label: "Search", href: url("tags") },
 ];
 const posts = getPostSummaries();
-const [pinned, ...remaining] = posts;
+const pinned = posts.find((post) => post.pinned) ?? posts[0];
+const remaining = posts.filter((post) => post !== pinned);
 const featured = remaining.slice(0, 2);
 
 const formatDate = (date: string) => {

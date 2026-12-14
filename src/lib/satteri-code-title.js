@@ -4,7 +4,9 @@ export default function satteriCodeTitle() {
       name: "code-title-metadata",
       code(node, ctx) {
         const meta = node.meta ?? "";
-        const match = meta.match(/(?:^|\s)title=(?:"([^"]*)"|'([^']*)'|([^\s]+))/);
+        const match = meta.match(
+          /(?:^|\s)title=(?:"([^"]*)"|'([^']*)'|([^\s]+))/,
+        );
         const title = match?.[1] ?? match?.[2] ?? match?.[3] ?? null;
         const titles = (ctx.data.codeTitles ??= new Map());
         const code = node.value.replace(/\n$/, "");
@@ -19,7 +21,11 @@ export default function satteriCodeTitle() {
         filter: ["pre"],
         visit(node, ctx) {
           const classes = node.properties?.class;
-          if (typeof classes !== "string" || !classes.split(/\s+/).includes("astro-code")) return;
+          if (
+            typeof classes !== "string" ||
+            !classes.split(/\s+/).includes("astro-code")
+          )
+            return;
 
           const code = ctx.textContent(node);
           const title = ctx.data.codeTitles?.get(code)?.shift();

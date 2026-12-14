@@ -4,6 +4,7 @@ export interface PostFrontmatter {
   tags?: string[];
   description?: string;
   archived?: boolean;
+  pinned?: boolean;
   layout?: string;
 }
 
@@ -15,6 +16,7 @@ export interface PostTag {
 }
 
 export interface PostSummary {
+  pinned?: boolean;
   title: string;
   url: string;
   description?: string;
