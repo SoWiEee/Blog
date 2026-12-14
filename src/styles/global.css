@@ -827,7 +827,8 @@
   }
 
   .site-header__controls {
-    margin-right: -0.625rem;
+    /* Keep the segmented control's lens padding inside the mobile gutter. */
+    margin-right: 0;
   }
 
   @media (max-width: 63.999rem) {
