@@ -1,27 +1,37 @@
 ---
 interface Props {
   title: string;
+  /** The line under the title is metadata (a field, a type), not the author's own voice. */
+  meta?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, meta = false } = Astro.props;
 ---
 
-<header class="mb-6 sm:mb-8">
+<header class="mb-8 sm:mb-10">
   <h1
-    class="m-0 text-3xl font-semibold leading-tight tracking-[-0.025em] text-foreground [overflow-wrap:anywhere] [text-wrap:balance]"
+    class="page-title m-0 text-display font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]"
   >
     {title}
   </h1>
   {
     Astro.slots.has("default") && (
-      <div class="mt-2.5 flex items-baseline gap-3 font-mono text-meta text-muted-foreground">
-        <span class="shrink-0 text-primary" aria-hidden="true">
-          ::
-        </span>
-        <div class="min-w-0">
-          <slot />
-        </div>
+      <div
+        class:list={[
+          "mt-3 max-w-[38em] [text-wrap:pretty]",
+          meta
+            ? "font-mono text-meta text-muted-foreground"
+            : "font-iansui text-lg leading-relaxed text-muted-foreground",
+        ]}
+      >
+        <slot />
       </div>
     )
   }
 </header>
+
+<style>
+  .page-title {
+    font-family: var(--font-editorial);
+  }
+</style>

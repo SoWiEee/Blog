@@ -19,8 +19,3 @@ discord: "https://discord.com/users/465679192843878420#"
 - 最近在學攝影📸，想拍出美美的照片、記錄精彩的瞬間
 - 活在 Discord，社交能量偏少，通常聊天會包裝一下所以有幾秒空白
 - 會經常思考未來的事情，然後感到焦慮又不知道怎麼辦
-
-> ### Sources of images used in the original AstroBlog
-> - [Unsplash](https://unsplash.com/)
-> - [星と少女](https://www.pixiv.net/artworks/108916539) by [Stella](https://www.pixiv.net/users/93273965)
-> - [Rabbit - v1.4 Showcase](https://civitai.com/posts/586908) by [Rabbit_YourMajesty](https://civitai.com/user/Rabbit_YourMajesty)

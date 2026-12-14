@@ -53,9 +53,10 @@ export default {
             strong: {
               fontWeight: "700",
             },
+            // Posts use "#" for their sections; the page title above them stays the one large heading.
             h1: {
               ...heading,
-              fontSize: "2rem",
+              fontSize: "1.75rem",
               marginTop: "0",
             },
             h2: {

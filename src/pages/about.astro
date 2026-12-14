@@ -6,7 +6,7 @@ import { Content as Selfie, frontmatter as profile } from "#/selfie.md";
 const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
 ---
 
-<BaseLayout pageTitle="About" description={profile.bio} lang="zh-Hant">
+<BaseLayout pageTitle="About" description={profile.bio} lang="zh-Hant" reading>
   <aside
     aria-label="作者資料"
     class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-4 border-b border-border pb-6 sm:mb-10"
@@ -46,6 +46,17 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
 </script>
 
 <style>
+  /* selfie.md's own "# About Me" is the page title, so it takes the site's page-title role. */
+  .about-content :global(h1) {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-editorial);
+    font-size: var(--text-display);
+    font-weight: 700;
+    letter-spacing: var(--text-display--letter-spacing);
+    line-height: var(--text-display--line-height);
+    text-wrap: balance;
+  }
+
   .about-content :global(.about-highlight) {
     margin: 0 0 1.75rem;
     padding: 0.9rem 1.1rem;
@@ -62,7 +73,12 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
     letter-spacing: 0.035em;
   }
 
+  /* The author's own line: handwriting, at a size that leads the page. */
   .about-content :global(.about-highlight__text) {
     margin: 0;
+    font-family: var(--font-iansui);
+    font-size: 1.375rem;
+    line-height: 1.6;
+    text-wrap: pretty;
   }
 </style>

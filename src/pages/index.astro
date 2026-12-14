@@ -4,13 +4,15 @@ import ThemeToggle from "$lib/components/site/theme-toggle.svelte";
 import Head from "@/layouts/Head.astro";
 import { getPostSummaries } from "@/lib/posts";
 import { urlFromBase } from "@/lib/server-utils";
+import { formatDate } from "@/lib/utils";
 import "@/styles/self-esteem-home.css";
 
 const url = (path: string) => urlFromBase(import.meta.env.BASE_URL, path);
 const navigation = [
   { label: "Home", href: url("/") },
   { label: "About", href: url("about") },
-  { label: "Blogs", href: url("blog") },
+  { label: "Portfolio", href: url("portfolio") },
+  { label: "Blog", href: url("blog") },
   { label: "Archive", href: url("archive") },
   { label: "Search", href: url("tags") },
 ];
@@ -18,11 +20,6 @@ const posts = getPostSummaries();
 const pinned = posts.find((post) => post.pinned) ?? posts[0];
 const remaining = posts.filter((post) => post !== pinned);
 const featured = remaining.slice(0, 2);
-
-const formatDate = (date: string) => {
-  const plain = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
-  return plain ? [plain[3], plain[2], plain[1]].join(".") : date;
-};
 ---
 
 <!doctype html>
@@ -55,14 +52,13 @@ const formatDate = (date: string) => {
           pinned ? (
             <>
               <div class="header-article pinned-label" lang="en">
-                <div class="blog-menu rounded small-title">Pinned Issue</div>
+                <div class="blog-menu rounded small-title">Pinned</div>
               </div>
               {pinned.pubDate && <div class="header-article">
                 <div class="blog-menu small-title date">
                   <time datetime={pinned.pubDate}>{formatDate(pinned.pubDate)}</time>
                 </div>
               </div>}
-              <div class="page-number" aria-hidden="true">NO. 01</div>
               <article class="blog-article">
                 <h2>{pinned.title}</h2>
                 <div class="blog-detail">
@@ -83,30 +79,15 @@ const formatDate = (date: string) => {
       </main>
 
       {featured.length > 0 && <aside class="blog-part right-blog" aria-labelledby="featured-heading">
-        <div class="marquee">
-          <div class="marquee-track" aria-hidden="true">
-            {
-              [0, 1].map(() => (
-                <div class="marquee-items">
-                  {posts.slice(0, 3).map((post) => <span>{post.title}</span>)}
-                </div>
-              ))
-            }
-          </div>
-          <button class="marquee-toggle" type="button" aria-label="Pause scrolling headlines" hidden>Pause</button>
-        </div>
         <div class="blog-right-title-container" lang="en">
-          <h2 id="featured-heading" class="blog-right-title">Featured Articles</h2>
+          <h2 id="featured-heading" class="blog-right-title">Recent</h2>
           <a href={url("blog")} class="blog-menu rounded">All articles</a>
         </div>
         <div class="blog-right">
           {
-            featured.map((post, index) => (
+            featured.map((post) => (
               <article class="blog-right-container">
-                <div class="blog-title-date">
-                  <span class="blog-right-page" aria-hidden="true">{index + 1}</span>
-                  {post.pubDate && <time class="date" datetime={post.pubDate}>{formatDate(post.pubDate)}</time>}
-                </div>
+                {post.pubDate && <time class="blog-title-date" datetime={post.pubDate}>{formatDate(post.pubDate)}</time>}
                 <h3 class="blog-right-page-title"><a href={post.url}>{post.title}</a></h3>
                 {post.description && <p class="blog-right-page-subtitle">{post.description}</p>}
               </article>
@@ -115,22 +96,6 @@ const formatDate = (date: string) => {
         </div>
       </aside>}
     </div>
-    <script>
-      const marquee = document.querySelector<HTMLElement>(".marquee");
-      const toggle = marquee?.querySelector<HTMLButtonElement>(".marquee-toggle");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const syncMotion = () => {
-        marquee?.classList.toggle("is-ready", !reducedMotion.matches);
-        if (toggle) toggle.hidden = reducedMotion.matches;
-      };
-      syncMotion();
-      reducedMotion.addEventListener("change", syncMotion);
-      toggle?.addEventListener("click", () => {
-        const paused = marquee?.classList.toggle("is-paused") ?? false;
-        toggle.setAttribute("aria-label", paused ? "Resume scrolling headlines" : "Pause scrolling headlines");
-        toggle.textContent = paused ? "Play" : "Pause";
-      });
-    </script>
     <script src="@/scripts/page-scrollbar.ts"></script>
   </body>
 </html>

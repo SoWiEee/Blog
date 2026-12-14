@@ -1,5 +1,6 @@
 ---
 import PageHeading from "@/components/PageHeading.astro";
+import TagList from "$lib/components/site/tag-list.svelte";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getPostSummaries } from "@/lib/posts";
 import type { PostSummary } from "@/lib/types";
@@ -41,13 +42,7 @@ const monthDay = (date: string) =>
                 )}
                 <span class="archive-rail" aria-hidden="true" />
                 <a class="archive-title" href={post.url}>{post.title}</a>
-                {post.tags.length > 0 && (
-                  <ul class="archive-tags" aria-label="Tags" role="list">
-                    {post.tags.map((tag) => (
-                      <li><a class="lg-glass" href={tag.url} data-glass="press" data-interactive>#{tag.name}</a></li>
-                    ))}
-                  </ul>
-                )}
+                {post.tags.length > 0 && <TagList tags={post.tags} class="archive-tags" />}
               </li>
             ))}
           </ul>
@@ -74,15 +69,16 @@ const monthDay = (date: string) =>
 
   .archive-heading h2 {
     margin: 0;
-    font-size: clamp(1rem, 3vw, 1.625rem);
+    font-family: var(--font-editorial);
+    font-size: clamp(1.125rem, 3vw, var(--text-section));
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
     text-align: end;
   }
 
   .archive-heading p,
   .archive-row time,
-  .archive-no-date,
-  .archive-tags {
+  .archive-no-date {
     color: var(--muted-foreground);
     font-size: var(--text-meta);
   }
@@ -99,8 +95,7 @@ const monthDay = (date: string) =>
     border-radius: 50%;
   }
 
-  .archive-posts,
-  .archive-tags {
+  .archive-posts {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -145,49 +140,26 @@ const monthDay = (date: string) =>
   .archive-title {
     grid-column: 3;
     grid-row: 1;
-    font-weight: 600;
+    font-weight: 500;
     overflow-wrap: anywhere;
   }
 
-  .archive-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.125rem 0.5rem;
+  .archive-row :global(.archive-tags) {
+    gap: 0.25rem 0.375rem;
     grid-column: 3;
     grid-row: 2;
     overflow-wrap: anywhere;
   }
 
-  .archive-title:focus-visible,
-  .archive-tags a:focus-visible {
+  .archive-title:focus-visible {
     color: var(--primary);
     text-decoration: underline;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .archive-title:hover,
-    .archive-tags a:hover {
+    .archive-title:hover {
       color: var(--primary);
       text-decoration: underline;
-    }
-  }
-
-  .archive-tags a {
-    display: inline-flex;
-    border-radius: 9999px;
-    padding: 0.125rem 0.625rem;
-    color: var(--muted-foreground);
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .archive-tags a:focus-visible {
-    text-decoration: none;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .archive-tags a:hover {
-      text-decoration: none;
     }
   }
 
@@ -209,7 +181,7 @@ const monthDay = (date: string) =>
       padding-inline-end: 1rem;
     }
 
-    .archive-tags {
+    .archive-row :global(.archive-tags) {
       grid-column: 4;
       grid-row: 1;
     }

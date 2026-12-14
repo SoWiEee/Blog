@@ -27,11 +27,12 @@ const tags = (post.tags ?? []).map((name) => ({
   description={description}
   mainClass="pb-12 pt-6 sm:pb-16 sm:pt-8"
   showFooter={false}
+  reading
 >
   <article class="relative">
     <header>
       <h1
-        class="m-0 text-title font-semibold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]"
+        class="article-title m-0 text-title font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]"
       >
         {post.title}
       </h1>
@@ -59,7 +60,7 @@ const tags = (post.tags ?? []).map((name) => ({
       }
       {
         description && (
-          <p class="font-iansui mb-0 mt-4 text-lg leading-relaxed text-muted-foreground [text-wrap:pretty]">
+          <p class="font-iansui mb-0 mt-4 max-w-[38em] text-lg leading-relaxed text-muted-foreground [text-wrap:pretty]">
             {description}
           </p>
         )
@@ -109,3 +110,9 @@ const tags = (post.tags ?? []).map((name) => ({
     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <script src="@/scripts/article.ts"></script>
 </BaseLayout>
+
+<style>
+  .article-title {
+    font-family: var(--font-editorial);
+  }
+</style>

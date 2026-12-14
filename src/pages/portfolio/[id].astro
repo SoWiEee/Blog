@@ -30,7 +30,7 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     所有作品
   </a>
 
-  <PageHeading title={work.title}>
+  <PageHeading title={work.title} meta>
     <span lang="en">{work.type}</span>
   </PageHeading>
 
@@ -136,7 +136,8 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     aspect-ratio: 16 / 11;
     max-inline-size: 30rem;
     border-radius: 16px;
-    background: #171a29;
+    background: var(--background);
+    color: var(--primary);
   }
 
   .work-preview svg {
@@ -149,7 +150,7 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     display: grid;
     gap: 0.75rem;
     margin: 0 0 1.5rem;
-    padding-inline-start: 1.25em;
+    padding-inline-start: 1.25rem;
     list-style: disc;
     line-height: 1.8;
   }
@@ -163,8 +164,19 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     color: var(--muted-foreground);
   }
 
+  /* What the work achieved is the page's statement: set apart from the bullets, in the display face. */
   .work-outcome {
-    font-weight: 600;
+    margin-block-start: 0.5rem;
+    margin-inline-start: -1.25rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--portfolio-rule);
+    font-family: var(--font-editorial);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.6;
+    list-style: none;
+    text-wrap: pretty;
   }
 
   .work-reflection {

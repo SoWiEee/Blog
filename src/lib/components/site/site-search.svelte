@@ -19,7 +19,7 @@
     home: "Home",
     about: "About",
     portfolio: "Portfolio",
-    blog: "Blogs",
+    blog: "Blog",
     archive: "Archive",
     tags: "Search",
   };

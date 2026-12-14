@@ -189,7 +189,7 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
   }
 
   .tags-row.is-static {
-    justify-content: center;
+    justify-content: flex-start;
     mask-image: none;
     -webkit-mask-image: none;
   }
@@ -205,9 +205,9 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     border: 0;
     border-radius: 9999px;
     color: var(--foreground);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 400;
     line-height: 1;
     white-space: nowrap;
     flex-shrink: 0;
@@ -238,7 +238,7 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
   .tags-results__empty {
     padding-block: 2rem;
     text-align: center;
-    font-family: var(--font-mono);
+    font-family: var(--font-ui);
     font-size: 0.85rem;
     color: var(--muted-foreground);
   }

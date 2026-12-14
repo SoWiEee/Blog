@@ -34,9 +34,15 @@
   --text-meta--line-height: 1.5;
   --text-ui: 0.9375rem;
   --text-ui--line-height: 1.55;
-  --text-title: clamp(2rem, 5vw, 2.75rem);
-  --text-title--line-height: 1.15;
+  /* One type ramp for the whole site: page titles, article titles, then the prose's own h1/h2/h3 (1.75/1.5/1.25rem). */
+  --text-display: clamp(2.5rem, 7vw, 4.25rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2.5rem, 6vw, 3rem);
+  --text-title--line-height: 1.12;
   --text-title--letter-spacing: -0.03em;
+  --text-section: 1.5rem;
+  --text-section--line-height: 1.25;
 
   --max-w-reading: 42rem;
   --radius-xs: 0;
@@ -131,10 +137,6 @@
     --primary: light-dark(#386ea9, #91b2f0);
     --primary-foreground: light-dark(#ffffff, #1d1e20);
     --primary-hover: light-dark(#28537f, #bad0ff);
-    --year-watermark: light-dark(
-      color-mix(in srgb, var(--primary) 7%, transparent),
-      color-mix(in srgb, var(--primary) 9%, transparent)
-    );
     --secondary: light-dark(#efeee8, #292d31);
     --secondary-foreground: var(--foreground);
     --muted: light-dark(#efeee8, #292d31);
@@ -192,6 +194,25 @@
     background:
       linear-gradient(light-dark(rgb(247 246 241 / 0.82), rgb(29 30 32 / 0.8))),
       var(--site-art) center / cover no-repeat;
+  }
+
+  /* Reading pages keep the artwork to the margins: the text column itself stays plain paper. */
+  body.reading-page::before {
+    --reading-half: min(32rem, max(26rem, 31vw));
+    -webkit-mask-image: linear-gradient(
+      to right,
+      black calc(50% - var(--reading-half) - 6rem),
+      transparent calc(50% - var(--reading-half)),
+      transparent calc(50% + var(--reading-half)),
+      black calc(50% + var(--reading-half) + 6rem)
+    );
+    mask-image: linear-gradient(
+      to right,
+      black calc(50% - var(--reading-half) - 6rem),
+      transparent calc(50% - var(--reading-half)),
+      transparent calc(50% + var(--reading-half)),
+      black calc(50% + var(--reading-half) + 6rem)
+    );
   }
 
   /* Each theme has its own artwork; images can't go through light-dark(). */
@@ -426,6 +447,28 @@
     padding: 0.75rem 1rem;
   }
 
+  /* A note set apart on the page: paper tinted with the accent and a full hairline edge, no glass (prose stays paper). */
+  .prose .callout {
+    margin-block: 1.5em;
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+
+  .prose .callout > :first-child {
+    margin-block-start: 0;
+  }
+
+  .prose .callout > :last-child {
+    margin-block-end: 0;
+  }
+
+  .prose .callout > p > strong:first-child {
+    display: block;
+    color: var(--primary);
+  }
+
   /* Handwritten aside for personal reflections: <aside class="reflection"> in Markdown. */
   .prose .reflection {
     margin-block: 1.75em;
@@ -456,6 +499,12 @@
   .prose h2 {
     padding-block-end: 0.35rem;
     border-block-end: 1px solid var(--border);
+  }
+
+  /* Running text keeps a CJK-friendly measure (about 38 characters); code, tables and figures use the full column. */
+  .prose
+    > :where(p, ul, ol, dl, h2, h3, h4, h5, h6, blockquote, aside, details) {
+    max-inline-size: 38em;
   }
 
   .prose :where(pre, table) {

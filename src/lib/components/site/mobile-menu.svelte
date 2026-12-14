@@ -8,7 +8,7 @@
 
   interface PageLink {
     name: "home" | "about" | "portfolio" | "blog" | "archive" | "tags";
-    label: "Home" | "About" | "Portfolio" | "Blogs" | "Archive" | "Search";
+    label: "Home" | "About" | "Portfolio" | "Blog" | "Archive" | "Search";
     url: string;
     current: boolean;
   }

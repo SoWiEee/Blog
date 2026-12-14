@@ -72,8 +72,8 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
     margin: 0 0 1rem;
     color: var(--foreground);
     font-family: var(--font-editorial);
-    font-size: 1.75rem;
-    font-weight: 600;
+    font-size: var(--text-section);
+    font-weight: 700;
     letter-spacing: -0.015em;
   }
 
@@ -136,7 +136,8 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
     margin-block-end: 0.4rem;
     aspect-ratio: 16 / 11;
     border-radius: 14px;
-    background: #171a29;
+    background: var(--background);
+    color: var(--primary);
   }
 
   .work-preview svg {
