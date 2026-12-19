@@ -6,7 +6,7 @@ import { Content as Selfie, frontmatter as profile } from "#/selfie.md";
 const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
 ---
 
-<BaseLayout pageTitle="About" description={profile.bio} lang="zh-Hant" reading>
+<BaseLayout pageTitle="About" description={profile.bio} lang="zh-Hant">
   <aside
     aria-label="作者資料"
     class="mb-8 flex flex-wrap items-center gap-x-5 gap-y-4 border-b border-border pb-6 sm:mb-10"
@@ -14,13 +14,13 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
     <img
       src={avatarUrl}
       alt=""
-      width="96"
-      height="96"
+      width="128"
+      height="128"
       decoding="async"
-      class="size-24 shrink-0 object-cover"
+      class="size-24 shrink-0 rounded-2xl object-cover sm:size-32"
     />
     <div class="min-w-0" lang="en">
-      <p class="m-0 text-lg font-semibold">{profile.author}</p>
+      <p class="m-0 font-[family-name:var(--font-editorial)] text-title font-bold text-foreground">{profile.author}</p>
       <p class="mt-1 mb-3 text-ui text-muted-foreground">{profile.bio}</p>
       <ul role="list" class="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-ui">
         <li><a class="text-primary underline underline-offset-4" href={profile.github}>GitHub</a></li>
@@ -46,15 +46,13 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
 </script>
 
 <style>
-  /* selfie.md's own "# About Me" is the page title, so it takes the site's page-title role. */
+  /* The author's name leads the page; selfie.md's "# About Me" stays the h1 but reads as a section heading under it. */
   .about-content :global(h1) {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.25rem;
     font-family: var(--font-editorial);
-    font-size: var(--text-display);
+    font-size: var(--text-section);
     font-weight: 700;
-    letter-spacing: var(--text-display--letter-spacing);
-    line-height: var(--text-display--line-height);
-    text-wrap: balance;
+    line-height: var(--text-section--line-height);
   }
 
   .about-content :global(.about-highlight) {

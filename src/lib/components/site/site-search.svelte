@@ -34,6 +34,7 @@
 
   let { pages, posts }: Props = $props();
   let open = $state(false);
+  let shortcut = $state("Ctrl K");
   let query = $state("");
   let selectedValue = $state("");
   let words = $derived(query.toLocaleLowerCase().split(/\s+/).filter(Boolean));
@@ -77,6 +78,7 @@
   }
 
   onMount(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) shortcut = "⌘K";
     let returningFromSearch = false;
 
     try {
@@ -142,7 +144,7 @@
     <Search class="size-[16px]" strokeWidth={1.5} aria-hidden="true" />
   {/snippet}
   <span>Search</span>
-  <kbd class="rounded-full border-0 bg-background/60 px-1.5 py-px font-mono text-[11px] font-medium leading-normal">⌘K</kbd>
+  <kbd class="rounded-full border-0 bg-background/60 px-1.5 py-px font-mono text-[11px] font-medium leading-normal">{shortcut}</kbd>
 </GlassButton>
 <GlassButton
   id="site-search-mobile"

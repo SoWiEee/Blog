@@ -9,8 +9,6 @@ interface Props {
   lang?: string;
   mainClass?: string;
   showFooter?: boolean;
-  /** A page read at length: the background artwork keeps to the margins. */
-  reading?: boolean;
 }
 
 const {
@@ -19,16 +17,12 @@ const {
   lang = "en",
   mainClass = "py-8 sm:py-10",
   showFooter = true,
-  reading = false,
 } = Astro.props;
 ---
 
 <html lang={lang}>
   <Head pageTitle={pageTitle} description={description} />
-  <body
-    id="page-top"
-    class:list={["bg-background text-foreground", { "reading-page": reading }]}
-  >
+  <body id="page-top" class="bg-background text-foreground margin-art">
     <a class="skip-link" href="#content">skip to content</a>
     <div class="site-shell mx-auto flex min-h-dvh w-full flex-col px-5 sm:px-6">
       <Header />

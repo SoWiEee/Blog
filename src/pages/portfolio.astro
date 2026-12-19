@@ -18,17 +18,6 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
   </PageHeading>
 
   <div class="portfolio-page">
-    <section class="portfolio-overview" aria-labelledby="portfolio-overview-title">
-      <h2 id="portfolio-overview-title">Overview</h2>
-      <p class="portfolio-lead">
-        我喜歡把抽象問題做成可以操作、可以檢驗的系統。資安解題教我從線索重建過程；入侵偵測與多人遊戲讓我碰到模組整合的真實摩擦；GPU
-        排程研究則逼我回答：改進在實機上是否仍然成立？
-      </p>
-      <p class="portfolio-note">
-        以下作品各自從一個我想釐清的問題出發，留下關鍵實作、可觀察的結果，以及下一次會帶著走的方法。
-      </p>
-    </section>
-
     <section class="portfolio-work" aria-labelledby="portfolio-work-title">
       <h2 id="portfolio-work-title">作品與研究</h2>
       <ul class="work-grid" role="list">
@@ -55,6 +44,17 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
         }
       </ul>
     </section>
+
+    <section class="portfolio-overview" aria-labelledby="portfolio-overview-title">
+      <h2 id="portfolio-overview-title">Overview</h2>
+      <p class="portfolio-lead">
+        我喜歡把抽象問題做成可以操作、可以檢驗的系統。資安解題教我從線索重建過程；入侵偵測與多人遊戲讓我碰到模組整合的真實摩擦；GPU
+        排程研究則逼我回答：改進在實機上是否仍然成立？
+      </p>
+      <p class="portfolio-note">
+        上面的作品各自從一個我想釐清的問題出發，留下關鍵實作、可觀察的結果，以及下一次會帶著走的方法。
+      </p>
+    </section>
   </div>
 </BaseLayout>
 
@@ -77,16 +77,15 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
     letter-spacing: -0.015em;
   }
 
+  /* The work leads; the overview follows it as the reasoning behind the set. */
   .portfolio-overview {
-    padding-block-end: 2rem;
-    border-block-end: 3px double var(--portfolio-rule);
+    padding-block-start: 2rem;
+    border-block-start: 3px double var(--portfolio-rule);
   }
 
   .portfolio-lead {
     max-inline-size: 64ch;
     margin: 0;
-    padding-inline-start: 1.25rem;
-    border-inline-start: 2px solid var(--primary);
     font-family: var(--font-iansui);
     font-size: 1.2rem;
     line-height: 1.9;
@@ -95,12 +94,11 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
   .portfolio-note {
     max-inline-size: 64ch;
     margin: 1rem 0 0;
-    padding-inline-start: 1.25rem;
     color: var(--muted-foreground);
     line-height: 1.8;
   }
 
-  /* An overview first, as a contact sheet: picture, title and field, the write-up a click away. */
+  /* A contact sheet: picture, title and field, the write-up a click away. */
   .work-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));

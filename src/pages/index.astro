@@ -19,7 +19,7 @@ const navigation = [
 const posts = getPostSummaries();
 const pinned = posts.find((post) => post.pinned) ?? posts[0];
 const remaining = posts.filter((post) => post !== pinned);
-const featured = remaining.slice(0, 2);
+const featured = remaining.slice(0, 5);
 ---
 
 <!doctype html>

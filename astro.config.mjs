@@ -1,4 +1,4 @@
-import { defineConfig, passthroughImageService } from "astro/config";
+import { defineConfig } from "astro/config";
 import svelte from "@astrojs/svelte";
 import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
@@ -26,9 +26,8 @@ export default defineConfig({
   prefetch: {
     prefetchAll: true,
   },
-  image: {
-    service: passthroughImageService(),
-  },
+  // Markdown images get a srcset so phones never download the full-size original.
+  image: { layout: "constrained" },
   markdown: {
     processor: satteri({
       features: {

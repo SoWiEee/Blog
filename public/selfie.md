@@ -1,6 +1,6 @@
 ---
 author: SoWiEee
-bio: A CSIE student who loves programming and gaming.
+bio: A CSIE student heading into security research at NTHU, who loves programming and gaming.
 github: https://github.com/SoWiEee
 discord: "https://discord.com/users/465679192843878420#"
 ---
