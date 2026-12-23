@@ -36,8 +36,7 @@ export default defineConfig({
       mdastPlugins: [codeTitle.mdast],
       hastPlugins: [codeTitle.hast, satteriNoblogSummary()],
     }),
-    shikiConfig: {
-      theme: "css-variables",
-    },
+    // Geist Mono Highlight colours code blocks itself; token spans would only get in its way.
+    syntaxHighlight: false,
   },
 });

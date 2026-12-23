@@ -112,6 +112,53 @@
   src: url("/fonts/iosevka-latin-400-normal.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/GeistMono-Regular.woff2") format("woff2");
+}
+
+/* A colour font that highlights code as it shapes it. Never subset it: the highlighter lives in its glyph substitutions. */
+@font-face {
+  font-family: "Geist Mono Highlight";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/GeistMonoHighlight.woff2") format("woff2");
+}
+
+/* The site's code colours in the slots of the font's first theme:
+   comment, string, constant, keyword, operator, function, property, text. */
+@font-palette-values --code-light {
+  font-family: "Geist Mono Highlight";
+  base-palette: light;
+  override-colors:
+    0 #6c6d64,
+    1 #52754b,
+    2 #9a5b12,
+    3 #386ea9,
+    4 #386ea9,
+    5 #79519a,
+    6 #9a5b12,
+    7 #242722;
+}
+
+@font-palette-values --code-dark {
+  font-family: "Geist Mono Highlight";
+  base-palette: dark;
+  override-colors:
+    0 #a3a39a,
+    1 #a8cf91,
+    2 #e6b36a,
+    3 #91b2f0,
+    4 #91b2f0,
+    5 #c6a2e4,
+    6 #e6b36a,
+    7 #dadadb;
+}
+
 @layer base {
   :root {
     color-scheme: light dark;
@@ -125,6 +172,7 @@
       "Hack", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     --font-code:
       "Iosevka", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --font-code-block: "Geist Mono", var(--font-code);
     --font-markdown: var(--font-ui);
     --font-markdown-heading: var(--font-ui);
 
@@ -150,21 +198,6 @@
     --ring: var(--primary);
     --selection: light-dark(#dbe8f8, #374d75);
     --radius: 0;
-
-    --astro-code-foreground: var(--foreground);
-    --astro-code-background: var(--muted);
-    --astro-code-token-constant: var(--foreground);
-    --astro-code-token-string: var(--primary);
-    --astro-code-token-comment: var(--muted-foreground);
-    --astro-code-token-keyword: var(--primary);
-    --astro-code-token-parameter: var(--foreground);
-    --astro-code-token-function: var(--foreground);
-    --astro-code-token-string-expression: var(--primary);
-    --astro-code-token-punctuation: var(--muted-foreground);
-    --astro-code-token-link: var(--primary);
-    --astro-code-token-inserted: var(--primary);
-    --astro-code-token-deleted: var(--destructive);
-    --astro-code-token-changed: var(--primary);
   }
 
   :root[data-theme="light"] {
@@ -215,17 +248,20 @@
     );
   }
 
-  /* Each theme has its own artwork; images can't go through light-dark(). */
+  /* Each theme has its own artwork and code colours; images and font palettes can't go through light-dark(). */
   :root {
+    --code-palette: --code-light;
     --site-art: url("/images/site-background-light.webp");
   }
 
   :root[data-theme="dark"] {
+    --code-palette: --code-dark;
     --site-art: url("/images/site-background-dark.webp");
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
+      --code-palette: --code-dark;
       --site-art: url("/images/site-background-dark.webp");
     }
   }
@@ -424,21 +460,6 @@
 
   .prose {
     overflow-wrap: break-word;
-
-    /* Shiki's css-variables theme emits these token roles per span. Keep the
-       palette on the article so terminal and UI code keep their own colors. */
-    --astro-code-token-constant: light-dark(#9a5b12, #e6b36a);
-    --astro-code-token-string: light-dark(#52754b, #a8cf91);
-    --astro-code-token-comment: light-dark(#6c6d64, #a3a39a);
-    --astro-code-token-keyword: light-dark(#386ea9, #91b2f0);
-    --astro-code-token-parameter: light-dark(#9a5b12, #e6b36a);
-    --astro-code-token-function: light-dark(#79519a, #c6a2e4);
-    --astro-code-token-string-expression: light-dark(#52754b, #a8cf91);
-    --astro-code-token-punctuation: light-dark(#6c6d64, #a3a39a);
-    --astro-code-token-link: light-dark(#386ea9, #91b2f0);
-    --astro-code-token-inserted: light-dark(#52754b, #a8cf91);
-    --astro-code-token-deleted: light-dark(#a53c3c, #f0a6a6);
-    --astro-code-token-changed: light-dark(#9a5b12, #e6b36a);
   }
 
   .prose blockquote {
@@ -545,6 +566,25 @@
   .prose pre {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
+  }
+
+  /* Blocks that name a language are coloured by the font itself. Running its
+     highlighter is slow (about 45 ms per 1,000 characters), so each block waits
+     until it is near the screen. The typography utilities set the family on
+     pre, from this variable. */
+  .prose
+    pre:has(> code[class*="language-"]:not(.language-text, .language-txt)) {
+    --font-code-block: "Geist Mono Highlight", "Geist Mono", var(--font-code);
+  }
+
+  .prose pre > code[class*="language-"]:not(.language-text, .language-txt) {
+    display: block;
+    inline-size: max-content;
+    min-inline-size: 100%;
+    font-kerning: none;
+    font-palette: var(--code-palette);
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto calc(var(--lines) * 1lh);
   }
 
   .prose pre::-webkit-scrollbar {

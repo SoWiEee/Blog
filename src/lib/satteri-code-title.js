@@ -20,14 +20,9 @@ export default function satteriCodeTitle() {
       element: {
         filter: ["pre"],
         visit(node, ctx) {
-          const classes = node.properties?.class;
-          if (
-            typeof classes !== "string" ||
-            !classes.split(/\s+/).includes("astro-code")
-          )
-            return;
-
-          const code = ctx.textContent(node);
+          const code = ctx.textContent(node).replace(/\n$/, "");
+          // global.css reserves this height until the block is near the screen.
+          ctx.setProperty(node, "style", `--lines: ${code.split("\n").length}`);
           const title = ctx.data.codeTitles?.get(code)?.shift();
           if (!title) return;
 

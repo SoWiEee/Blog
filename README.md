@@ -56,6 +56,7 @@ The static site builds into `dist/`. The default site URL is `http://localhost:4
   - [Arimo](https://fonts.google.com/specimen/Arimo)
   - [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque?preview.script=Latn)
   - [Iosevka](https://typeof.net/Iosevka/)
+  - [Geist Mono](https://github.com/vercel/geist-font) and [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/)
   - [iansui](https://github.com/ButTaiwan/iansui)
 - Style: [Terminimal](https://github.com/pawroman/zola-theme-terminimal/) and [astro-nano](https://github.com/markhorn-dev/astro-nano)
 - Liquid glass: a Svelte port of [Glisse](https://glisse.kelvinzhang.com/) (MIT), in `src/lib/glisse/`

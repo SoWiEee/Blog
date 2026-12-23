@@ -8,7 +8,9 @@ if (prose) {
   const observed = new WeakSet<HTMLElement>();
   const observer = new ResizeObserver((entries) => {
     for (const entry of entries) {
-      const region = entry.target as HTMLElement;
+      // A pre is watched through its code too, whose width is known only once it renders.
+      const region = (entry.target.closest("pre") ??
+        entry.target) as HTMLElement;
       const overflows = region.scrollWidth > region.clientWidth + 1;
 
       if (overflows) {
@@ -143,7 +145,9 @@ if (prose) {
 
       button.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(code.textContent ?? "");
+          await navigator.clipboard.writeText(
+            (code.textContent ?? "").replace(/\n$/, ""),
+          );
         } catch {
           return;
         }
@@ -201,6 +205,7 @@ if (prose) {
       pre.addEventListener("scroll", updateScrollbar, { passive: true });
       const scrollbarObserver = new ResizeObserver(updateScrollbar);
       scrollbarObserver.observe(pre);
+      scrollbarObserver.observe(code);
       requestAnimationFrame(updateScrollbar);
 
       enhancedCodeBlocks.add(pre);
@@ -226,6 +231,8 @@ if (prose) {
       labels.set(region, label);
       observed.add(region);
       observer.observe(region);
+      const code = region.querySelector(":scope > code");
+      if (code) observer.observe(code);
     }
   }
 

@@ -54,6 +54,8 @@ export function createCustomScrollbar({
   };
 
   const update = () => {
+    // A hidden track measures zero, so show it before deciding whether to hide it.
+    track.hidden = false;
     const { position, trackSize, maxScroll, thumbSize, maxThumb } = geometry();
     track.hidden = maxScroll <= 1 || trackSize <= 0;
     if (track.hidden) return;

@@ -6,9 +6,11 @@ Guidance for working on noblog-starter. Keep changes consistent with the existin
 
 noblog-starter is the static site starter for [noblog](https://github.com/humbornjo/noblog). Astro generates every page at build time; there is no application server or client-side router. Markdown routes, RSS, and metadata must keep working without JavaScript.
 
-The visual identity is "liquid glass on paper": the warm paper page and its typography (local Arimo for interface and Markdown text, Hack for terminal accents and metadata, local Iosevka for code) carry the content, and every control and overlay is Glisse liquid glass: rounded, frosted, lit at the rim and answering a press. Article prose stays plain paper. Prefer space and typography over decoration; motion comes from the glass itself, never from extra entrance animation.
+The visual identity is "liquid glass on paper": the warm paper page and its typography (local Arimo for interface and Markdown text, Hack for terminal accents and metadata, local Iosevka for inline code, Geist Mono for code blocks) carry the content, and every control and overlay is Glisse liquid glass: rounded, frosted, lit at the rim and answering a press. Article prose stays plain paper. Prefer space and typography over decoration; motion comes from the glass itself, never from extra entrance animation.
 
 The bundled Hack and Iosevka webfonts are subset to keep the payload small. Preserve their default OpenType features and character coverage when regenerating them; do not replace them with full upstream files without checking the size budget.
+
+Code blocks that name a language use [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/), a colour font that does the syntax highlighting itself, so Shiki is off (`syntaxHighlight: false`). Its colours are the `--code-light` and `--code-dark` `@font-palette-values` in `global.css`. Never subset it: the highlighter lives in its GSUB table. It is slow to shape, so each block waits with `content-visibility: auto` and reserves its height from the `--lines` count set in `satteri-code-title.js`. `text` blocks and blocks without a language use plain Geist Mono.
 
 Iansui (芫荽) is subset to the characters the site's source uses. The full font lives in `fonts-src/` and is never served; after adding content with new CJK characters, run `pnpm fonts:iansui` (Python with fonttools and brotli) and commit the regenerated `public/fonts/Iansui-Regular.woff2`. Missing glyphs fall back to LINE Seed TW.
 
@@ -94,7 +96,7 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - Tailwind is configured through Vite and `src/styles/global.css`; do not reintroduce PostCSS configuration.
 - Reuse semantic tokens such as `bg-background`, `text-foreground`, `text-muted-foreground`, `text-primary`, `border-border`, and `border-input`. Add a role token when an existing role does not fit rather than borrowing an unrelated token.
 - Style roles: modern and quiet by default; handwriting only where the author's own voice speaks.
-  - Arimo, Hack, and Iosevka carry body text, navigation, metadata, tags, and code.
+  - Arimo, Hack, Iosevka, and Geist Mono carry body text, navigation, metadata, tags, and code.
   - Bricolage Grotesque (`--font-editorial`) is the display face: the home wordmark, page titles (`PageHeading`), article titles, section and list headings. Sizes come from one ramp in `global.css`: `--text-display` (page titles), `--text-title` (article titles), `--text-section` (section headings), with prose h1/h2/h3 (posts use `#` for sections) at 1.75/1.5/1.25rem. Do not add other display or serif faces.
   - Iansui (`--font-iansui`) is reserved for personal voice: post excerpts, the home tagline, About/Portfolio reflections, Portfolio work titles, and `<aside class="reflection">` asides in Markdown. Do not use it for body text, code-adjacent content, or controls.
   - One accent: `--primary` blue. Do not introduce page-specific accent hues.
