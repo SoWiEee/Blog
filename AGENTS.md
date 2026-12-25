@@ -44,7 +44,8 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - `src/lib/glisse/`: the vendored Glisse liquid-glass port (`glass.svelte`, `button.svelte`, `segmented-control.svelte`, `lens.svelte.ts` and `static.ts` for starting glass, `internal/`, `glass.css`, MIT `LICENSE`); `internal/` and `glass.css` are excluded from Biome so they stay diffable against upstream.
 - `src/lib/attachments/`: browser-safe Svelte attachments, including shared TOC scroll-edge fades.
 - `src/lib/posts.ts`: build-time post/tag discovery and serializable summaries.
-- `src/lib/portfolio.ts`: the Portfolio works, rendered as the `/portfolio/` overview grid and one page each at `src/pages/portfolio/[id].astro`.
+- `src/lib/portfolio.ts`: the Portfolio works, rendered as the `/portfolio/` overview grid and one page each at `src/pages/portfolio/[id].astro`. Their pictures in `src/assets/portfolio/` are Blender renders on a transparent ground, so one file serves both themes; `scripts/portfolio-scenes.py` holds the seven scenes and the render command.
+- `src/components/TitleText.astro`: breaks a title between Chinese words, for `PageHeading`, article titles and the pinned post.
 - `src/lib/satteri-noblog-summary.js`: inline Markdown parsing and responsive label wrapping for disclosure summaries.
 - `src/lib/types.ts`: shared frontmatter and serializable data contracts.
 - `src/lib/server-utils.ts`: Node-only filesystem and URL utilities.

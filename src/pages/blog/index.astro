@@ -42,7 +42,7 @@ for (const { year, posts: yearPosts } of yearGroups) {
 }
 ---
 
-<BaseLayout pageTitle={pageTitle} mainClass="pb-8 pt-4 sm:pb-10 sm:pt-5">
+<BaseLayout pageTitle={pageTitle}>
   <PageHeading title="Blog" />
   <div id="blog-archive" class="relative">
     <BlogYears {years} client:load />
@@ -53,10 +53,10 @@ for (const { year, posts: yearPosts } of yearGroups) {
           No posts yet.
         </p>
       ) : (
-        <ul id="post-list" class="blog-list m-0 list-none divide-y divide-border p-0" role="list">
+        <ul id="post-list" class="blog-list m-0 list-none divide-y divide-border p-0" role="list" lang="zh-Hant">
           {posts.map((post) => (
             <li id={anchorIds[post.url]} class="scroll-mt-24 py-5 first:pt-0 last:pb-0 sm:py-6">
-              <div class="post-meta">
+              <div class="post-meta" lang="en">
                 {post.pubDate && (
                   <>
                     <time datetime={post.pubDate}>{post.formattedDate}</time>

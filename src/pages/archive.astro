@@ -32,7 +32,7 @@ const monthDay = (date: string) =>
             <span class="archive-year-dot" aria-hidden="true" />
             <p>{posts.length} {posts.length === 1 ? "post" : "posts"}</p>
           </div>
-          <ul class="archive-posts" role="list">
+          <ul class="archive-posts" role="list" lang="zh-Hant">
             {posts.map((post) => (
               <li class="archive-row archive-grid">
                 {post.pubDate ? (
@@ -106,10 +106,12 @@ const monthDay = (date: string) =>
     padding-block: 0.375rem;
   }
 
+  /* The date sits on the title's first line, beside the rail's dot, however far the title wraps. */
   .archive-row time,
   .archive-no-date {
     grid-column: 1;
     grid-row: 1;
+    align-self: first baseline;
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
@@ -140,6 +142,7 @@ const monthDay = (date: string) =>
   .archive-title {
     grid-column: 3;
     grid-row: 1;
+    align-self: first baseline;
     font-weight: 500;
     overflow-wrap: anywhere;
   }
@@ -175,6 +178,12 @@ const monthDay = (date: string) =>
     .archive-rail::after {
       inset-block-start: 50%;
       transform: translate(-60%, -50%);
+    }
+
+    .archive-row time,
+    .archive-no-date,
+    .archive-title {
+      align-self: center;
     }
 
     .archive-title {

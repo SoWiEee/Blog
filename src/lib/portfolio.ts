@@ -1,10 +1,15 @@
+import type { ImageMetadata } from "astro";
 import lucide from "@iconify-json/lucide/icons.json";
 
 // The Portfolio's works: the overview grid at /portfolio/ and a page for each at /portfolio/<id>/.
 export interface Work {
   id: string;
   title: string;
+  /** The rest of the title when the work has a name of its own. */
+  subtitle?: string;
   type: string;
+  /** What the picture (src/assets/portfolio/<id>.webp) shows. */
+  caption: string;
   points: string[];
   learning: string;
   links: { label: string; href: string; kind: "github" | "slides" | "video" }[];
@@ -28,8 +33,11 @@ const video = (href: string) => ({
 export const works: Work[] = [
   {
     id: "kelpflux",
-    title: "Kelpflux · GPU 工作負載智慧排程",
+    title: "Kelpflux",
+    subtitle: "GPU 工作負載智慧排程",
     type: "AI Infrastructure / Research",
+    caption:
+      "每張 GPU 以 MPS 切成四格 25% 的配額，排程器決定工作的順序與位置；前排是還在等待的工作。",
     points: [
       "共用 GPU 叢集遇到工作互搶資源時，光提高使用率還不夠：等待時間、長尾延遲與中斷代價也得一起考慮。這是我開始研究排程的問題。",
       "整合 Slurm 與 Kubernetes，加入彈性伸縮、GPU MPS 共用和 checkpoint-aware draining，再以深度強化學習選擇排程策略。",
@@ -43,6 +51,7 @@ export const works: Work[] = [
     id: "tiny-splatoon",
     title: "漆彈多人遊戲",
     type: "C++ / Computer Graphics",
+    caption: "兩隊用墨水搶地盤，地面、平台和方塊側面都塗得到。",
     points: [
       "我想知道圖學課學到的渲染技術，能不能不靠現成遊戲引擎，撐起一場真正可玩的多人對戰。",
       "以 C++17、OpenGL 4.5 自製渲染器與 GLSL 效果；用 GPU SplatMap 顯示塗地、CPU 網格計算碰撞與分數，再接上 Valve GameNetworkingSockets、miniaudio 和 ImGui。",
@@ -56,6 +65,7 @@ export const works: Work[] = [
     id: "ids-web3",
     title: "區塊鏈入侵偵測系統",
     type: "Security / Systems",
+    caption: "主機事件一筆筆寫上鏈；橘色那一塊是被標記的可疑事件。",
     points: [
       "課堂上的偵測規則若只停在主機端日誌，事後要怎麼追查事件有沒有被改過？我把『可追溯』當成期末專案的設計起點。",
       "蒐集 Windows Sysmon 與 Security Event Log，用 Frida 監控 DLL 載入，再以 Solidity 智慧合約記錄事件，透過 Flask／Vue 儀表板查詢。",
@@ -67,8 +77,11 @@ export const works: Work[] = [
   },
   {
     id: "malware-detector",
-    title: "Malware Detector · Windows 惡意行為偵測",
+    title: "Malware Detector",
+    subtitle: "Windows 惡意行為偵測",
     type: "Malware Analysis / Endpoint Security",
+    caption:
+      "逐塊掃過程序的記憶體，找出帶有 MZ 標頭、卻不屬於任何已載入模組的可執行區塊。",
     points: [
       "Sysmon 會留下大量事件；TeamT5 寒假培訓時，我想釐清哪些行為值得再往程序記憶體追查。",
       "以 C++20 整合 Sysmon 事件、可疑操作觸發條件與程序記憶體掃描，將 process tampering、遠端執行緒與高權限程序存取串成可解釋的 finding。",
@@ -82,6 +95,8 @@ export const works: Work[] = [
     id: "llm-languages",
     title: "低資源語言與新語言的 LLM 繞過研究",
     type: "AI Security / Research",
+    caption:
+      "柱高是未加繞過手法時的拒絕率：英文 66.5% 最高，緬甸語 16.4% 最低。由左至右為英文、中文、爪哇語、緬甸語、泰語、越南語、塔加洛語、世界語。",
     points: [
       "如果安全測試大多用主流語言，模型碰到低資源語言或新造語言時，原本的防線還算數嗎？",
       "我在 AIS3 暑期營隊以多種模型測試跨語言 Prompt Injection，讓不同語言條件下的繞過情形可以放在一起比較。",
@@ -94,6 +109,7 @@ export const works: Work[] = [
     id: "apt41",
     title: "APT-41 攻擊鏈復現",
     type: "Threat Research / Security",
+    caption: "一步推倒下一步，最後抵達目標主機：看的是整條鏈，不是單一張牌。",
     points: [
       "看懂一個漏洞，仍不足以看懂一次入侵；我想練習把分散的攻擊行動串成完整脈絡。",
       "在 AIS3 實驗環境復現 APT-41 相關攻擊鏈，依 MITRE ATT&CK 整理各階段 TTP，並逐步驗證攻擊流程。",
@@ -106,6 +122,8 @@ export const works: Work[] = [
     id: "cve-report",
     title: "CVE 漏洞利用與攻擊流程報告",
     type: "Vulnerability Research / Security",
+    caption:
+      "網址裡的 %AD 被 Windows 轉成連字號，PHP 就把它當成參數執行；兩個漏洞的復現都以彈出小算盤收尾。",
     points: [
       "公開 PoC 能跑起來，不等於同學能理解漏洞如何形成；我希望把復現結果整理成可交接的攻擊流程。",
       "在資安課程攻防平台復現 CVE-2024-4577 與 CVE-2025-55182，擔任組長分工整理 PoC、漏洞報告與流程視覺化。",
@@ -115,6 +133,21 @@ export const works: Work[] = [
     links: [slides("https://reurl.cc/DYeKb6")],
   },
 ];
+
+const images = import.meta.glob<ImageMetadata>("@/assets/portfolio/*.webp", {
+  eager: true,
+  import: "default",
+});
+
+export function workImage(id: string): ImageMetadata {
+  const image = images[`/src/assets/portfolio/${id}.webp`];
+  if (!image) throw new Error(`No portfolio picture for "${id}"`);
+  return image;
+}
+
+/** The title on one line, for tiles, links and metadata. */
+export const fullTitle = ({ title, subtitle }: Work) =>
+  subtitle ? `${title} · ${subtitle}` : title;
 
 export const linkIcons = {
   github: lucide.icons.github.body,

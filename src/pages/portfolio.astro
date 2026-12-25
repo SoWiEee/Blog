@@ -1,11 +1,11 @@
 ---
+import { Image } from "astro:assets";
 import PageHeading from "@/components/PageHeading.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { works } from "@/lib/portfolio";
+import { fullTitle, workImage, works } from "@/lib/portfolio";
 import { urlFromBase } from "@/lib/server-utils";
 
 const base = import.meta.env.BASE_URL;
-const previews = urlFromBase(base, "assets/portfolio/previews.svg");
 ---
 
 <BaseLayout
@@ -32,11 +32,9 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
                 data-interactive
               >
                 <span class="work-preview">
-                  <svg viewBox="0 0 320 220" aria-hidden="true">
-                    <use href={`${previews}#${work.id}`} />
-                  </svg>
+                  <Image src={workImage(work.id)} alt="" width={640} sizes="(min-width: 40rem) 18rem, 100vw" />
                 </span>
-                <span class="work-tile-title">{work.title}</span>
+                <span class="work-tile-title">{fullTitle(work)}</span>
                 <span class="work-tile-type" lang="en">{work.type}</span>
               </a>
             </li>
@@ -46,7 +44,7 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
     </section>
 
     <section class="portfolio-overview" aria-labelledby="portfolio-overview-title">
-      <h2 id="portfolio-overview-title">Overview</h2>
+      <h2 id="portfolio-overview-title">關於這些作品</h2>
       <p class="portfolio-lead">
         我喜歡把抽象問題做成可以操作、可以檢驗的系統。資安解題教我從線索重建過程；入侵偵測與多人遊戲讓我碰到模組整合的真實摩擦；GPU
         排程研究則逼我回答：改進在實機上是否仍然成立？
@@ -135,10 +133,9 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
     aspect-ratio: 16 / 11;
     border-radius: 14px;
     background: var(--background);
-    color: var(--primary);
   }
 
-  .work-preview svg {
+  .work-preview img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
@@ -164,7 +161,7 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
       color: var(--foreground);
     }
 
-    .work-tile:hover .work-preview svg {
+    .work-tile:hover .work-preview img {
       transform: scale(1.04);
     }
 
@@ -174,11 +171,11 @@ const previews = urlFromBase(base, "assets/portfolio/previews.svg");
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .work-preview svg {
+    .work-preview img {
       transition: none;
     }
 
-    .work-tile:hover .work-preview svg {
+    .work-tile:hover .work-preview img {
       transform: none;
     }
   }

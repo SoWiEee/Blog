@@ -1,6 +1,7 @@
 ---
 import { frontmatter as profile } from "#/selfie.md";
 import ThemeToggle from "$lib/components/site/theme-toggle.svelte";
+import TitleText from "@/components/TitleText.astro";
 import Head from "@/layouts/Head.astro";
 import { getPostSummaries } from "@/lib/posts";
 import { urlFromBase } from "@/lib/server-utils";
@@ -60,7 +61,7 @@ const featured = remaining.slice(0, 5);
                 </div>
               </div>}
               <article class="blog-article">
-                <h2>{pinned.title}</h2>
+                <h2><TitleText title={pinned.title} /></h2>
                 <div class="blog-detail">
                   <span lang="en">By {profile.author}</span>
                   <span lang="en">{pinned.readingTime}</span>

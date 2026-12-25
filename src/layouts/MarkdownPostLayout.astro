@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import TitleText from "@/components/TitleText.astro";
 import ArticleToc from "$lib/components/site/article-toc.svelte";
 import TagList from "$lib/components/site/tag-list.svelte";
 import type { MarkdownHeading } from "astro";
 import type { PostFrontmatter } from "@/lib/types";
-import { formatDate } from "@/lib/utils";
+import { formatDate, titleTracking } from "@/lib/utils";
 import { tagUrl } from "@/lib/posts";
 import { normalizePostFrontmatter } from "@/lib/post-frontmatter";
 
@@ -25,15 +26,16 @@ const tags = (post.tags ?? []).map((name) => ({
 <BaseLayout
   pageTitle={post.title}
   description={description}
+  lang="zh-Hant"
   mainClass="pb-12 pt-6 sm:pb-16 sm:pt-8"
   showFooter={false}
 >
   <article class="relative">
     <header>
       <h1
-        class="article-title m-0 text-title font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]"
+        class:list={["article-title m-0 text-title font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]", titleTracking(post.title)]}
       >
-        {post.title}
+        <TitleText title={post.title} />
       </h1>
       {
         (pubDate || tags.length > 0) && (

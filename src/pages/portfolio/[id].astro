@@ -1,7 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import PageHeading from "@/components/PageHeading.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { linkIcons, works, type Work } from "@/lib/portfolio";
+import { fullTitle, linkIcons, workImage, works, type Work } from "@/lib/portfolio";
 import { urlFromBase } from "@/lib/server-utils";
 import lucide from "@iconify-json/lucide/icons.json";
 
@@ -20,26 +21,33 @@ interface Props {
 
 const { work, previous, next } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const previews = urlFromBase(base, "assets/portfolio/previews.svg");
+const title = fullTitle(work);
 const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
 ---
 
-<BaseLayout pageTitle={`${work.title} · Portfolio`} description={work.points[0]} lang="zh-Hant">
+<BaseLayout pageTitle={`${title} · Portfolio`} description={work.points[0]} lang="zh-Hant">
   <a class="work-back" href={urlFromBase(base, "portfolio")}>
     <svg viewBox="0 0 24 24" aria-hidden="true" set:html={lucide.icons["arrow-left"].body} />
     所有作品
   </a>
 
   <PageHeading title={work.title} meta>
+    {work.subtitle && <p class="work-subtitle">{work.subtitle}</p>}
     <span lang="en">{work.type}</span>
   </PageHeading>
 
-  <article class="work" aria-label={work.title}>
-    <div class="work-preview">
-      <svg role="img" aria-label={`${work.title} 的概念示意圖`} viewBox="0 0 320 220">
-        <use href={`${previews}#${work.id}`} />
-      </svg>
-    </div>
+  <article class="work" aria-label={title}>
+    <figure class="work-figure">
+      <Image
+        class="work-picture"
+        src={workImage(work.id)}
+        alt={`${title} 的概念示意圖`}
+        width={1280}
+        sizes="(min-width: 48rem) 40rem, 100vw"
+        priority
+      />
+      <figcaption>{work.caption}</figcaption>
+    </figure>
 
     <ul class="work-points">
       {
@@ -73,7 +81,7 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
             >
               <svg class="work-link-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={linkIcons[link.kind]} />
               {link.label}
-              <span class="sr-only">（{work.title}，另開新分頁）</span>
+              <span class="sr-only">（{title}，另開新分頁）</span>
             </a>
           </li>
         ))
@@ -86,7 +94,7 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
       previous && (
         <a class="work-pager-link lg-glass" href={workUrl(previous.id)} data-glass="press" data-interactive rel="prev">
           <span class="work-pager-label">上一件</span>
-          <span class="work-pager-title">{previous.title}</span>
+          <span class="work-pager-title">{fullTitle(previous)}</span>
         </a>
       )
     }
@@ -100,7 +108,7 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
           rel="next"
         >
           <span class="work-pager-label">下一件</span>
-          <span class="work-pager-title">{next.title}</span>
+          <span class="work-pager-title">{fullTitle(next)}</span>
         </a>
       )
     }
@@ -130,20 +138,32 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     padding-block-end: 2.5rem;
   }
 
-  .work-preview {
-    overflow: hidden;
-    margin-block-end: 1.75rem;
-    aspect-ratio: 16 / 11;
-    max-inline-size: 30rem;
-    border-radius: 16px;
-    background: var(--background);
-    color: var(--primary);
+  .work-subtitle {
+    margin: 0 0 0.75rem;
+    color: var(--foreground);
+    font-family: var(--font-editorial);
+    font-size: var(--text-section);
+    font-weight: 600;
+    line-height: 1.4;
   }
 
-  .work-preview svg {
+  .work-figure {
+    margin: 0 0 2rem;
+  }
+
+  /* The picture is cut out on a transparent ground, so it stands on the page itself in either theme. */
+  .work-picture {
     display: block;
     inline-size: 100%;
-    block-size: 100%;
+    block-size: auto;
+  }
+
+  .work-figure figcaption {
+    margin-block-start: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: var(--text-meta);
+    line-height: 1.7;
+    text-wrap: pretty;
   }
 
   .work-points {

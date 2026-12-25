@@ -104,6 +104,9 @@ export default {
               marginInline: "0",
               padding: "0.25rem 0 0.25rem 1.25rem",
             },
+            // Blockquotes here are mostly notes, not quotations: the rule marks them, without quote marks.
+            "blockquote p:first-of-type::before": { content: "none" },
+            "blockquote p:last-of-type::after": { content: "none" },
             "blockquote > :last-child": {
               marginBottom: "0",
             },

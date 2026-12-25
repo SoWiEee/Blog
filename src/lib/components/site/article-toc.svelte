@@ -14,6 +14,8 @@
   }
 
   let { headings }: Props = $props();
+  // Indent from the article's own top level: some posts open their sections at ##.
+  const topDepth = $derived(Math.min(...headings.map(({ depth }) => depth)));
   let activeSlug = $state("");
   let progress = $state(0);
   let listElement = $state<HTMLUListElement>();
@@ -137,7 +139,7 @@
             title={heading.text}
             class="line-clamp-2 py-1 ps-4 text-sm leading-6 text-muted-foreground no-underline transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground data-[depth=2]:ps-8 data-[depth=3]:ps-10 data-[depth=4]:ps-12"
             data-active={activeSlug === heading.slug}
-            data-depth={heading.depth}
+            data-depth={heading.depth - topDepth + 1}
             aria-current={activeSlug === heading.slug ? "location" : undefined}
           >
             {heading.text}

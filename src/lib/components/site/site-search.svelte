@@ -170,7 +170,7 @@
   <Command.Input
     bind:value={query}
     aria-label="Search pages and posts"
-    placeholder="Search pages and posts…"
+    placeholder="Search"
     autocomplete="off"
     spellcheck="false"
     class="px-0 text-base sm:text-sm"

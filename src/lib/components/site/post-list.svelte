@@ -20,6 +20,7 @@
 
 <ul
   {id}
+  lang="zh-Hant"
   class={cn("m-0 list-none divide-y divide-border p-0", className)}
 >
   {#each posts as post (post.url)}

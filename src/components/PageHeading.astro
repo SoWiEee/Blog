@@ -1,4 +1,7 @@
 ---
+import TitleText from "@/components/TitleText.astro";
+import { titleTracking } from "@/lib/utils";
+
 interface Props {
   title: string;
   /** The line under the title is metadata (a field, a type), not the author's own voice. */
@@ -10,9 +13,9 @@ const { title, meta = false } = Astro.props;
 
 <header class="mb-8 sm:mb-10">
   <h1
-    class="page-title m-0 text-display font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]"
+    class:list={["page-title m-0 text-display font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]", titleTracking(title)]}
   >
-    {title}
+    <TitleText title={title} />
   </h1>
   {
     Astro.slots.has("default") && (
