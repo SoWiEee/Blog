@@ -5,14 +5,14 @@ pubDate: "2026-05-18"
 title: Zutomayo INTENSE II「坐・ZOMBIE CRAB LABO」
 published: 2026-05-18
 description: ''
-image: "../../assets/astroblog/content/posts/ztmy_intense.jpg"
+image: "../../assets/zutomayo-concert/ztmy_intense.jpg"
 tags: [Misc]
 category: ''
 draft: false
 lang: ''
 ---
 
-![Zutomayo INTENSE II「坐・ZOMBIE CRAB LABO」](../../assets/astroblog/content/posts/ztmy_intense.jpg)
+![Zutomayo INTENSE II「坐・ZOMBIE CRAB LABO」](../../assets/zutomayo-concert/ztmy_intense.jpg)
 
 # Introduction
 
@@ -76,7 +76,7 @@ lang: ''
 
 一開始 MC 先介紹了一下這次巡迴的主題，也就是整體劇情和世界觀。雖然我還在理解設定，但氣氛已經被鋪起來了。接著開場居然是**形**，同時 ACAね 從棺材裡面爬出來，這畫面配上這首歌真的太強，完全不像是暖場，第一首就直接把情緒拉滿，開場這麼猛是可以的嗎 😭
 
-![Source](../../assets/astroblog/assets/images/ZTMY/acane.jpg)
+![Source](../../assets/zutomayo-concert/acane.jpg)
 
 她當天穿的是羅莉塔風格的服裝，看起來就超熱，但還是可以又唱又動，甚至跳螃蟹舞和踢踏舞，真的超可愛！只是我那時候一直很怕自己沒跟到飯匙提示，所以眼睛一直在螢幕和舞台之間來回掃，反而比較少仔細看舞台細節。第一次參戰真的會有一種「我現在到底該看哪裡」的混亂感，果然最好還是第一天享受、第二天感受細節最好 QQ
 
@@ -90,7 +90,7 @@ ACAね 幾乎是靠實力把一切都撐起來，甚至把一些本來可能會�
 
 據說 Day2 的樂手們都很投入，吉他手是佐佐木貴之 [@kojiro_guitar](https://twitter.com/kojiro_guitar)，背彈兩次超帥的啦，現場看到真的會忍不住在心裡大叫。貝斯手二家本也是老熟了，整個人超穩，存在感很強。然後我還肉眼見識到扇風琴，真的好大一把，而且還會發光。以前只在影片或照片裡看過，實際看到會覺得那東西怎麼可以又荒謬又帥。
 
-![Source](../../assets/astroblog/assets/images/ZTMY/Electric_Fan_Harp.jpg)
+![Source](../../assets/zutomayo-concert/Electric_Fan_Harp.jpg)
 
 到最後幾首的時候，感覺 ACAね 真的已經唱到快累死了，但她還是一路撐到最後。最後用這首收尾真的很酷，本來以為會把大家的情緒收起來，反而比較像是把情緒拉上去，讓大家散場後還意猶未盡的感覺。
 
@@ -106,7 +106,7 @@ ACAね 真的很會帶氣氛，也會帶一些飯匙的動作。我原本以為�
 
 總之真的很誇張。這場對我來說就是神場。我的第一次演唱會是 ZUTOMAYO，真的太好了，活著真好！
 
-![Source](../../assets/astroblog/assets/images/ZTMY/live_happy.jpg)
+![Source](../../assets/zutomayo-concert/live_happy.jpg)
 
 最讓我佩服的是，ACAね 現場根本是在用生命唱歌。到底一個那麼可愛、那麼小隻的女生，怎麼能夠連續兩個多小時高強度唱歌，還幾乎沒有走音或明顯失誤，最後有笑場很可愛，還偷吃巧克力喝水嗆到！她不只唱，還要演戲、帶氣氛、演奏、跑動、跳舞，甚至還要維持整個世界觀的沉浸感。我真的不能佩服更多了 🥺
 

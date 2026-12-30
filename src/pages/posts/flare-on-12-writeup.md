@@ -18,7 +18,7 @@ lang: ''
 
 總之先獻醜 (X
 
-![Source](../../assets/astroblog/assets/images/FlareOn_12/flareon12_rank.png)
+![Source](../../assets/flare-on-12/flareon12_rank.png)
 
 # Challenge 1 -  Drill Baby Drill!
 

@@ -22,27 +22,27 @@ lang: ''
 
 然後他就會確認學習目標、現有程度等等，接著會安排出 5 個主題的課程大綱，如果覺得哪裡可以調整也可以提出來（盡量具體一點）。當然在你開始每堂課之前也會詢問一次學習範圍，這時候也能提出調整，只是很耗 credit 就是了 QQ 最後還多付了 $4 才完成課程。
 
-![Source](../../assets/astroblog/assets/images/Heptabase/heptabase_4.png)
+![Source](../../assets/heptabase-ai-tutor/heptabase_4.png)
 
-![Source](../../assets/astroblog/assets/images/Heptabase/heptabase_5.png)
+![Source](../../assets/heptabase-ai-tutor/heptabase_5.png)
 
-![Source](../../assets/astroblog/assets/images/Heptabase/heptabase_6.png)
+![Source](../../assets/heptabase-ai-tutor/heptabase_6.png)
 
 我希望會用一個專案主題當作主軸，大概是邊做邊學。一開始我沒特別選題目，所以他提了 Nexus AI 知識助手，後來我覺得不太妙所以就請他改成 SIEM/SOC 工具了，他也會調整課程路線圖，當然你提供更明確的脈絡會對課程規畫更有效。
 
-![Source](../../assets/astroblog/assets/images/Heptabase/heptabase_9.png)
+![Source](../../assets/heptabase-ai-tutor/heptabase_9.png)
 
 他會根據課程規劃來產生 2~5 個小節，這邊你也可以和他討論。例如想要擴大學習範圍，那就會廣度＞深度，反之亦然。
 
-![Source](../../assets/astroblog/assets/images/Heptabase/heptabase_10.png)
+![Source](../../assets/heptabase-ai-tutor/heptabase_10.png)
 
 最後在每個課程最後可以選要不要 Review，他會出 3~5 個應用題來考你，目前看來品質都是中上。當然可以選擇跳過複習，就會比較省 credit。
 
-![Source](../../assets/astroblog/assets/images/Heptabase/heptabase_7.png)
+![Source](../../assets/heptabase-ai-tutor/heptabase_7.png)
 
 最後會幫你整理出課程重點筆記，會集中放在課程用的白板中，藍線的部分可以連結到原本該小節的課程教材，如果課程最後有 Review 的話也會整理到課程重點筆記中，要複習的時候真的蠻方便的！
 
-![Source](../../assets/astroblog/assets/images/Heptabase/heptabase_8.png)
+![Source](../../assets/heptabase-ai-tutor/heptabase_8.png)
 
 # Afterword
 

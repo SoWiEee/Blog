@@ -5,20 +5,20 @@ pubDate: "2026-06-12"
 title: AIS3 Pre-exam 2026 Writeup
 published: 2026-06-12
 description: ''
-image: "../../assets/astroblog/content/posts/ais3.png"
+image: "../../assets/shared/ais3.png"
 tags: [CTF]
 category: 'Writeup'
 draft: false
 lang: ''
 ---
 
-![AIS3 Pre-exam 2026 Writeup](../../assets/astroblog/content/posts/ais3.png)
+![AIS3 Pre-exam 2026 Writeup](../../assets/shared/ais3.png)
 
 # Summary
 
 這是第三年打 pre-exam，拿到 18 名，比去年進步 53 名，感謝 AI Agent 的幫助 :)
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/summary.png)
+![Source](../../assets/ais3-pre-exam-2026/summary.png)
 
 ---
 
@@ -35,11 +35,11 @@ lang: ''
 
 1. 左側的白色牌子可以看到**上枝 3 號踏切**和電話 0748-24-1431，右邊的狗狗牌子可以發現豐鄉町
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/snow.jpg)
+![Source](../../assets/ais3-pre-exam-2026/snow.jpg)
 
 2. 查一下就能看到[日本鐵道圖](https://fumikiri.info/?page_id=6117)，開 google map 走過去[這裡](https://maps.app.goo.gl/BSnYBEHNcbUBVk9e6)：
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/tea.png)
+![Source](../../assets/ais3-pre-exam-2026/tea.png)
 
 ## Jail
 
@@ -1634,11 +1634,11 @@ azft0azxct7utcyw.curious.sleeping. RRSIG TXT 15 3 3600 20300101000000 2026051300
 2. 分析 main 可以發現，程式一開始會呼叫 `load_flag()`，把 `flag.txt` 讀進 `.bss`，接著印一次數字，然後無限呼叫 `Question()`。
 3. 使用 IDA 分析 `load_flag()`，flag 會被放在固定地址 `0x427040`
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/print1.png)
+![Source](../../assets/ais3-pre-exam-2026/print1.png)
 
 4. 從可以發現，這裡 stack buffer 是 `0x50` bytes，但 `read(0, buf, 0xe0)` 讀入 `224` bytes，限制是 `payload[0]` 必須是 'Y' 或 'y'，buffer size = 0x50、saved rbp = 8、return addr = 0x58。
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/print2.png)
+![Source](../../assets/ais3-pre-exam-2026/print2.png)
 
 5. 可以構造出 ROP 開頭是：`b"y" + b"A" * (0x58 - 1) + rop_chain`
 
@@ -1788,7 +1788,7 @@ rbp + 0x08  return address   (= 0x4095e4)
 
 3. `hex_encode()` 函數以 type_buf 為起點，讀取 `min(type_len, 160)` bytes 並以 hex 形式放入 JSON 回應的 `bad_type` 欄位。
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/dg1.png)
+![Source](../../assets/ais3-pre-exam-2026/dg1.png)
 
 4. 當 type 長度 ≥ 18 時，溢出會把 `type_len_16`（rbp-0x30）改成 `0x4141`（> 160），讓 `hex_encode` 固定讀取 160 bytes，包含 type_buf 後方的堆疊資料。
 
@@ -1826,7 +1826,7 @@ response 範例：
 
 5. 觀察到 `sub_40917f()` 將 type 字串逐 byte URL-decode 後寫入 `type_buf`，但完全不檢查長度。送入超過 56 bytes 即可覆蓋 canary、saved rbp、return address。
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/dg2.png)
+![Source](../../assets/ais3-pre-exam-2026/dg2.png)
 
 **URL Decode 行為**：
 
@@ -2042,7 +2042,7 @@ parse_mime               0x27a0
 
 可觸發的 SOAP operation @dispatch_soap：
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/ooonvifd1.png)
+![Source](../../assets/ais3-pre-exam-2026/ooonvifd1.png)
 
 > 其中 `UploadFirmware` 會解析 `multipart/related` MIME attachment，這是後面 heap overflow 的入口。
 
@@ -2056,7 +2056,7 @@ n = snprintf(stack_buf, 0x500, response_fmt, host, host, ...);
 send(fd, stack_buf, n, 0);
 ```
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/ooonvifd2.png)
+![Source](../../assets/ais3-pre-exam-2026/ooonvifd2.png)
 
 4. 因此 `send()` 會把 `0x500` buffer 後面的 stack 內容一起送出，形成 stack overread。Leak request 核心，並且得知穩定 leak offsets：
 
@@ -2071,10 +2071,10 @@ req = http_req(body, host=b"A" * 511)
 
 5. 每個 MIME part 的 content buffer 一開始配置 `malloc(0x200)`，正常 byte append 會檢查容量，不夠就 `realloc` 成兩倍。
 
-![Source](../../assets/astroblog/assets/images/AIS3_2026/ooonvifd3.png)
+![Source](../../assets/ais3-pre-exam-2026/ooonvifd3.png)
 
 6. 問題出在 parser 遇到 `\r\n--...` 時會進入 boundary detection。若 boundary match 到一半失敗，它會把剛剛讀到的 bytes 補回 content buffer。這段補回邏輯只檢查目前是否還有空間，沒有檢查「整段要補回的 bytes」是否都放得下。
-   ![Source](../../assets/astroblog/assets/images/AIS3_2026/ooonvifd4.png)
+   ![Source](../../assets/ais3-pre-exam-2026/ooonvifd4.png)
 
 7. 利用方式是讓 content 長度剛好接近 `0x200`，例如 `0x1ff`，然後送一段假的 boundary prefix，這樣 parser 補回 fake boundary bytes 時會越過目前 `0x210` chunk，進而覆蓋下一個 heap chunk 的內容：
 

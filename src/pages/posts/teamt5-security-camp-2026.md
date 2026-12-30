@@ -5,14 +5,14 @@ pubDate: "2026-01-18"
 title: TeamT5 Security Camp 2026
 published: 2026-01-18
 description: ''
-image: "../../assets/astroblog/content/posts/teamt5.png"
+image: "../../assets/teamt5-security-camp-2026/teamt5.png"
 tags: [InfoSec]
 category: 'Note'
 draft: false
 lang: ''
 ---
 
-![TeamT5 Security Camp 2026](../../assets/astroblog/content/posts/teamt5.png)
+![TeamT5 Security Camp 2026](../../assets/teamt5-security-camp-2026/teamt5.png)
 
 # Introduction
 
