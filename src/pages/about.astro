@@ -1,10 +1,8 @@
 ---
-import ContributionGraph from "@/components/ContributionGraph.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { urlFromBase } from "@/lib/server-utils";
 import { Content as Selfie, frontmatter as profile } from "#/selfie.md";
 
-const githubUser = new URL(profile.github).pathname.split("/").filter(Boolean)[0];
 const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
 ---
 
@@ -33,7 +31,6 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
   <article class="prose about-content">
     <Selfie />
   </article>
-  {githubUser && <ContributionGraph user={githubUser} />}
 </BaseLayout>
 
 <script>

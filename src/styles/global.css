@@ -216,53 +216,18 @@
     scrollbar-color: var(--border) transparent;
   }
 
-  /* The site's artwork, faded behind every page so the content stays the clearest thing on it. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    /* A veil of the page's own colour over the artwork: lighter on paper, deeper at night. */
-    background:
-      linear-gradient(light-dark(rgb(247 246 241 / 0.82), rgb(29 30 32 / 0.8))),
-      var(--site-art) center / cover no-repeat;
-  }
-
-  /* Every inner page keeps the artwork to the margins: the content column itself stays plain paper. */
-  body.margin-art::before {
-    --reading-half: min(32rem, max(26rem, 31vw));
-    -webkit-mask-image: linear-gradient(
-      to right,
-      black calc(50% - var(--reading-half) - 6rem),
-      transparent calc(50% - var(--reading-half)),
-      transparent calc(50% + var(--reading-half)),
-      black calc(50% + var(--reading-half) + 6rem)
-    );
-    mask-image: linear-gradient(
-      to right,
-      black calc(50% - var(--reading-half) - 6rem),
-      transparent calc(50% - var(--reading-half)),
-      transparent calc(50% + var(--reading-half)),
-      black calc(50% + var(--reading-half) + 6rem)
-    );
-  }
-
-  /* Each theme has its own artwork and code colours; images and font palettes can't go through light-dark(). */
+  /* Each theme has its own code colours; font palettes can't go through light-dark(). */
   :root {
     --code-palette: --code-light;
-    --site-art: url("/images/site-background-light.webp");
   }
 
   :root[data-theme="dark"] {
     --code-palette: --code-dark;
-    --site-art: url("/images/site-background-dark.webp");
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --code-palette: --code-dark;
-      --site-art: url("/images/site-background-dark.webp");
     }
   }
 
