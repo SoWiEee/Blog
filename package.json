@@ -33,6 +33,7 @@
     "format": "biome format --write .",
     "format:check": "biome format .",
     "fonts:iansui": "python scripts/subset-iansui.py",
+    "images:dither": "python scripts/dither.py",
     "astro": "astro"
   },
   "dependencies": {

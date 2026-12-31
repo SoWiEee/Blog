@@ -14,6 +14,8 @@ Code blocks that name a language use [Geist Mono Highlight](https://geist-mono-h
 
 Iansui (芫荽) is subset to the characters the site's source uses. The full font lives in `fonts-src/` and is never served; after adding content with new CJK characters, run `pnpm fonts:iansui` (Python with fonttools and brotli) and commit the regenerated `public/fonts/Iansui-Regular.woff2`. Missing glyphs fall back to LINE Seed TW.
 
+Dithered photos in posts come from `pnpm images:dither <photo> <name>` (Pillow), which writes a 1-bit alpha mask to `public/images/dither/`; Markdown embeds it as `<figure class="dither">` with a `--dither` URL, and `global.css` inks it in the foreground colour, inverting the mask in dark mode.
+
 ## Stack and commands
 
 - Astro 7 with static output and `@astrojs/svelte`.
@@ -44,6 +46,7 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - `src/lib/glisse/`: the vendored Glisse liquid-glass port (`glass.svelte`, `button.svelte`, `segmented-control.svelte`, `lens.svelte.ts` and `static.ts` for starting glass, `internal/`, `glass.css`, MIT `LICENSE`); `internal/` and `glass.css` are excluded from Biome so they stay diffable against upstream.
 - `src/lib/attachments/`: browser-safe Svelte attachments, including shared TOC scroll-edge fades.
 - `src/lib/posts.ts`: build-time post/tag discovery and serializable summaries.
+- `src/lib/github-contributions.ts`: build-time fetch of the public GitHub contribution calendar for About's `ContributionGraph`; it returns null on any failure so the build never depends on GitHub.
 - `src/lib/portfolio.ts`: the Portfolio works, rendered as the `/portfolio/` overview grid and one page each at `src/pages/portfolio/[id].astro`. Their pictures in `src/assets/portfolio/` are Blender renders on a transparent ground, so one file serves both themes; `scripts/portfolio-scenes.py` holds the seven scenes and the render command.
 - `src/components/TitleText.astro`: breaks a title between Chinese words, for `PageHeading`, article titles and the pinned post.
 - `src/lib/satteri-noblog-summary.js`: inline Markdown parsing and responsive label wrapping for disclosure summaries.
