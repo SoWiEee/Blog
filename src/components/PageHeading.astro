@@ -13,24 +13,25 @@ const { title, meta = false } = Astro.props;
 
 <header class="mb-8 sm:mb-10">
   <h1
-    class:list={["page-title m-0 text-display font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]", titleTracking(title)]}
+    class:list={[
+      "page-title m-0 text-display font-bold text-foreground [overflow-wrap:anywhere] [text-wrap:balance]",
+      titleTracking(title),
+    ]}
   >
     <TitleText title={title} />
   </h1>
-  {
-    Astro.slots.has("default") && (
-      <div
-        class:list={[
-          "mt-3 max-w-[38em] [text-wrap:pretty]",
-          meta
-            ? "font-mono text-meta text-muted-foreground"
-            : "font-iansui text-lg leading-relaxed text-muted-foreground",
-        ]}
-      >
-        <slot />
-      </div>
-    )
-  }
+  {Astro.slots.has("default") && (
+    <div
+      class:list={[
+        "mt-3 max-w-[38em] [text-wrap:pretty]",
+        meta
+          ? "font-mono text-meta text-muted-foreground"
+          : "font-iansui text-lg leading-relaxed text-muted-foreground",
+      ]}
+    >
+      <slot />
+    </div>
+  )}
 </header>
 
 <style>

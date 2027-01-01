@@ -5,8 +5,7 @@ export const scrollFade: Attachment<HTMLElement> = (element) => {
     const canScroll = element.scrollHeight > element.clientHeight + 1;
     element.dataset.overflowTop = String(canScroll && element.scrollTop > 1);
     element.dataset.overflowBottom = String(
-      canScroll &&
-        element.scrollTop + element.clientHeight < element.scrollHeight - 1,
+      canScroll && element.scrollTop + element.clientHeight < element.scrollHeight - 1,
     );
   };
 

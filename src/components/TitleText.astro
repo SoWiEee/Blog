@@ -19,4 +19,7 @@ for (const { segment, isWordLike = false } of new Intl.Segmenter("zh-Hant", {
 }
 ---
 
-<span class="[word-break:keep-all]">{parts.map((part, index) => <>{index > 0 && <wbr />}{part}</>)}</span>
+{/* No markup around each part: the formatter would break it over lines and put spaces in the title. */}
+<span class="[word-break:keep-all]">
+  {parts.flatMap((part, index) => (index > 0 ? [<wbr />, part] : [part]))}
+</span>

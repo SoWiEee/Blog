@@ -8,21 +8,17 @@ export async function GET(context) {
   // context.site excludes `base`; project-site feeds must include it.
   const site = context.site ? new URL(base, context.site).href : context.site;
   const items = await Promise.all(
-    Object.entries(import.meta.glob("./posts/*.{md,mdx}")).map(
-      async ([path, loadPage]) => {
-        const page = await loadPage();
-        const { title, description, pubDate, tags } = normalizePostFrontmatter(
-          page.frontmatter,
-        );
-        return {
-          title,
-          ...(description ? { description } : {}),
-          tags,
-          ...(pubDate ? { pubDate } : {}),
-          link: urlFromBase(base, `posts/${markdownIdFromGlobKey(path)}`),
-        };
-      },
-    ),
+    Object.entries(import.meta.glob("./posts/*.{md,mdx}")).map(async ([path, loadPage]) => {
+      const page = await loadPage();
+      const { title, description, pubDate, tags } = normalizePostFrontmatter(page.frontmatter);
+      return {
+        title,
+        ...(description ? { description } : {}),
+        tags,
+        ...(pubDate ? { pubDate } : {}),
+        link: urlFromBase(base, `posts/${markdownIdFromGlobKey(path)}`),
+      };
+    }),
   );
 
   return rss({

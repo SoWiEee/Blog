@@ -16,10 +16,7 @@ function normalizeEmphasis(text) {
       return part.replace(/\*\*([^*\n]*?)\*\*/g, (match, inner) => {
         const leading = inner.match(/^\s*/)?.[0] ?? "";
         const trailing = inner.match(/\s*$/)?.[0] ?? "";
-        const body = inner.slice(
-          leading.length,
-          inner.length - trailing.length,
-        );
+        const body = inner.slice(leading.length, inner.length - trailing.length);
         return body ? `${leading}**${body}**${trailing}` : match;
       });
     })
@@ -52,17 +49,13 @@ export default function satteriNoblogSummary() {
           return;
         }
 
-        const hasElementChildren = node.children.some(
-          (child) => child.type !== "text",
-        );
-        const children = hasElementChildren
-          ? node.children
-          : inlineChildren(ctx.textContent(node));
+        const hasElementChildren = node.children.some((child) => child.type !== "text");
+        const children = hasElementChildren ? node.children : inlineChildren(ctx.textContent(node));
 
         ctx.replaceNode(node, {
           type: "element",
           tagName: "summary",
-          properties: { ...(node.properties ?? {}) },
+          properties: { ...node.properties },
           children: [
             {
               type: "element",

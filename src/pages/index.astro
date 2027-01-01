@@ -27,75 +27,105 @@ const featured = remaining.slice(0, 5);
 <html lang="zh-Hant">
   <Head description="SoWiEee 的最新文章與閱讀筆記。" />
   <body id="page-top" class="magazine-page">
-    <a class="skip-link" href="#content">跳至主要內容</a>
+    <a class="skip-link" href="#content">
+      跳至主要內容
+    </a>
     <div class:list={["magazine", { "magazine--single": featured.length === 0 }]}>
       <nav class="blog-part is-menu" aria-label="主選單" lang="en">
         <div class="menu-links">
-          {
-            navigation.map(({ label, href }) => (
-              <a class="blog-menu" href={href} aria-current={label === "Home" ? "page" : undefined}>{label}</a>
-            ))
-          }
+          {navigation.map(({ label, href }) => (
+            <a class="blog-menu" href={href} aria-current={label === "Home" ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
         </div>
         <div class="menu-utilities">
           <div class="mention">
-            <a href={url("about")} class="blog-menu mention-link">@{profile.author}</a>
+            <a href={url("about")} class="blog-menu mention-link">
+              @{profile.author}
+            </a>
             <ThemeToggle client:load />
           </div>
-          <a href={url("rss.xml")} class="blog-menu subscribe">Subscribe via RSS</a>
+          <a href={url("rss.xml")} class="blog-menu subscribe">
+            Subscribe via RSS
+          </a>
         </div>
       </nav>
 
       <main class="blog-header-container" id="content" tabindex="-1">
-        <h1 class="blog-big__title" lang="en">SoWiEee</h1>
+        <h1 class="blog-big__title" lang="en">
+          SoWiEee
+        </h1>
 
-        {
-          pinned ? (
-            <>
-              <div class="header-article pinned-label" lang="en">
-                <div class="blog-menu rounded small-title">Pinned</div>
-              </div>
-              {pinned.pubDate && <div class="header-article">
+        {pinned ? (
+          <>
+            <div class="header-article pinned-label" lang="en">
+              <div class="blog-menu rounded small-title">Pinned</div>
+            </div>
+            {pinned.pubDate && (
+              <div class="header-article">
                 <div class="blog-menu small-title date">
                   <time datetime={pinned.pubDate}>{formatDate(pinned.pubDate)}</time>
                 </div>
-              </div>}
-              <article class="blog-article">
-                <h2><TitleText title={pinned.title} /></h2>
-                <div class="blog-detail">
-                  <span lang="en">By {profile.author}</span>
-                  <span lang="en">{pinned.readingTime}</span>
-                </div>
-                {pinned.description && <p>{pinned.description}</p>}
-                <a class="see-more" href={pinned.url} lang="en">
-                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M15 10l5 5-5 5M4 4v7a4 4 0 004 4h12" />
-                  </svg>
-                  Read article<span class="sr-only"> — {pinned.title}</span>
-                </a>
-              </article>
-            </>
-          ) : <p class="blog-empty">目前還沒有文章。</p>
-        }
+              </div>
+            )}
+            <article class="blog-article">
+              <h2>
+                <TitleText title={pinned.title} />
+              </h2>
+              <div class="blog-detail">
+                <span lang="en">By {profile.author}</span>
+                <span lang="en">{pinned.readingTime}</span>
+              </div>
+              {pinned.description && <p>{pinned.description}</p>}
+              <a class="see-more" href={pinned.url} lang="en">
+                <svg
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M15 10l5 5-5 5M4 4v7a4 4 0 004 4h12" />
+                </svg>
+                Read article<span class="sr-only"> — {pinned.title}</span>
+              </a>
+            </article>
+          </>
+        ) : (
+          <p class="blog-empty">目前還沒有文章。</p>
+        )}
       </main>
 
-      {featured.length > 0 && <aside class="blog-part right-blog" aria-labelledby="featured-heading">
-        <div class="blog-right-title-container" lang="en">
-          <h2 id="featured-heading" class="blog-right-title">Recent</h2>
-          <a href={url("blog")} class="blog-menu rounded">All articles</a>
-        </div>
-        <div class="blog-right">
-          {
-            featured.map((post) => (
+      {featured.length > 0 && (
+        <aside class="blog-part right-blog" aria-labelledby="featured-heading">
+          <div class="blog-right-title-container" lang="en">
+            <h2 id="featured-heading" class="blog-right-title">
+              Recent
+            </h2>
+            <a href={url("blog")} class="blog-menu rounded">
+              All articles
+            </a>
+          </div>
+          <div class="blog-right">
+            {featured.map((post) => (
               <article class="blog-right-container">
-                {post.pubDate && <time class="blog-title-date" datetime={post.pubDate}>{formatDate(post.pubDate)}</time>}
-                <h3 class="blog-right-page-title"><a href={post.url}>{post.title}</a></h3>
+                {post.pubDate && (
+                  <time class="blog-title-date" datetime={post.pubDate}>
+                    {formatDate(post.pubDate)}
+                  </time>
+                )}
+                <h3 class="blog-right-page-title">
+                  <a href={post.url}>{post.title}</a>
+                </h3>
                 {post.description && <p class="blog-right-page-subtitle">{post.description}</p>}
               </article>
-            ))
-          }
-        </div>
-      </aside>}
+            ))}
+          </div>
+        </aside>
+      )}
     </div>
     <script src="@/scripts/page-scrollbar.ts"></script>
   </body>

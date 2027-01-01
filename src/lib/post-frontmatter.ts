@@ -8,11 +8,7 @@ export function normalizePostDate(value: unknown): string {
   if (typeof value !== "string") return "";
 
   const date = value.trim();
-  if (
-    !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2}))?$/.test(
-      date,
-    )
-  ) {
+  if (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2}))?$/.test(date)) {
     return "";
   }
   const [year, month, day] = date.slice(0, 10).split("-").map(Number);
@@ -22,16 +18,10 @@ export function normalizePostDate(value: unknown): string {
 }
 
 export function normalizePostFrontmatter(value: unknown): PostFrontmatter {
-  const raw =
-    value && typeof value === "object"
-      ? (value as Record<string, unknown>)
-      : {};
+  const raw = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
   const title =
-    typeof raw.title === "string" && raw.title.trim()
-      ? raw.title.trim()
-      : "Untitled post";
-  const description =
-    typeof raw.description === "string" ? raw.description.trim() : "";
+    typeof raw.title === "string" && raw.title.trim() ? raw.title.trim() : "Untitled post";
+  const description = typeof raw.description === "string" ? raw.description.trim() : "";
   const tags = Array.isArray(raw.tags)
     ? [
         ...new Set(

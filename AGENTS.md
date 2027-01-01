@@ -34,7 +34,7 @@ pnpm format
 pnpm format:check
 ```
 
-There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS and root JSON/MJS/TS; `.astro` and `.svelte` components are outside automated formatting. Markdown and vendored `.claude` skills are intentionally excluded. Keep dependency overrides in `pnpm-workspace.yaml`; pnpm 12 does not read `package.json#pnpm.overrides`.
+There is no dedicated unit-test or lint script. Vite+ (`vp fmt`, set up in `vite.config.ts`) formats everything, `.astro` and `.svelte` components included; posts, `public/selfie.md` and vendored `.claude` skills are intentionally excluded. The pre-commit hook runs `vp check --fix` on staged files. The formatter can move an inline link's text onto its own line, which underlines a trailing space: give such links `inline-block`. Keep dependency overrides in `pnpm-workspace.yaml`; pnpm 12 does not read `package.json#pnpm.overrides`.
 
 ## Source map
 

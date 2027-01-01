@@ -43,8 +43,7 @@ export const works: Work[] = [
       "整合 Slurm 與 Kubernetes，加入彈性伸縮、GPU MPS 共用和 checkpoint-aware draining，再以深度強化學習選擇排程策略。",
       "在實驗室 2-GPU 叢集的中、重度負載下，平均工作完成時間（JCT）較 Backfill 改善約 8.1–12.0%；P99 與公平性仍有取捨。",
     ],
-    learning:
-      "這個專案讓我把『提出策略』推進到『建出系統、在實機上比較，並解釋數字為何可信』。",
+    learning: "這個專案讓我把『提出策略』推進到『建出系統、在實機上比較，並解釋數字為何可信』。",
     links: [github("Kelpflux")],
   },
   {
@@ -71,8 +70,7 @@ export const works: Work[] = [
       "蒐集 Windows Sysmon 與 Security Event Log，用 Frida 監控 DLL 載入，再以 Solidity 智慧合約記錄事件，透過 Flask／Vue 儀表板查詢。",
       "做出從端點採集、鏈上紀錄到網頁檢視的完整流程，而不只是一個孤立的偵測腳本。",
     ],
-    learning:
-      "做完才真正感受到：資安系統的價值也取決於證據能否留下、能否被別人讀懂。",
+    learning: "做完才真正感受到：資安系統的價值也取決於證據能否留下、能否被別人讀懂。",
     links: [github("IDS-Web3"), video("https://youtu.be/NnRmWDPRw6Q")],
   },
   {
@@ -80,8 +78,7 @@ export const works: Work[] = [
     title: "Malware Detector",
     subtitle: "Windows 惡意行為偵測",
     type: "Malware Analysis / Endpoint Security",
-    caption:
-      "逐塊掃過程序的記憶體，找出帶有 MZ 標頭、卻不屬於任何已載入模組的可執行區塊。",
+    caption: "逐塊掃過程序的記憶體，找出帶有 MZ 標頭、卻不屬於任何已載入模組的可執行區塊。",
     points: [
       "Sysmon 會留下大量事件；TeamT5 寒假培訓時，我想釐清哪些行為值得再往程序記憶體追查。",
       "以 C++20 整合 Sysmon 事件、可疑操作觸發條件與程序記憶體掃描，將 process tampering、遠端執行緒與高權限程序存取串成可解釋的 finding。",
@@ -128,8 +125,7 @@ export const works: Work[] = [
       "公開 PoC 能跑起來，不等於同學能理解漏洞如何形成；我希望把復現結果整理成可交接的攻擊流程。",
       "在資安課程攻防平台復現 CVE-2024-4577 與 CVE-2025-55182，擔任組長分工整理 PoC、漏洞報告與流程視覺化。",
     ],
-    learning:
-      "這次練習讓我把『自己打得出來』變成『其他人能依證據重現、理解並討論』。",
+    learning: "這次練習讓我把『自己打得出來』變成『其他人能依證據重現、理解並討論』。",
     links: [slides("https://reurl.cc/DYeKb6")],
   },
 ];

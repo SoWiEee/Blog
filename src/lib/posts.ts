@@ -2,11 +2,7 @@ import { type HastNode, markdownToHast } from "satteri";
 import { parse } from "yaml";
 import { normalizePostFrontmatter } from "./post-frontmatter";
 import { formatDate } from "./utils";
-import {
-  markdownIdFromGlobKey,
-  readingTime,
-  urlFromBase,
-} from "./server-utils";
+import { markdownIdFromGlobKey, readingTime, urlFromBase } from "./server-utils";
 import type { PostFrontmatter, PostSummary, TagSummary } from "./types";
 
 interface PostEntry {
@@ -70,9 +66,7 @@ function postExcerpt(source: string): string | undefined {
   if (tree.type !== "root") return;
 
   const quoteParagraphs = tree.children.flatMap((node) =>
-    node.type === "element" && node.tagName === "blockquote"
-      ? node.children
-      : [],
+    node.type === "element" && node.tagName === "blockquote" ? node.children : [],
   );
 
   for (const node of [...tree.children, ...quoteParagraphs]) {
@@ -80,15 +74,11 @@ function postExcerpt(source: string): string | undefined {
     const text = inlineText(node).replace(/\s+/g, " ").trim();
     if (!text) continue;
     const characters = Array.from(text);
-    return characters.length > 180
-      ? `${characters.slice(0, 179).join("").trimEnd()}…`
-      : text;
+    return characters.length > 180 ? `${characters.slice(0, 179).join("").trimEnd()}…` : text;
   }
 }
 
-export function getPostSummaries({
-  includeExcerpt = false,
-} = {}): PostSummary[] {
+export function getPostSummaries({ includeExcerpt = false } = {}): PostSummary[] {
   return posts.map((post) => {
     const summary = toPostSummary(post);
     if (includeExcerpt && !summary.description?.trim()) {
@@ -99,16 +89,13 @@ export function getPostSummaries({
 }
 
 export function getTagSummaries(): TagSummary[] {
-  const names = [
-    ...new Set(posts.flatMap((post) => post.frontmatter.tags ?? [])),
-  ];
+  const names = [...new Set(posts.flatMap((post) => post.frontmatter.tags ?? []))];
 
   return names
     .map((name) => ({
       name,
       url: tagUrl(name),
-      count: posts.filter((post) => post.frontmatter.tags?.includes(name))
-        .length,
+      count: posts.filter((post) => post.frontmatter.tags?.includes(name)).length,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

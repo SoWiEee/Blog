@@ -15,41 +15,44 @@ for (const post of getPostSummaries()) {
   group.push(post);
 }
 
-const monthDay = (date: string) =>
-  /^\d{4}-(\d{2}-\d{2})/.exec(date.trim())?.[1] ?? date;
+const monthDay = (date: string) => /^\d{4}-(\d{2}-\d{2})/.exec(date.trim())?.[1] ?? date;
 ---
 
 <BaseLayout pageTitle="Archive">
   <PageHeading title="Archive" />
-  {
-    groups.size === 0 ? (
-      <p class="text-muted-foreground">No posts yet.</p>
-    ) : (
-      [...groups].map(([year, posts]) => (
-        <section class="archive-group" aria-labelledby={yearSectionId(year)}>
-          <div class="archive-heading archive-grid">
-            <h2 id={yearSectionId(year)}>{year}</h2>
-            <span class="archive-year-dot" aria-hidden="true" />
-            <p>{posts.length} {posts.length === 1 ? "post" : "posts"}</p>
-          </div>
-          <ul class="archive-posts" role="list" lang="zh-Hant">
-            {posts.map((post) => (
-              <li class="archive-row archive-grid">
-                {post.pubDate ? (
-                  <time datetime={post.pubDate}>{monthDay(post.pubDate)}</time>
-                ) : (
-                  <span class="archive-no-date" aria-hidden="true">—</span>
-                )}
-                <span class="archive-rail" aria-hidden="true" />
-                <a class="archive-title" href={post.url}>{post.title}</a>
-                {post.tags.length > 0 && <TagList tags={post.tags} class="archive-tags" />}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    )
-  }
+  {groups.size === 0 ? (
+    <p class="text-muted-foreground">No posts yet.</p>
+  ) : (
+    [...groups].map(([year, posts]) => (
+      <section class="archive-group" aria-labelledby={yearSectionId(year)}>
+        <div class="archive-heading archive-grid">
+          <h2 id={yearSectionId(year)}>{year}</h2>
+          <span class="archive-year-dot" aria-hidden="true" />
+          <p>
+            {posts.length} {posts.length === 1 ? "post" : "posts"}
+          </p>
+        </div>
+        <ul class="archive-posts" role="list" lang="zh-Hant">
+          {posts.map((post) => (
+            <li class="archive-row archive-grid">
+              {post.pubDate ? (
+                <time datetime={post.pubDate}>{monthDay(post.pubDate)}</time>
+              ) : (
+                <span class="archive-no-date" aria-hidden="true">
+                  —
+                </span>
+              )}
+              <span class="archive-rail" aria-hidden="true" />
+              <a class="archive-title" href={post.url}>
+                {post.title}
+              </a>
+              {post.tags.length > 0 && <TagList tags={post.tags} class="archive-tags" />}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )}
 </BaseLayout>
 
 <style>

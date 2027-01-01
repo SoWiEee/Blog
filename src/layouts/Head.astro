@@ -20,11 +20,7 @@ const metaDescription = description?.trim();
   <title>{documentTitle}</title>
   <link rel="stylesheet" href={globalStylesUrl} />
   {metaDescription && <meta name="description" content={metaDescription} />}
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href={urlFromBase(base, "/favicon.svg")}
-  />
+  <link rel="icon" type="image/svg+xml" href={urlFromBase(base, "/favicon.svg")} />
   <link
     rel="preload"
     href={urlFromBase(base, "/fonts/arimo-latin.woff2")}
@@ -57,14 +53,10 @@ const metaDescription = description?.trim();
       }
 
       try {
-        const returningFromSearch =
-          sessionStorage.getItem("search-portal-return") === "1";
+        const returningFromSearch = sessionStorage.getItem("search-portal-return") === "1";
         const onSearchPage = /\/tags\/?$/.test(window.location.pathname);
         if (returningFromSearch && !onSearchPage) {
-          document.documentElement.setAttribute(
-            "data-search-portal-return",
-            "",
-          );
+          document.documentElement.setAttribute("data-search-portal-return", "");
         }
       } catch {}
     })();

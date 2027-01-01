@@ -26,9 +26,7 @@
 
     if (yearAnchors.length === 0 || !listElement) return;
 
-    const links = Array.from(
-      listElement.querySelectorAll<HTMLAnchorElement>("a[data-year]"),
-    );
+    const links = Array.from(listElement.querySelectorAll<HTMLAnchorElement>("a[data-year]"));
     let frame: number | undefined;
     let currentIndex = 0;
     let hashLockUntil = 0;
@@ -57,8 +55,7 @@
 
       if (
         window.scrollY > 0 &&
-        window.scrollY + window.innerHeight >=
-          document.documentElement.scrollHeight - 2
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       ) {
         nextIndex = yearAnchors.length - 1;
       }
@@ -122,9 +119,7 @@
   <aside class="side-rail">
     <div class="side-rail__sticky">
       <nav aria-label="Archive years" class="flex min-h-0 flex-col">
-        <p class="m-0 shrink-0 text-base font-medium text-foreground">
-          Archive
-        </p>
+        <p class="m-0 shrink-0 text-base font-medium text-foreground">Archive</p>
         <div
           {@attach scrollFade}
           class="toc-scroll relative mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain"
@@ -139,9 +134,7 @@
                   href={`#${yearSectionId(item.year)}`}
                   data-year={item.year}
                   data-active={currentYear === item.year}
-                  aria-current={currentYear === item.year
-                    ? "location"
-                    : undefined}
+                  aria-current={currentYear === item.year ? "location" : undefined}
                   aria-label={`${item.year}, ${item.count} ${item.count === 1 ? "post" : "posts"}`}
                   class="flex items-baseline gap-2.5 py-1.5 pe-1 ps-4 text-muted-foreground/75 no-underline transition-colors hover:text-foreground data-[active=true]:text-foreground"
                 >

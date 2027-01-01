@@ -4,7 +4,10 @@ export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {},
+  fmt: {
+    // Authored writing and vendored skills keep their own formatting.
+    ignorePatterns: ["src/pages/posts/**", "public/selfie.md", ".claude/**", "pnpm-lock.yaml"],
+  },
   lint: {
     rules: {
       "vite-plus/prefer-vite-plus-imports": "error",

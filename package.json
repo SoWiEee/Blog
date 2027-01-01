@@ -27,8 +27,8 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "format": "biome format --write .",
-    "format:check": "biome format .",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
     "fonts:iansui": "python scripts/subset-iansui.py",
     "images:dither": "python scripts/dither.py",
     "astro": "astro",
@@ -51,7 +51,6 @@
   },
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.10.12",
-    "@biomejs/biome": "2.6.4",
     "@iconify-json/lucide": "^1.2.149",
     "@iconify-json/material-symbols": "^1.2.97",
     "@internationalized/date": "^3.12.4",

@@ -14,21 +14,18 @@ function postYear(pubDate: string) {
   return /^(\d{4})/.exec(pubDate.trim())?.[1] ?? "Undated";
 }
 
-const yearGroups = posts.reduce<{ year: string; posts: PostSummary[] }[]>(
-  (groups, post) => {
-    const year = postYear(post.pubDate);
-    const group = groups.at(-1);
+const yearGroups = posts.reduce<{ year: string; posts: PostSummary[] }[]>((groups, post) => {
+  const year = postYear(post.pubDate);
+  const group = groups.at(-1);
 
-    if (group?.year === year) {
-      group.posts.push(post);
-    } else {
-      groups.push({ year, posts: [post] });
-    }
+  if (group?.year === year) {
+    group.posts.push(post);
+  } else {
+    groups.push({ year, posts: [post] });
+  }
 
-    return groups;
-  },
-  [],
-);
+  return groups;
+}, []);
 
 const years = yearGroups.map(({ year, posts }) => ({
   year,
@@ -47,34 +44,35 @@ for (const { year, posts: yearPosts } of yearGroups) {
   <div id="blog-archive" class="relative">
     <BlogYears {years} client:load />
 
-    {
-      posts.length === 0 ? (
-        <p class="m-0 font-mono text-meta text-muted-foreground">
-          No posts yet.
-        </p>
-      ) : (
-        <ul id="post-list" class="blog-list m-0 list-none divide-y divide-border p-0" role="list" lang="zh-Hant">
-          {posts.map((post) => (
-            <li id={anchorIds[post.url]} class="scroll-mt-24 py-5 first:pt-0 last:pb-0 sm:py-6">
-              <div class="post-meta" lang="en">
-                {post.pubDate && (
-                  <>
-                    <time datetime={post.pubDate}>{post.formattedDate}</time>
-                    <span aria-hidden="true">·</span>
-                  </>
-                )}
-                <span>{post.readingTime}</span>
-              </div>
-              <h2 class="post-title">
-                <a href={post.url}>{post.title}</a>
-              </h2>
-              {post.description && <p class="post-excerpt">{post.description}</p>}
-              {post.tags.length > 0 && <TagList tags={post.tags} class="post-tags" />}
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    {posts.length === 0 ? (
+      <p class="m-0 font-mono text-meta text-muted-foreground">No posts yet.</p>
+    ) : (
+      <ul
+        id="post-list"
+        class="blog-list m-0 list-none divide-y divide-border p-0"
+        role="list"
+        lang="zh-Hant"
+      >
+        {posts.map((post) => (
+          <li id={anchorIds[post.url]} class="scroll-mt-24 py-5 first:pt-0 last:pb-0 sm:py-6">
+            <div class="post-meta" lang="en">
+              {post.pubDate && (
+                <>
+                  <time datetime={post.pubDate}>{post.formattedDate}</time>
+                  <span aria-hidden="true">·</span>
+                </>
+              )}
+              <span>{post.readingTime}</span>
+            </div>
+            <h2 class="post-title">
+              <a href={post.url}>{post.title}</a>
+            </h2>
+            {post.description && <p class="post-excerpt">{post.description}</p>}
+            {post.tags.length > 0 && <TagList tags={post.tags} class="post-tags" />}
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </BaseLayout>
 

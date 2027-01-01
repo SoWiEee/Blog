@@ -13,8 +13,7 @@ interface CustomScrollbarOptions {
 }
 
 const MIN_THUMB_SIZE = 24;
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
 export function createCustomScrollbar({
   axis,
@@ -29,8 +28,7 @@ export function createCustomScrollbar({
   let dragStartPointer = 0;
   let dragStartScroll = 0;
 
-  const pointerPosition = (event: PointerEvent) =>
-    horizontal ? event.clientX : event.clientY;
+  const pointerPosition = (event: PointerEvent) => (horizontal ? event.clientX : event.clientY);
 
   const geometry = () => {
     const { viewportSize, contentSize, position } = getMetrics();
@@ -38,10 +36,7 @@ export function createCustomScrollbar({
     const maxScroll = Math.max(0, contentSize - viewportSize);
     const thumbSize = Math.min(
       trackSize,
-      Math.max(
-        MIN_THUMB_SIZE,
-        contentSize > 0 ? (viewportSize / contentSize) * trackSize : 0,
-      ),
+      Math.max(MIN_THUMB_SIZE, contentSize > 0 ? (viewportSize / contentSize) * trackSize : 0),
     );
 
     return {
@@ -60,8 +55,7 @@ export function createCustomScrollbar({
     track.hidden = maxScroll <= 1 || trackSize <= 0;
     if (track.hidden) return;
 
-    const offset =
-      maxScroll > 0 ? clamp(position / maxScroll, 0, 1) * maxThumb : 0;
+    const offset = maxScroll > 0 ? clamp(position / maxScroll, 0, 1) * maxThumb : 0;
     if (horizontal) {
       thumb.style.width = `${thumbSize}px`;
       thumb.style.transform = `translateX(${offset}px)`;
@@ -89,11 +83,7 @@ export function createCustomScrollbar({
     if (event.target !== thumb) {
       const rect = track.getBoundingClientRect();
       const trackOrigin = horizontal ? rect.left : rect.top;
-      const thumbOffset = clamp(
-        pointerPosition(event) - trackOrigin - thumbSize / 2,
-        0,
-        maxThumb,
-      );
+      const thumbOffset = clamp(pointerPosition(event) - trackOrigin - thumbSize / 2, 0, maxThumb);
       scrollTo((thumbOffset / maxThumb) * maxScroll);
       dragStartScroll = getMetrics().position;
       update();

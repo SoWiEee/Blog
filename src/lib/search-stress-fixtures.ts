@@ -18,16 +18,11 @@ const tagNames = [
   "Reading",
 ];
 
-function post(
-  title: string,
-  id: string,
-  overrides: Partial<PostSummary> = {},
-): PostSummary {
+function post(title: string, id: string, overrides: Partial<PostSummary> = {}): PostSummary {
   return {
     title,
     url: `${import.meta.env.BASE_URL}posts/${id}`,
-    description:
-      "Notes on a small experiment, what changed, and what I learned while building it.",
+    description: "Notes on a small experiment, what changed, and what I learned while building it.",
     pubDate: "2026-06-12",
     formattedDate: "Jun 12, 2026",
     readingTime: "5 min read",
@@ -73,8 +68,7 @@ const stressPosts: PostSummary[] = [
     readingTime: "1 min read",
   }),
   post("寫給未来的自己 👩🏽‍💻 — café, naïve, résumé", "future-self-notes", {
-    description:
-      "A short note mixing Chinese, Japanese, English, emoji, and accented Latin text.",
+    description: "A short note mixing Chinese, Japanese, English, emoji, and accented Latin text.",
     pubDate: "2028-01-01",
     formattedDate: "Jan 1, 2028",
     tags: [{ name: "écriture", url: tagUrl("écriture") }],
@@ -82,8 +76,7 @@ const stressPosts: PostSummary[] = [
   post("How a mistyped publication date appears", "mistyped-publication-date", {
     pubDate: "2026-13-40",
     formattedDate: "Invalid Date",
-    description:
-      "The Markdown frontmatter is parsed as a string and has no date validation here.",
+    description: "The Markdown frontmatter is parsed as a string and has no date validation here.",
   }),
   post("An unusually long article preview", "long-article-preview", {
     description:
@@ -92,17 +85,13 @@ const stressPosts: PostSummary[] = [
         .trim(),
   }),
   post("Seán O'Brien-Ó Súilleabháin's notes on reading", "sean-reading-notes", {
-    description:
-      "What I learned from revisiting my reading notes after a year away.",
+    description: "What I learned from revisiting my reading notes after a year away.",
   }),
 ];
 
 export function getSearchStressPosts(mode: SearchDataMode): PostSummary[] {
   if (mode === "empty") return [];
-  if (mode === "one")
-    return [
-      post("J", "single-short-post", { description: undefined, tags: [] }),
-    ];
+  if (mode === "one") return [post("J", "single-short-post", { description: undefined, tags: [] })];
   if (mode === "worst") return stressPosts;
   return Array.from({ length: 1284 }, (_, index) => {
     const number = index + 1;
@@ -117,13 +106,10 @@ export function getSearchStressPosts(mode: SearchDataMode): PostSummary[] {
 }
 
 export function getSearchStressTags(posts: PostSummary[]): TagSummary[] {
-  const names = [
-    ...new Set(posts.flatMap((entry) => entry.tags.map((tag) => tag.name))),
-  ];
+  const names = [...new Set(posts.flatMap((entry) => entry.tags.map((tag) => tag.name)))];
   return names.map((name) => ({
     name,
     url: tagUrl(name),
-    count: posts.filter((entry) => entry.tags.some((tag) => tag.name === name))
-      .length,
+    count: posts.filter((entry) => entry.tags.some((tag) => tag.name === name)).length,
   }));
 }
