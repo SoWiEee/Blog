@@ -32,11 +32,7 @@ Add `pinned: true` to a post's frontmatter to feature it in the home page's Pinn
 For a handwritten personal aside inside a post, wrap Markdown in a reflection block (keep the blank lines):
 
 ```html
-<aside class="reflection">
-
-這次最大的收穫是……
-
-</aside>
+<aside class="reflection">這次最大的收穫是……</aside>
 ```
 
 Top-level Markdown posts appear in the blog index, search, tags, and RSS. Add article images to `public/` and edit `public/selfie.md` for the About page.
@@ -59,6 +55,6 @@ The static site builds into `dist/`. The default site URL is `http://localhost:4
   - [Geist Mono](https://github.com/vercel/geist-font) and [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/)
   - [iansui](https://github.com/ButTaiwan/iansui)
 - Style: [Terminimal](https://github.com/pawroman/zola-theme-terminimal/) and [astro-nano](https://github.com/markhorn-dev/astro-nano)
-- Liquid glass: a Svelte port of [Glisse](https://glisse.kelvinzhang.com/) (MIT), in `src/lib/glisse/`
+- Controls: [UI SDK](https://ui-sdk.dev/) parts for Svelte (Apache-2.0) with the look of [uispace](https://uispace.dev/) (MIT), in `src/styles/uispace.css`
 - Math rendering: [MathJax](https://docs.mathjax.org/en/latest/web/configuration.html)
 - License: [MIT](./LICENSE)

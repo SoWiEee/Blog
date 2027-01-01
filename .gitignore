@@ -30,3 +30,5 @@ pnpm-debug.log*
 /src/drafts/
 .impeccable/
 AGENTS.md
+.zed/
+.vite-hooks/

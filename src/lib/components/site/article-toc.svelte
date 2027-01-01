@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { scrollFade } from "$lib/attachments/scroll-fade";
-  import { glassLens } from "$lib/glisse/lens.svelte";
 
   interface Heading {
     depth: number;
@@ -54,9 +53,7 @@
 
     typesetTocMath();
 
-    const links = Array.from(
-      list.querySelectorAll<HTMLAnchorElement>("a"),
-    );
+    const links = Array.from(list.querySelectorAll<HTMLAnchorElement>("a"));
     let frame: number | undefined;
 
     const updateActiveHeading = () => {
@@ -65,8 +62,7 @@
 
       if (
         window.scrollY > 0 &&
-        window.scrollY + window.innerHeight >=
-          document.documentElement.scrollHeight - 2
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       ) {
         nextSlug = elements[elements.length - 1].id;
       } else {
@@ -77,12 +73,8 @@
       }
 
       activeSlug = nextSlug;
-      const activeLink = links.find(
-        (link) => link.getAttribute("href") === `#${nextSlug}`,
-      );
-      progress = activeLink
-        ? activeLink.offsetTop + activeLink.offsetHeight
-        : 0;
+      const activeLink = links.find((link) => link.getAttribute("href") === `#${nextSlug}`);
+      progress = activeLink ? activeLink.offsetTop + activeLink.offsetHeight : 0;
     };
 
     const scheduleUpdate = () => {
@@ -112,12 +104,7 @@
   });
 </script>
 
-<nav
-  aria-label="Table of Contents"
-  class="lg-glass flex min-h-0 flex-col rounded-[22px] p-4"
-  data-variant="regular"
-  {@attach glassLens(() => null)}
->
+<nav aria-label="Table of Contents" class="us-surface flex min-h-0 flex-col rounded-[22px] p-4">
   <a
     href="#page-top"
     class="block w-fit shrink-0 text-base font-medium text-foreground no-underline"
@@ -128,10 +115,7 @@
     {@attach scrollFade}
     class="toc-scroll relative mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain"
   >
-    <ul
-      bind:this={listElement}
-      class="m-0 flex list-none flex-col border-s border-border p-0"
-    >
+    <ul bind:this={listElement} class="m-0 flex list-none flex-col border-s border-border p-0">
       {#each headings as heading (heading.slug)}
         <li>
           <a

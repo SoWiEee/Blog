@@ -1,16 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
   "files": {
-    "includes": [
-      "src/**/*.css",
-      "src/**/*.js",
-      "src/**/*.ts",
-      "*.json",
-      "*.mjs",
-      "*.ts",
-      "!src/lib/glisse/internal",
-      "!src/lib/glisse/glass.css"
-    ],
+    "includes": ["src/**/*.css", "src/**/*.js", "src/**/*.ts", "*.json", "*.mjs", "*.ts"],
     "ignoreUnknown": true
   },
   "formatter": {

@@ -21,25 +21,24 @@ const base = import.meta.env.BASE_URL;
     <section class="portfolio-work" aria-labelledby="portfolio-work-title">
       <h2 id="portfolio-work-title">作品與研究</h2>
       <ul class="work-grid" role="list">
-        {
-          works.map((work) => (
-            <li>
-              <a
-                class="work-tile lg-glass"
-                href={urlFromBase(base, `portfolio/${work.id}`)}
-                data-variant="regular"
-                data-glass="press"
-                data-interactive
-              >
-                <span class="work-preview">
-                  <Image src={workImage(work.id)} alt="" width={640} sizes="(min-width: 40rem) 18rem, 100vw" />
-                </span>
-                <span class="work-tile-title">{fullTitle(work)}</span>
-                <span class="work-tile-type" lang="en">{work.type}</span>
-              </a>
-            </li>
-          ))
-        }
+        {works.map((work) => (
+          <li>
+            <a class="work-tile us-surface" href={urlFromBase(base, `portfolio/${work.id}`)}>
+              <span class="work-preview">
+                <Image
+                  src={workImage(work.id)}
+                  alt=""
+                  width={640}
+                  sizes="(min-width: 40rem) 18rem, 100vw"
+                />
+              </span>
+              <span class="work-tile-title">{fullTitle(work)}</span>
+              <span class="work-tile-type" lang="en">
+                {work.type}
+              </span>
+            </a>
+          </li>
+        ))}
       </ul>
     </section>
 

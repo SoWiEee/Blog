@@ -1,13 +1,8 @@
-import { startGlass } from "@/lib/glisse/static";
-
 const header = document.querySelector<HTMLElement>("[data-site-header]");
 const shell = document.querySelector<HTMLElement>("[data-header-shell]");
-const headerNavigation =
-  document.querySelector<HTMLElement>("[data-header-nav]");
+const headerNavigation = document.querySelector<HTMLElement>("[data-header-nav]");
 const controls = document.querySelector<HTMLElement>("[data-header-controls]");
-const background = document.querySelector<HTMLElement>(
-  "[data-header-background]",
-);
+const background = document.querySelector<HTMLElement>("[data-header-background]");
 
 if (header && shell && headerNavigation && controls && background) {
   const headerElement = header;
@@ -67,10 +62,7 @@ if (header && shell && headerNavigation && controls && background) {
 
       trackAnimation(
         element.animate(
-          [
-            { transform: `translate(${x}px, ${y}px)` },
-            { transform: "translate(0, 0)" },
-          ],
+          [{ transform: `translate(${x}px, ${y}px)` }, { transform: "translate(0, 0)" }],
           timing,
         ),
       );
@@ -117,7 +109,4 @@ if (header && shell && headerNavigation && controls && background) {
   });
   desktop.addEventListener("change", cancelAnimations);
   reducedMotion.addEventListener("change", cancelAnimations);
-
-  // Glisse's liquid glass bends the page behind the pill.
-  startGlass(backgroundElement);
 }

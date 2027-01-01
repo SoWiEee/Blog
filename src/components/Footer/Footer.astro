@@ -5,18 +5,18 @@ import { urlFromBase } from "@/lib/server-utils";
 const year = new Date().getFullYear();
 ---
 
-<footer
-  class="lg-glass mb-6 rounded-[22px] px-5 py-4 text-ui text-muted-foreground"
-  data-variant="regular"
-  data-glass
->
+<footer class="us-surface mb-6 rounded-[22px] px-5 py-4 text-ui text-muted-foreground">
   <p class="m-0">
-    © {year} {Selfie.author} · <a
-      class="underline underline-offset-4 hover:text-primary"
-      href={Selfie.github}
-    >GitHub</a> · <a
-      class="underline underline-offset-4 hover:text-primary"
+    © {year} {Selfie.author} ·{" "}
+    <a class="inline-block underline underline-offset-4 hover:text-primary" href={Selfie.github}>
+      GitHub
+    </a>{" "}
+    ·{" "}
+    <a
+      class="inline-block underline underline-offset-4 hover:text-primary"
       href={urlFromBase(import.meta.env.BASE_URL, "rss.xml")}
-    >RSS</a>
+    >
+      RSS
+    </a>
   </p>
 </footer>

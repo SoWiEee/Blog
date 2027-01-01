@@ -20,11 +20,21 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
       class="size-24 shrink-0 rounded-2xl object-cover sm:size-32"
     />
     <div class="min-w-0" lang="en">
-      <p class="m-0 font-[family-name:var(--font-editorial)] text-title font-bold text-foreground">{profile.author}</p>
+      <p class="m-0 font-[family-name:var(--font-editorial)] text-title font-bold text-foreground">
+        {profile.author}
+      </p>
       <p class="mt-1 mb-3 text-ui text-muted-foreground">{profile.bio}</p>
       <ul role="list" class="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-ui">
-        <li><a class="text-primary underline underline-offset-4" href={profile.github}>GitHub</a></li>
-        <li><a class="text-primary underline underline-offset-4" href={profile.discord}>Discord</a></li>
+        <li>
+          <a class="text-primary underline underline-offset-4" href={profile.github}>
+            GitHub
+          </a>
+        </li>
+        <li>
+          <a class="text-primary underline underline-offset-4" href={profile.discord}>
+            Discord
+          </a>
+        </li>
       </ul>
     </div>
   </aside>
@@ -32,18 +42,6 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
     <Selfie />
   </article>
 </BaseLayout>
-
-<script>
-  import { startGlass } from "@/lib/glisse/static";
-
-  // The highlight is authored in selfie.md, so it becomes glass here rather than in its markup.
-  const highlight = document.querySelector<HTMLElement>(".about-highlight");
-  if (highlight) {
-    highlight.classList.add("lg-glass");
-    highlight.dataset.variant = "regular";
-    startGlass(highlight);
-  }
-</script>
 
 <style>
   /* The author's name leads the page; selfie.md's "# About Me" stays the h1 but reads as a section heading under it. */
@@ -59,7 +57,9 @@ const avatarUrl = urlFromBase(import.meta.env.BASE_URL, "images/profile.jpg");
     margin: 0 0 1.75rem;
     padding: 0.9rem 1.1rem;
     border-radius: 22px;
-    background-color: var(--lg-glass);
+    border: 1px solid var(--border);
+    background-color: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
   }
 
   .about-content :global(.about-highlight__label) {

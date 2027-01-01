@@ -32,9 +32,7 @@ function isCurrent(item: NavigationItem) {
   }
   if (item.name === "blog" && /\/posts(?:\/|$)/.test(currentPath)) return true;
 
-  return (
-    currentPath === destination || currentPath.startsWith(`${destination}/`)
-  );
+  return currentPath === destination || currentPath.startsWith(`${destination}/`);
 }
 
 const mobileNavigation = navigation.map((item) => ({
@@ -44,17 +42,21 @@ const mobileNavigation = navigation.map((item) => ({
 ---
 
 <header
-  class="site-header pt-2 lg:sticky lg:top-0 lg:z-40 lg:grid lg:h-16 lg:bg-background lg:pt-0 lg:pointer-events-none"
+  class="site-header pt-2 lg:sticky lg:top-0 lg:z-40 lg:grid lg:h-16 lg:pt-0 lg:pointer-events-none"
   data-site-header
 >
   <div
     class="site-header__shell relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 lg:h-10 lg:gap-x-6 lg:self-center lg:pointer-events-auto"
     data-header-shell
   >
-    <span class="site-header__background lg-glass" data-header-background aria-hidden="true"></span>
+    <span
+      class="site-header__background us-surface"
+      data-header-background
+      aria-hidden="true"
+    ></span>
 
     <div class="-ml-2.5 col-start-1 row-start-1 flex items-center lg:hidden">
-      <MobileMenu pages={mobileNavigation} client:load />
+      <MobileMenu pages={mobileNavigation} client:media="(max-width: 63.999rem)" />
     </div>
 
     <nav
@@ -63,24 +65,22 @@ const mobileNavigation = navigation.map((item) => ({
       data-header-nav
     >
       <ul class="m-0 flex min-h-10 list-none flex-wrap items-center gap-1 p-0 lg:h-full lg:min-h-0 lg:flex-nowrap">
-        {
-          navigation.map((item) => {
-            const current = isCurrent(item);
-            return (
-              <li class="flex h-10 items-center lg:h-full">
-                <a
-                  class={`inline-flex h-full items-center whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-medium no-underline lg:h-auto ${
-                    current ? "text-foreground" : "text-muted-foreground"
-                  }`}
-                  href={item.url}
-                  aria-current={current ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })
-        }
+        {navigation.map((item) => {
+          const current = isCurrent(item);
+          return (
+            <li class="flex h-10 items-center lg:h-full">
+              <a
+                class={`inline-flex h-full items-center whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-medium no-underline lg:h-auto ${
+                  current ? "text-foreground" : "text-muted-foreground"
+                }`}
+                href={item.url}
+                aria-current={current ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
 

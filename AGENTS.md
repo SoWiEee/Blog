@@ -6,7 +6,7 @@ Guidance for working on noblog-starter. Keep changes consistent with the existin
 
 noblog-starter is the static site starter for [noblog](https://github.com/humbornjo/noblog). Astro generates every page at build time; there is no application server or client-side router. Markdown routes, RSS, and metadata must keep working without JavaScript.
 
-The visual identity is "liquid glass on paper": the warm paper page and its typography (local Arimo for interface and Markdown text, Hack for terminal accents and metadata, local Iosevka for inline code, Geist Mono for code blocks) carry the content, and every control and overlay is Glisse liquid glass: rounded, frosted, lit at the rim and answering a press. Article prose stays plain paper. Prefer space and typography over decoration; motion comes from the glass itself, never from extra entrance animation.
+The visual identity is "soft controls on paper": the warm paper page and its typography (local Arimo for interface and Markdown text, Hack for terminal accents and metadata, local Iosevka for inline code, Geist Mono for code blocks) carry the content, and every control and overlay is a solid, slightly raised surface with a thin border, a lit top edge and a faint shadow, after [uispace](https://uispace.dev/). Article prose stays plain paper. Prefer space and typography over decoration; motion is a short spring that answers an action, never an extra entrance animation.
 
 The bundled Hack and Iosevka webfonts are subset to keep the payload small. Preserve their default OpenType features and character coverage when regenerating them; do not replace them with full upstream files without checking the size budget.
 
@@ -22,7 +22,7 @@ Dithered photos in posts come from `pnpm images:dither <photo> <name>` (Pillow),
 - Svelte 5 runes for interactive islands and reusable presentational components.
 - TypeScript in strict mode.
 - Tailwind CSS 4 through `@tailwindcss/vite`, with CSS-first theme tokens.
-- shadcn-svelte source components built on Bits UI, with Lucide and Material Symbols icons through Iconify and unplugin-icons.
+- UI SDK parts (`@ui-sdk/svelte`, a beta pinned to an exact version) for the theme switch, search palette and mobile menu; shadcn-svelte source components built on Bits UI for the rest. Icons are Lucide and Material Symbols through Iconify and unplugin-icons.
 - pnpm with the checked-in lockfile and `pnpm-workspace.yaml` overrides.
 
 ```sh
@@ -43,7 +43,7 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - `src/components/`: static Astro header, footer, and page-heading components.
 - `src/lib/components/site/`: site-specific Svelte components.
 - `src/lib/components/ui/`: locally adapted shadcn-svelte primitives and their barrels.
-- `src/lib/glisse/`: the vendored Glisse liquid-glass port (`glass.svelte`, `button.svelte`, `segmented-control.svelte`, `lens.svelte.ts` and `static.ts` for starting glass, `internal/`, `glass.css`, MIT `LICENSE`); `internal/` and `glass.css` are excluded from Biome so they stay diffable against upstream.
+- `src/styles/uispace.css`: uispace's look for the parts this site uses, in the site's colours; all its rules are scoped to `us-` classes.
 - `src/lib/attachments/`: browser-safe Svelte attachments, including shared TOC scroll-edge fades.
 - `src/lib/posts.ts`: build-time post/tag discovery and serializable summaries.
 - `src/lib/github-contributions.ts`: build-time fetch of the public GitHub contribution calendar for About's `ContributionGraph`; it returns null on any failure so the build never depends on GitHub.
@@ -56,7 +56,6 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - `src/scripts/article.ts`: article-only overflow, keyboard, copy, and disclosure behavior.
 - `src/scripts/custom-scrollbar.ts`: shared page/code scrollbar geometry and pointer handling.
 - `src/scripts/page-scrollbar.ts`: document scrollbar bootstrap and native-scrollbar fallback.
-- `src/scripts/static-glass.ts`: starts Glisse glass on static markup marked `data-glass`.
 - `src/styles/global.css`: Tailwind entry point, semantic tokens, shared layout primitives, and global content styles.
 - `tailwind.config.mjs`: the detailed typography/prose specification retained through `@config`.
 - `public/`: local webfonts, favicons, and the authored `selfie.md` home-page content.
@@ -86,9 +85,9 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 - Use Svelte 5 runes: `$props`, `$state`, `$derived`, and `$bindable` where appropriate. Avoid legacy `$:` assignments, `on:` directives, and `<slot>`-based new code.
 - Use `$derived` for computed state. Reserve `$effect` for external synchronization that cannot be handled by an event, attachment, or binding.
 - Use keyed `{#each}` blocks with stable unique keys. Do not use array indexes as keys.
-- Use existing shadcn-svelte primitives before creating custom controls. Follow `components.json` aliases and the established barrel-import style.
+- Use UI SDK parts or existing shadcn-svelte primitives before creating custom controls. Follow `components.json` aliases and the established barrel-import style.
 - Components in `src/lib/components/ui/` contain intentional editorial and Bits UI compatibility adaptations. Do not regenerate, update, or overwrite them blindly; review local changes first.
-- Let Bits UI provide keyboard behavior and ARIA semantics. In particular, single-select toggle groups use radio semantics; do not add conflicting `aria-pressed` attributes.
+- Let UI SDK and Bits UI provide keyboard behavior and ARIA semantics. In particular, single-select toggle groups use radio semantics; do not add conflicting `aria-pressed` attributes.
 - Run the Svelte autofixer on every new or modified Svelte component, using the installed Svelte version:
 
   ```sh
@@ -104,9 +103,9 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
   - Bricolage Grotesque (`--font-editorial`) is the display face: the home wordmark, page titles (`PageHeading`), article titles, section and list headings. Sizes come from one ramp in `global.css`: `--text-display` (page titles), `--text-title` (article titles), `--text-section` (section headings), with prose h1/h2/h3 (posts use `#` for sections) at 1.75/1.5/1.25rem. Do not add other display or serif faces.
   - Iansui (`--font-iansui`) is reserved for personal voice: post excerpts, the home tagline, About/Portfolio reflections, Portfolio work titles, and `<aside class="reflection">` asides in Markdown. Do not use it for body text, code-adjacent content, or controls.
   - One accent: `--primary` blue. Do not introduce page-specific accent hues.
-  - Glass is Glisse's liquid glass (`src/lib/glisse/`: a Svelte port of the MIT React library, its optics vendored unchanged but for the two React hooks, now `refract()` and `press()`; `glass.css` loads in the `components` layer from `global.css`). Every control and overlay is made of it: buttons, inputs, the search dialog, the mobile menu, the theme switch, tags, and the footer, TOC, highlight and Portfolio panels. Use `<Glass>` or the ported Glisse components in Svelte; static Astro markup takes the `lg-glass` class and starts `refract()` from a script after first paint: mark it `data-glass` (`data-glass="press"` for a control) and `src/scripts/static-glass.ts` starts it on every BaseLayout page. The theme switch is Glisse's segmented control (`segmented-control.svelte`, light/dark/system). Glisse's `--lg-*` colour tokens are mapped to the site's in `global.css`; tokens Glisse's script reads (`--lg-edge`, `--lg-tint`, `--lg-*-shine`) must stay plain colours, never `light-dark()`. Glass must keep its opaque fallback for missing support, `prefers-reduced-transparency` and `prefers-contrast: more`.
-  - The warm paper background is shared by every page, the home page included. The artwork behind it fills the home page but keeps to the margins on every `BaseLayout` page (`body.margin-art`), so text never sits on it; running prose holds a 38em measure.
-- Controls and glass surfaces are rounded, their shape set by `border-radius` (Glisse bends light along it); content stays unboxed. Avoid heavy shadows beyond the glass's own, and manual `dark:` color branches.
+  - Controls and panels take uispace's look from `src/styles/uispace.css`: `us-button` for buttons, `us-surface` for panels (footer, TOC, Portfolio tiles, the scrolled header), `us-field` for text fields, `us-segmented`, `us-palette` and `us-drawer` for the theme switch, search palette and mobile menu. Interactive ones are UI SDK parts from `@ui-sdk/svelte`; static markup only takes the class and needs no script. Do not import UI SDK's `web.css` or `@uispace/theme`: both restyle bare `a`, `code`, `kbd` or other parts site-wide. To add a part, copy just its rules into `uispace.css`, mapped to the site's tokens. Keep the TOC's own component: uispace's uses buttons, which don't work without JavaScript.
+  - The warm paper background is shared by every page, the home page included. The artwork behind it fills the home page but is strongest at the margins on every `BaseLayout` page (`body.margin-art`), fading to under half strength behind the text so it stays readable; running prose holds a 38em measure.
+- Controls and panels are rounded; content stays unboxed. Avoid shadows heavier than the `--us-shadow-*` tokens, and manual `dark:` color branches.
 - Use `gap-*` for spacing, `size-*` for equal dimensions, `cn()` for conditional classes, and logical properties for direction-dependent layout.
 - Transition only named properties, restrict hover styling to hover-capable pointers, and honor reduced motion.
 - Theme initialization has two coordinated parts: the early inline bootstrap in `src/layouts/Head.astro` prevents flashes, and `theme-toggle.svelte` owns interaction after hydration. Do not duplicate either responsibility.
@@ -130,3 +129,44 @@ There is no dedicated unit-test or lint script. Biome formats source CSS/JS/TS a
 5. Review screenshots before updating `asset/preview_*.png`.
 6. Check `git diff --check` and confirm no unintended changes under `src/pages/posts/**` or `public/selfie.md`.
 7. Report checks actually run and any remaining warnings honestly. Do not commit or push unless the user asks.
+
+<!--VITE PLUS START-->
+
+# Using Vite+, the Unified Toolchain for the Web
+
+This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
+
+Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+
+## Built-in Commands vs Scripts
+
+`vp <name>` runs a built-in command. `vp run <name>` runs a `package.json` script or a `vite.config.ts` task. Scripts cannot overwrite built-ins, so `vp dev` and `vp run dev` may do different things. Check `package.json` and `vite.config.ts` first, and run `vp run <name>` when the project defines a script or task with that name.
+
+## Imports
+
+Import `defineConfig` from `vite-plus` in `vite.config.ts`. Import test APIs (`describe`, `it`/`test`, `expect`, `vi`, hooks) from `vite-plus/test`, not from `vitest` or `@jest/globals`. A single `vite-plus` install provides them; `vp test` resolves its bundled Vitest 5 even if `vitest` is not in `package.json`, so run `tsc` and `vp lint` to catch leftover `vitest` imports that npm hoisting masks.
+
+- Keep test configuration in the `test` block of `vite.config.ts` and remove `vitest.config.*` — Vitest loads `vitest.config.*` before `vite.config.ts` and ignores `test` settings in `vite.config.ts` while it exists.
+- Custom matchers (`expect.extend`): declare methods directly on `interface Matchers<R extends void | Promise<void> = void | Promise<void>, T = unknown>` inside `declare module 'vite-plus/test'` with `import 'vite-plus/test'`. Keeping `declare module 'vitest'` requires a direct `vitest` dependency pinned to Vite+'s exact bundled version. Return `R` for synchronous matchers and `Promise<void>` for asynchronous matchers. Avoid legacy `Assertion<T>` declarations that return the received type, `unknown` or `any`. Keep generic defaults identical or `tsc` reports `TS2428`.
+- Register jest-dom matchers with `import '@testing-library/jest-dom/vitest'` in a file listed in `test.setupFiles` or in each test file that uses them. The root entry targets Jest. For type checking, include the TypeScript setup file in `tsconfig.json` or add `@testing-library/jest-dom/vitest` to `compilerOptions.types`. The `types` entry loads declarations only. With jest-dom `<8` or `TS2428`/`TS2320` in `node_modules` `.d.ts` files, set `skipLibCheck: true` and verify matcher types in `.ts` files with `@ts-expect-error` probes. For global test types without a direct `vitest` dependency, use `"vite-plus/test/globals"` in `tsconfig.json` `types` instead of `"vitest/globals"`.
+- Migrating from Jest? Follow `node_modules/vite-plus/docs/guide/migrate-jest.md`: `vp migrate` does not convert Jest tests or config. Move `jest.config.*` into `test` in `vite.config.ts` (merge `setupFiles` + `setupFilesAfterEnv` into `test.setupFiles`), convert `jest.*` to `vi` from `vite-plus/test`, rewrite `moduleNameMapper` aliases/extension regexes (anchor with `^.*` and absolute paths), remove `'jest'` from `tsconfig` `types`, and uninstall `jest`, `ts-jest`/`babel-jest`, `@types/jest`, and `jest-environment-*`.
+
+## Running Scripts
+
+Run TypeScript and JavaScript files with `vpx <file>`, for example `vpx ./scripts/seed.ts --dry-run`. It handles enums, decorators, JSX, and tsconfig `paths`, so do not add `tsx` or `ts-node` to run scripts. `vpx --watch <file>` reruns the file when a file it uses changes, in place of `tsx watch`. `vp node <file>` runs plain Node.js.
+
+## Tool Versions
+
+Run `vp toolchain` to show versions and relationships in the active Vite+
+release. Add a tool name to select part of the graph. For example, run
+`vp toolchain vite`. Use `--global` to ignore the local `vite-plus` package. Use
+`vp why <package>` to show the package-manager dependency graph.
+
+## Review Checklist
+
+- [ ] Run `vp install` after pulling remote changes and before getting started.
+- [ ] Run `vp check` and `vp test` to format, lint, type check and test changes.
+- [ ] Check if there are `vite.config.ts` tasks or `package.json` scripts necessary for validation, run via `vp run <script>`.
+- [ ] If setup, runtime, or package-manager behavior looks wrong, run `vp env doctor` and include its output when asking for help.
+
+<!--VITE PLUS END-->

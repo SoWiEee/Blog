@@ -1,4 +1,3 @@
-import { startGlass } from "@/lib/glisse/static";
 import { createCustomScrollbar } from "./custom-scrollbar";
 
 const prose = document.querySelector<HTMLElement>(".prose");
@@ -9,16 +8,12 @@ if (prose) {
   const observer = new ResizeObserver((entries) => {
     for (const entry of entries) {
       // A pre is watched through its code too, whose width is known only once it renders.
-      const region = (entry.target.closest("pre") ??
-        entry.target) as HTMLElement;
+      const region = (entry.target.closest("pre") ?? entry.target) as HTMLElement;
       const overflows = region.scrollWidth > region.clientWidth + 1;
 
       if (overflows) {
         region.tabIndex = 0;
-        region.setAttribute(
-          "aria-label",
-          labels.get(region) ?? "Scrollable content",
-        );
+        region.setAttribute("aria-label", labels.get(region) ?? "Scrollable content");
         region.dataset.scrollable = "true";
       } else if (region.dataset.scrollable) {
         region.removeAttribute("tabindex");
@@ -34,9 +29,7 @@ if (prose) {
   function enhanceDisclosures() {
     if (!prose) return;
 
-    for (const details of prose.querySelectorAll<HTMLDetailsElement>(
-      "details",
-    )) {
+    for (const details of prose.querySelectorAll<HTMLDetailsElement>("details")) {
       if (enhancedDisclosures.has(details)) continue;
 
       const summary = details.querySelector<HTMLElement>(":scope > summary");
@@ -64,9 +57,7 @@ if (prose) {
         event.preventDefault();
 
         const nextOpen = animation ? !targetOpen : !details.open;
-        const currentProgress = details.open
-          ? Number(getComputedStyle(content).opacity)
-          : 0;
+        const currentProgress = details.open ? Number(getComputedStyle(content).opacity) : 0;
 
         animation?.cancel();
         targetOpen = nextOpen;
@@ -128,7 +119,7 @@ if (prose) {
 
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "code-block__copy lg-glass lg-button";
+      button.className = "code-block__copy us-button";
       button.dataset.icon = "only";
       button.dataset.size = "sm";
       button.title = "Copy code";
@@ -145,9 +136,7 @@ if (prose) {
 
       button.addEventListener("click", async () => {
         try {
-          await navigator.clipboard.writeText(
-            (code.textContent ?? "").replace(/\n$/, ""),
-          );
+          await navigator.clipboard.writeText((code.textContent ?? "").replace(/\n$/, ""));
         } catch {
           return;
         }
@@ -157,11 +146,7 @@ if (prose) {
 
         if (!reducedMotion.matches) {
           icon?.animate(
-            [
-              { transform: "scale(1)" },
-              { transform: "scale(1.15)" },
-              { transform: "scale(1)" },
-            ],
+            [{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }],
             { duration: 260, easing: "cubic-bezier(0.2, 0, 0, 1)" },
           );
         }
@@ -170,8 +155,6 @@ if (prose) {
           if (status) status.textContent = "";
         }, 1500);
       });
-
-      startGlass(button, { press: true });
 
       wrapper.addEventListener("pointerleave", () => {
         if (!button.matches(":focus-visible")) button.blur();
@@ -215,9 +198,7 @@ if (prose) {
   function observeRegions() {
     if (!prose) return;
 
-    const regions = prose.querySelectorAll<HTMLElement>(
-      'pre, table, mjx-container[jax="SVG"]',
-    );
+    const regions = prose.querySelectorAll<HTMLElement>('pre, table, mjx-container[jax="SVG"]');
 
     for (const region of regions) {
       if (observed.has(region)) continue;

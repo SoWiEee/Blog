@@ -50,68 +50,64 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     </figure>
 
     <ul class="work-points">
-      {
-        work.points.map((point, pointIndex) => (
-          <li
-            class:list={[
-              pointIndex === 0 && "work-motivation",
-              work.points.length === 3 && pointIndex === 2 && "work-outcome",
-            ]}
-          >
-            {point}
-          </li>
-        ))
-      }
+      {work.points.map((point, pointIndex) => (
+        <li
+          class:list={[
+            pointIndex === 0 && "work-motivation",
+            work.points.length === 3 && pointIndex === 2 && "work-outcome",
+          ]}
+        >
+          {point}
+        </li>
+      ))}
     </ul>
 
     <blockquote class="work-reflection">
-      <svg class="work-quote-mark" viewBox="0 0 24 24" aria-hidden="true" set:html={lucide.icons.quote.body} />
+      <svg
+        class="work-quote-mark"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        set:html={lucide.icons.quote.body}
+      />
       <p>{work.learning}</p>
     </blockquote>
 
     <ul class="work-actions" role="list">
-      {
-        work.links.map((link, linkIndex) => (
-          <li>
-            <a
-              class:list={["work-link", linkIndex > 0 && "work-link-secondary"]}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="work-link-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={linkIcons[link.kind]} />
-              {link.label}
-              <span class="sr-only">（{title}，另開新分頁）</span>
-            </a>
-          </li>
-        ))
-      }
+      {work.links.map((link, linkIndex) => (
+        <li>
+          <a
+            class:list={["work-link", linkIndex > 0 && "work-link-secondary"]}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              class="work-link-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              set:html={linkIcons[link.kind]}
+            />
+            {link.label}
+            <span class="sr-only">（{title}，另開新分頁）</span>
+          </a>
+        </li>
+      ))}
     </ul>
   </article>
 
   <nav class="work-pager" aria-label="其他作品">
-    {
-      previous && (
-        <a class="work-pager-link lg-glass" href={workUrl(previous.id)} data-glass="press" data-interactive rel="prev">
-          <span class="work-pager-label">上一件</span>
-          <span class="work-pager-title">{fullTitle(previous)}</span>
-        </a>
-      )
-    }
-    {
-      next && (
-        <a
-          class="work-pager-link work-pager-next lg-glass"
-          href={workUrl(next.id)}
-          data-glass="press"
-          data-interactive
-          rel="next"
-        >
-          <span class="work-pager-label">下一件</span>
-          <span class="work-pager-title">{fullTitle(next)}</span>
-        </a>
-      )
-    }
+    {previous && (
+      <a class="work-pager-link us-surface" href={workUrl(previous.id)} rel="prev">
+        <span class="work-pager-label">上一件</span>
+        <span class="work-pager-title">{fullTitle(previous)}</span>
+      </a>
+    )}
+    {next && (
+      <a class="work-pager-link work-pager-next us-surface" href={workUrl(next.id)} rel="next">
+        <span class="work-pager-label">下一件</span>
+        <span class="work-pager-title">{fullTitle(next)}</span>
+      </a>
+    )}
   </nav>
 </BaseLayout>
 

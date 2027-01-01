@@ -23,19 +23,16 @@ const {
 <html lang={lang}>
   <Head pageTitle={pageTitle} description={description} />
   <body id="page-top" class="bg-background text-foreground margin-art">
-    <a class="skip-link" href="#content">skip to content</a>
+    <a class="skip-link" href="#content">
+      skip to content
+    </a>
     <div class="site-shell mx-auto flex min-h-dvh w-full flex-col px-5 sm:px-6">
       <Header />
-      <main
-        id="content"
-        class={`w-full min-w-0 flex-1 ${mainClass}`}
-        tabindex="-1"
-      >
+      <main id="content" class={`w-full min-w-0 flex-1 ${mainClass}`} tabindex="-1">
         <slot />
       </main>
       {showFooter && <Footer />}
     </div>
     <script src="@/scripts/page-scrollbar.ts"></script>
-    <script src="@/scripts/static-glass.ts"></script>
   </body>
 </html>
