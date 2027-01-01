@@ -1,22 +1,13 @@
 ---
+import { titleWords } from "@/lib/title-words";
+
 // A title that wraps between Chinese words, never inside one. Its heading takes `titleTracking(title)`.
 interface Props {
   title: string;
 }
 
 const { title } = Astro.props;
-const parts: string[] = [];
-let previousIsWord = false;
-for (const { segment, isWordLike = false } of new Intl.Segmenter("zh-Hant", {
-  granularity: "word",
-}).segment(title)) {
-  if (parts.length > 0 && !(isWordLike && previousIsWord)) {
-    parts[parts.length - 1] += segment;
-  } else {
-    parts.push(segment);
-  }
-  previousIsWord = isWordLike;
-}
+const parts = titleWords(title);
 ---
 
 {/* No markup around each part: the formatter would break it over lines and put spaces in the title. */}

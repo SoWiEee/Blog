@@ -1,0 +1,32 @@
+// The Portfolio's icons, as SVG source for `Icon.astro`: Keyline (https://keylineicons.com, MIT), two-tone
+// where one marks an entry and plain beside text. Brand marks are Simple Icons (CC0).
+export { default as arrowLeft } from "virtual:icons/keyline-icons/arrow-left?raw";
+export { default as arrowRight } from "virtual:icons/keyline-icons/arrow-right?raw";
+export { default as badgeCheck } from "virtual:icons/keyline-icons/badge-check?raw";
+export { default as briefcase } from "virtual:icons/keyline-icons/briefcase?raw";
+export { default as layers } from "virtual:icons/keyline-icons/layers?raw";
+export { default as message } from "virtual:icons/keyline-icons/message?raw";
+export { default as newspaper } from "virtual:icons/keyline-icons/newspaper?raw";
+export { default as quote } from "virtual:icons/keyline-icons/quote?raw";
+export { default as searchX } from "virtual:icons/keyline-icons/search-x?raw";
+export { default as slides } from "virtual:icons/keyline-icons/file-chart-column?raw";
+export { default as trophy } from "virtual:icons/keyline-icons/trophy?raw";
+export { default as user } from "virtual:icons/keyline-icons/user?raw";
+export { default as blocks } from "virtual:icons/keyline-icons/blocks?raw";
+export { default as bug } from "virtual:icons/keyline-icons/bug?raw";
+export { default as cpu } from "virtual:icons/keyline-icons/cpu?raw";
+export { default as gamepad } from "virtual:icons/keyline-icons/gamepad?raw";
+export { default as language } from "virtual:icons/keyline-icons/language?raw";
+export { default as target } from "virtual:icons/keyline-icons/target?raw";
+export { default as terminal } from "virtual:icons/keyline-icons/square-terminal?raw";
+export { default as bugTone } from "virtual:icons/keyline-icons/bug-two-tone?raw";
+export { default as cpuTone } from "virtual:icons/keyline-icons/cpu-two-tone?raw";
+export { default as flagTone } from "virtual:icons/keyline-icons/flag-two-tone?raw";
+export { default as languageTone } from "virtual:icons/keyline-icons/language-two-tone?raw";
+export { default as micTone } from "virtual:icons/keyline-icons/mic-two-tone?raw";
+export { default as podiumTone } from "virtual:icons/keyline-icons/podium-3-two-tone?raw";
+export { default as targetTone } from "virtual:icons/keyline-icons/target-two-tone?raw";
+export { default as trophyTone } from "virtual:icons/keyline-icons/trophy-two-tone?raw";
+export { default as discord } from "virtual:icons/simple-icons/discord?raw";
+export { default as github } from "virtual:icons/simple-icons/github?raw";
+export { default as youtube } from "virtual:icons/simple-icons/youtube?raw";

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Menu from "@icons/lucide/menu";
-  import X from "@icons/lucide/x";
+  import Menu from "@icons/keyline-icons/menu";
+  import X from "@icons/keyline-icons/x";
   import {
     Drawer,
     DrawerBackdrop,

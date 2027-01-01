@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import Search from "@icons/lucide/search";
+  import Search from "@icons/keyline-icons/search";
+  import SearchX from "@icons/keyline-icons/search-x";
   import { Button } from "@ui-sdk/svelte/button";
   import {
     Command,
@@ -189,7 +190,13 @@
         {searching ? `${filteredPages.length + filteredPosts.length} results` : ""}
       </p>
       <CommandList aria-label="Results">
-        <CommandEmpty>No matches. Try another search.</CommandEmpty>
+        <CommandEmpty>
+          <div class="us-empty">
+            <span class="us-empty__media" aria-hidden="true"><SearchX /></span>
+            <p class="us-empty__title">No matches</p>
+            <p>Try fewer or different words.</p>
+          </div>
+        </CommandEmpty>
         {#if filteredPages.length > 0}
           <CommandGroup>
             <CommandGroupLabel>Go to</CommandGroupLabel>
@@ -213,6 +220,21 @@
           </CommandGroup>
         {/if}
       </CommandList>
+      {#if searching && filteredPages.length + filteredPosts.length === 0}
+        <Button
+          class="us-button mx-auto mb-6"
+          data-size="sm"
+          onclick={(event) => {
+            query = "";
+            (event.currentTarget as HTMLElement)
+              .closest('[data-slot="command"]')
+              ?.querySelector("input")
+              ?.focus();
+          }}
+        >
+          Clear search
+        </Button>
+      {/if}
       <div
         class="flex h-9 shrink-0 items-center gap-4 overflow-hidden border-t border-border px-4 text-xs text-muted-foreground"
       >

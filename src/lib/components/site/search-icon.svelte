@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Search from "@icons/material-symbols/search";
+  import Search from "@icons/keyline-icons/search";
 </script>
 
 <Search />

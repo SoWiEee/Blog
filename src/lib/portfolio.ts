@@ -1,5 +1,17 @@
 import type { ImageMetadata } from "astro";
-import lucide from "@iconify-json/lucide/icons.json";
+import type { WorkField } from "@/lib/types";
+import {
+  blocks,
+  bug,
+  cpu,
+  gamepad,
+  github as githubIcon,
+  language,
+  slides as slidesIcon,
+  target,
+  terminal,
+  youtube,
+} from "@/lib/icons";
 
 // The Portfolio's works: the overview grid at /portfolio/ and a page for each at /portfolio/<id>/.
 export interface Work {
@@ -8,6 +20,10 @@ export interface Work {
   /** The rest of the title when the work has a name of its own. */
   subtitle?: string;
   type: string;
+  /** Stands beside the type. */
+  icon: string;
+  /** What the overview can filter by. */
+  fields: WorkField[];
   /** What the picture (src/assets/portfolio/<id>.webp) shows. */
   caption: string;
   points: string[];
@@ -33,6 +49,8 @@ const video = (href: string) => ({
 export const works: Work[] = [
   {
     id: "kelpflux",
+    icon: cpu,
+    fields: ["ai", "systems"],
     title: "Kelpflux",
     subtitle: "GPU 工作負載智慧排程",
     type: "AI Infrastructure / Research",
@@ -48,6 +66,8 @@ export const works: Work[] = [
   },
   {
     id: "tiny-splatoon",
+    icon: gamepad,
+    fields: ["systems"],
     title: "漆彈多人遊戲",
     type: "C++ / Computer Graphics",
     caption: "兩隊用墨水搶地盤，地面、平台和方塊側面都塗得到。",
@@ -62,6 +82,8 @@ export const works: Work[] = [
   },
   {
     id: "ids-web3",
+    icon: blocks,
+    fields: ["security", "systems"],
     title: "區塊鏈入侵偵測系統",
     type: "Security / Systems",
     caption: "主機事件一筆筆寫上鏈；橘色那一塊是被標記的可疑事件。",
@@ -75,6 +97,8 @@ export const works: Work[] = [
   },
   {
     id: "malware-detector",
+    icon: bug,
+    fields: ["security"],
     title: "Malware Detector",
     subtitle: "Windows 惡意行為偵測",
     type: "Malware Analysis / Endpoint Security",
@@ -90,6 +114,8 @@ export const works: Work[] = [
   },
   {
     id: "llm-languages",
+    icon: language,
+    fields: ["ai", "security"],
     title: "低資源語言與新語言的 LLM 繞過研究",
     type: "AI Security / Research",
     caption:
@@ -104,6 +130,8 @@ export const works: Work[] = [
   },
   {
     id: "apt41",
+    icon: target,
+    fields: ["security"],
     title: "APT-41 攻擊鏈復現",
     type: "Threat Research / Security",
     caption: "一步推倒下一步，最後抵達目標主機：看的是整條鏈，不是單一張牌。",
@@ -117,6 +145,8 @@ export const works: Work[] = [
   },
   {
     id: "cve-report",
+    icon: terminal,
+    fields: ["security"],
     title: "CVE 漏洞利用與攻擊流程報告",
     type: "Vulnerability Research / Security",
     caption:
@@ -146,7 +176,7 @@ export const fullTitle = ({ title, subtitle }: Work) =>
   subtitle ? `${title} · ${subtitle}` : title;
 
 export const linkIcons = {
-  github: lucide.icons.github.body,
-  slides: lucide.icons.presentation.body,
-  video: lucide.icons.youtube.body,
+  github: githubIcon,
+  slides: slidesIcon,
+  video: youtube,
 };

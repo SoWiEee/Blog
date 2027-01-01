@@ -22,7 +22,7 @@ Dithered photos in posts come from `pnpm images:dither <photo> <name>` (Pillow),
 - Svelte 5 runes for interactive islands and reusable presentational components.
 - TypeScript in strict mode.
 - Tailwind CSS 4 through `@tailwindcss/vite`, with CSS-first theme tokens.
-- UI SDK parts (`@ui-sdk/svelte`, a beta pinned to an exact version) for the theme switch, search palette and mobile menu; shadcn-svelte source components built on Bits UI for the rest. Icons are Lucide and Material Symbols through Iconify and unplugin-icons.
+- UI SDK parts (`@ui-sdk/svelte`, a beta pinned to an exact version) for the theme switch, search palette, mobile menu, tooltips, hover cards and image lightbox; shadcn-svelte source components built on Bits UI for the rest. Icons are Keyline (two-tone for entry markers, plain beside text) and Simple Icons for brand marks, through Iconify and unplugin-icons; Astro pages take them from `src/lib/icons.ts` with `Icon.astro`.
 - pnpm with the checked-in lockfile and `pnpm-workspace.yaml` overrides.
 
 ```sh
@@ -49,7 +49,11 @@ There is no dedicated unit-test or lint script. Vite+ (`vp fmt`, set up in `vite
 - `src/lib/github-contributions.ts`: build-time fetch of the public GitHub contribution calendar for About's `ContributionGraph`; it returns null on any failure so the build never depends on GitHub.
 - `src/lib/portfolio.ts`: the Portfolio works. `/portfolio/` is one scroll through the author (`public/selfie.md`), experience and awards, the works with the first one featured, recent posts and contact; each work also has a page at `src/pages/portfolio/[id].astro`. Their pictures in `src/assets/portfolio/` are Blender renders on a transparent ground, so one file serves both themes; `scripts/portfolio-scenes.py` holds the seven scenes and the render command.
 - `src/lib/experience.ts`: Portfolio's experience, awards and certificates; each entry restates something a published post says.
-- `src/components/TitleText.astro`: breaks a title between Chinese words, for `PageHeading`, article titles and the pinned post.
+- `src/lib/components/site/work-explorer.svelte`: the Portfolio's works, server-rendered in full and hydrated to filter them by field; it takes `WorkSummary` DTOs.
+- `src/lib/components/site/image-lightbox.svelte`: wraps each Markdown image in a button on article pages and opens it in a dialog; the images stay plain `<img>` without JavaScript.
+- `src/lib/components/site/copy-button.svelte`: the code blocks' copy button, mounted by `article.ts`.
+- `src/lib/components/site/post-link.svelte`: a link to a post with a hover card, for the Portfolio's entries.
+- `src/components/TitleText.astro` and `src/lib/title-words.ts`: breaks a title between Chinese words, for `PageHeading`, article titles and the pinned post.
 - `src/lib/satteri-noblog-summary.js`: inline Markdown parsing and responsive label wrapping for disclosure summaries.
 - `src/lib/types.ts`: shared frontmatter and serializable data contracts.
 - `src/lib/server-utils.ts`: Node-only filesystem and URL utilities.
@@ -105,7 +109,7 @@ There is no dedicated unit-test or lint script. Vite+ (`vp fmt`, set up in `vite
   - Bricolage Grotesque (`--font-editorial`) is the display face: the home wordmark, page titles (`PageHeading`), article titles, section and list headings. Sizes come from one ramp in `global.css`: `--text-display` (page titles), `--text-title` (article titles), `--text-section` (section headings), with prose h1/h2/h3 (posts use `#` for sections) at 1.75/1.5/1.25rem. Do not add other display or serif faces.
   - Iansui (`--font-iansui`) is reserved for personal voice: post excerpts, the home tagline, Portfolio reflections, Portfolio work titles, and `<aside class="reflection">` asides in Markdown. Do not use it for body text, code-adjacent content, or controls.
   - One accent: `--primary` blue. Do not introduce page-specific accent hues.
-  - Controls and panels take uispace's look from `src/styles/uispace.css`: `us-button` for buttons, `us-surface` for panels (footer, TOC, Portfolio tiles, the scrolled header), `us-field` for text fields, `us-segmented`, `us-palette` and `us-drawer` for the theme switch, search palette and mobile menu. Interactive ones are UI SDK parts from `@ui-sdk/svelte`; static markup only takes the class and needs no script. Do not import UI SDK's `web.css` or `@uispace/theme`: both restyle bare `a`, `code`, `kbd` or other parts site-wide. To add a part, copy just its rules into `uispace.css`, mapped to the site's tokens. Keep the TOC's own component: uispace's uses buttons, which don't work without JavaScript.
+  - Controls and panels take uispace's look from `src/styles/uispace.css`: `us-button` for buttons, `us-surface` for panels (footer, TOC, Portfolio tiles, the scrolled header), `us-field` for text fields, `us-timeline` for the Portfolio's experience and awards, `us-badge` for tags, `us-empty` for searches without results, `us-tooltip`, `us-hover-card` and `us-lightbox`, `us-segmented`, `us-palette` and `us-drawer` for the theme switch, search palette and mobile menu. Interactive ones are UI SDK parts from `@ui-sdk/svelte`; static markup only takes the class and needs no script. Do not import UI SDK's `web.css` or `@uispace/theme`: both restyle bare `a`, `code`, `kbd` or other parts site-wide. To add a part, copy just its rules into `uispace.css`, mapped to the site's tokens. Keep the TOC's own component: uispace's uses buttons, which don't work without JavaScript.
   - The warm paper background is shared by every page, the home page included. The artwork behind it fills the home page but is strongest at the margins on every `BaseLayout` page (`body.margin-art`), fading to under half strength behind the text so it stays readable; running prose holds a 38em measure.
 - Controls and panels are rounded; content stays unboxed. Avoid shadows heavier than the `--us-shadow-*` tokens, and manual `dark:` color branches.
 - Use `gap-*` for spacing, `size-*` for equal dimensions, `cn()` for conditional classes, and logical properties for direction-dependent layout.

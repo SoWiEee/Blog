@@ -1,13 +1,14 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import Monitor from "@icons/lucide/monitor";
-  import Moon from "@icons/lucide/moon";
-  import Sun from "@icons/lucide/sun";
+  import Monitor from "@icons/keyline-icons/monitor";
+  import Moon from "@icons/keyline-icons/moon";
+  import Sun from "@icons/keyline-icons/sun";
   import {
     SegmentedControl,
     SegmentedControlIndicator,
     SegmentedControlItem,
   } from "@ui-sdk/svelte/segmented-control";
+  import { Tooltip, TooltipContent, TooltipTrigger } from "@ui-sdk/svelte/tooltip";
 
   type Theme = "light" | "dark" | "system";
 
@@ -122,14 +123,27 @@
 >
   <SegmentedControlIndicator />
   {#each themes as item (item.value)}
-    <SegmentedControlItem value={item.value} aria-label={item.label} data-theme-option={item.value}>
-      {#if item.value === "light"}
-        <Sun class="size-[15px]" strokeWidth={1.5} aria-hidden="true" />
-      {:else if item.value === "dark"}
-        <Moon class="size-[15px]" strokeWidth={1.5} aria-hidden="true" />
-      {:else}
-        <Monitor class="size-[15px]" strokeWidth={1.5} aria-hidden="true" />
-      {/if}
-    </SegmentedControlItem>
+    <Tooltip>
+      <TooltipTrigger>
+        {#snippet render({ props })}
+          <SegmentedControlItem
+            {...props}
+            data-slot="segmented-control-item"
+            value={item.value}
+            aria-label={item.label}
+            data-theme-option={item.value}
+          >
+            {#if item.value === "light"}
+              <Sun class="size-[15px]" aria-hidden="true" />
+            {:else if item.value === "dark"}
+              <Moon class="size-[15px]" aria-hidden="true" />
+            {:else}
+              <Monitor class="size-[15px]" aria-hidden="true" />
+            {/if}
+          </SegmentedControlItem>
+        {/snippet}
+      </TooltipTrigger>
+      <TooltipContent class="us-tooltip" side="bottom" sideOffset={8}>{item.label}</TooltipContent>
+    </Tooltip>
   {/each}
 </SegmentedControl>

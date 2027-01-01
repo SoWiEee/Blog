@@ -183,6 +183,15 @@ a.us-surface:active {
   cursor: pointer;
 }
 
+/* Words instead of icons. */
+.us-segmented[data-labels] [data-slot="segmented-control-item"] {
+  width: auto;
+  height: 1.875rem;
+  padding-inline: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
 .us-segmented [data-slot="segmented-control-item"]:is(:hover, [data-checked]) {
   color: var(--foreground);
 }
@@ -380,13 +389,6 @@ a.us-surface:active {
   font-weight: 600;
 }
 
-.us-palette [data-slot="command-empty"]:not(:empty) {
-  padding: 1.25rem 0.75rem;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-  text-align: center;
-}
-
 .us-palette [data-slot="command-item"] {
   display: flex;
   align-items: baseline;
@@ -455,4 +457,328 @@ a.us-surface:active {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
+}
+
+/* Timeline: uispace's marker and connector, grown to hold an icon. `data-unlinked` leaves out the line. */
+.us-timeline {
+  display: grid;
+}
+
+.us-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding-block-end: 1.25rem;
+}
+
+.us-timeline > li:last-child {
+  padding-block-end: 0;
+}
+
+.us-timeline__marker {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--us-raised);
+  box-shadow: var(--us-inset), var(--us-shadow-sm);
+  color: var(--primary);
+}
+
+.us-timeline__marker > .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.us-timeline:not([data-unlinked]) > li:not(:last-child)::before {
+  position: absolute;
+  inset-block: 2.75rem 0.25rem;
+  inset-inline-start: calc(1.25rem - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--primary) 30%, var(--border));
+  content: "";
+}
+
+/* Badge: a tag, as a link or as a filter that stays pressed */
+.us-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 1.5rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--us-raised);
+  box-shadow: var(--us-inset);
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.us-badge[data-size="lg"] {
+  min-height: 1.75rem;
+  padding-inline: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.us-badge[aria-pressed="true"] {
+  border-color: var(--primary);
+  background-color: var(--us-selected);
+  color: var(--primary-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .us-badge:not([aria-pressed="true"]):hover {
+    border-color: var(--input);
+    color: var(--foreground);
+  }
+}
+
+/* Empty: what a search shows when nothing matches */
+.us-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 2rem 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.us-empty[hidden] {
+  display: none;
+}
+
+.us-empty__media {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-block-end: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--us-raised);
+  box-shadow: var(--us-inset), var(--us-shadow-sm);
+}
+
+.us-empty__media svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.us-empty__title {
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.us-empty p {
+  margin: 0;
+}
+
+.us-empty > .us-button {
+  margin-block-start: 0.75rem;
+}
+
+/* Tooltip and hover card: small surfaces that grow from what they describe */
+.us-tooltip {
+  z-index: 60;
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--foreground);
+  box-shadow: var(--us-shadow-md);
+  color: var(--background);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transform-origin: var(--transform-origin, center);
+  transition:
+    opacity 120ms ease,
+    scale 423ms var(--us-snappy);
+}
+
+.us-hover-card {
+  z-index: 50;
+  box-sizing: border-box;
+  display: grid;
+  gap: 0.375rem;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--us-raised);
+  box-shadow: var(--us-inset), var(--us-shadow-lg);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  text-align: start;
+  transform-origin: var(--transform-origin, center top);
+  transition:
+    opacity 140ms ease,
+    scale 423ms var(--us-snappy);
+}
+
+.us-hover-card__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.us-hover-card__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.us-hover-card__meta {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+:is(.us-tooltip, .us-hover-card):is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  scale: 0.94;
+}
+
+:is(.us-tooltip, .us-hover-card)[data-ending-style] {
+  transition-duration: 120ms;
+}
+
+/* Lightbox: an article's picture grows out of the text and shrinks back into it */
+.us-enlarge {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.us-lightbox-backdrop {
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+}
+
+.us-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground);
+}
+
+/* Gone only once the picture is back in its place. */
+.us-lightbox[data-ending-style] {
+  opacity: 0;
+  transition: opacity 40ms linear 220ms;
+}
+
+.us-lightbox__stage {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.us-lightbox__image {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  /* Auto margins centre it, and unlike centring alignment leave every edge within reach once it overflows. */
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-size: 100% 100%;
+  cursor: zoom-in;
+  transition: transform 557ms var(--us-gentle);
+}
+
+.us-lightbox__image[data-zoomed] {
+  cursor: zoom-out;
+}
+
+.us-lightbox__image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.us-lightbox:is([data-starting-style], [data-ending-style]) .us-lightbox__image {
+  transform: translate(var(--from-x), var(--from-y)) scale(var(--from-scale));
+}
+
+.us-lightbox[data-ending-style] .us-lightbox__image {
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.us-lightbox__caption {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline: 1rem;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.us-lightbox .us-lightbox__close {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+}
+
+.us-lightbox:is([data-starting-style], [data-ending-style])
+  :is(.us-lightbox__caption, .us-lightbox__close) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .us-lightbox:is([data-starting-style], [data-ending-style]) .us-lightbox__image,
+  :is(.us-tooltip, .us-hover-card):is([data-starting-style], [data-ending-style]) {
+    transform: none;
+    scale: none;
+  }
+}
+
+/* The palette's clear button sits outside the live region, right under the message. */
+.us-palette .us-empty {
+  padding-block-end: 0.75rem;
 }

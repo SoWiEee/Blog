@@ -63,12 +63,12 @@ importers:
       '@astrojs/ts-plugin':
         specifier: ^1.10.12
         version: 1.10.12(typescript@6.0.3)
-      '@iconify-json/lucide':
-        specifier: ^1.2.149
-        version: 1.2.149
-      '@iconify-json/material-symbols':
-        specifier: ^1.2.97
-        version: 1.2.97
+      '@iconify-json/keyline-icons':
+        specifier: ^1.2.34
+        version: 1.2.34
+      '@iconify-json/simple-icons':
+        specifier: ^1.2.108
+        version: 1.2.108
       '@internationalized/date':
         specifier: ^3.12.4
         version: 3.12.4
@@ -384,11 +384,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@iconify-json/lucide@1.2.149':
-    resolution: {integrity: sha512-5NG9YdbtRS03hG1A+EIE6nLhhdAYsf0mKu1ZRi6kLMlCG8DxmDsRM6DAhwlNMLiSiQKFbHpKTJ2VddZdwUkUyw==}
+  '@iconify-json/keyline-icons@1.2.34':
+    resolution: {integrity: sha512-mMSwmsukX2ytV7GQeTo2p/fWUDZYFNtpLYIoPQbyngK8BW3FgKrv+s7DouHPBUW0dK/Yzh2yF5LMT6+IqrzzWg==}
 
-  '@iconify-json/material-symbols@1.2.97':
-    resolution: {integrity: sha512-MbE4QHrH4Z4eoerBFrzFSPqHw2NwVGwwOwGZdJym5l5N5loqEUThimlQpK9VJA6mvgWvj5jl43b8bZnqzOxNRQ==}
+  '@iconify-json/simple-icons@1.2.108':
+    resolution: {integrity: sha512-aZDRhPQgRxPI+8DdTVjWl50D6Ui0utcbqgRpppZT7HH5L8qo3YnGMhAA8T7GIPhRPDQx+zfu+fkFeWvq+VtJtw==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -3329,11 +3329,11 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@iconify-json/lucide@1.2.149':
+  '@iconify-json/keyline-icons@1.2.34':
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/material-symbols@1.2.97':
+  '@iconify-json/simple-icons@1.2.108':
     dependencies:
       '@iconify/types': 2.0.0
 

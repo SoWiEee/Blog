@@ -2,6 +2,7 @@
 import BaseLayout from "./BaseLayout.astro";
 import TitleText from "@/components/TitleText.astro";
 import ArticleToc from "$lib/components/site/article-toc.svelte";
+import ImageLightbox from "$lib/components/site/image-lightbox.svelte";
 import TagList from "$lib/components/site/tag-list.svelte";
 import type { MarkdownHeading } from "astro";
 import type { PostFrontmatter } from "@/lib/types";
@@ -79,6 +80,7 @@ const tags = (post.tags ?? []).map((name) => ({
       <slot />
     </div>
   </article>
+  <ImageLightbox client:idle />
 
   <script is:inline>
     MathJax = {

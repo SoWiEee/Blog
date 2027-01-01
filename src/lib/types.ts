@@ -34,3 +34,21 @@ export interface YearSummary {
 export interface TagSummary extends PostTag {
   count: number;
 }
+
+export type WorkField = "security" | "ai" | "systems";
+
+/** A Portfolio work as its card needs it: plain data, so it can cross into the hydrated explorer. */
+export interface WorkSummary {
+  id: string;
+  title: string;
+  /** The title in the pieces a line may break between. */
+  titleWords: string[];
+  type: string;
+  /** SVG source from `@/lib/icons`. */
+  icon: string;
+  fields: WorkField[];
+  url: string;
+  image: { src: string; srcset: string; sizes: string; width: number; height: number };
+  /** Only the first work, which is shown at length. */
+  featured?: { outcome: string; links: { label: string; href: string; icon: string }[] };
+}

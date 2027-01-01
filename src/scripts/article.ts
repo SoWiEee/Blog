@@ -1,3 +1,5 @@
+import { mount } from "svelte";
+import CopyButton from "$lib/components/site/copy-button.svelte";
 import { createCustomScrollbar } from "./custom-scrollbar";
 
 const prose = document.querySelector<HTMLElement>(".prose");
@@ -117,49 +119,6 @@ if (prose) {
       const wrapper = document.createElement("div");
       wrapper.className = "code-block";
 
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "code-block__copy us-button";
-      button.dataset.icon = "only";
-      button.dataset.size = "sm";
-      button.title = "Copy code";
-      button.setAttribute("aria-label", "Copy code");
-      button.innerHTML = `
-        <span class="code-block__icon code-block__icon--copy" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        </span>
-        <span class="sr-only" aria-live="polite"></span>
-      `;
-      const status = button.querySelector<HTMLElement>("[aria-live]");
-      const icon = button.querySelector<HTMLElement>(".code-block__icon--copy");
-      let resetTimer: ReturnType<typeof setTimeout> | undefined;
-
-      button.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText((code.textContent ?? "").replace(/\n$/, ""));
-        } catch {
-          return;
-        }
-
-        clearTimeout(resetTimer);
-        if (status) status.textContent = "Copied";
-
-        if (!reducedMotion.matches) {
-          icon?.animate(
-            [{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }],
-            { duration: 260, easing: "cubic-bezier(0.2, 0, 0, 1)" },
-          );
-        }
-
-        resetTimer = setTimeout(() => {
-          if (status) status.textContent = "";
-        }, 1500);
-      });
-
-      wrapper.addEventListener("pointerleave", () => {
-        if (!button.matches(":focus-visible")) button.blur();
-      });
-
       const scrollbar = document.createElement("div");
       scrollbar.className = "code-scrollbar";
       scrollbar.setAttribute("aria-hidden", "true");
@@ -168,7 +127,12 @@ if (prose) {
       scrollbar.append(scrollbarThumb);
 
       pre.before(wrapper);
-      wrapper.append(pre, button, scrollbar);
+      wrapper.append(pre);
+      mount(CopyButton, {
+        target: wrapper,
+        props: { getText: () => (code.textContent ?? "").replace(/\n$/, "") },
+      });
+      wrapper.append(scrollbar);
 
       const { update: updateScrollbar } = createCustomScrollbar({
         axis: "x",

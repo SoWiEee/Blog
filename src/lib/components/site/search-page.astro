@@ -5,6 +5,8 @@ import SearchIcon from "@/lib/components/site/search-icon.svelte";
 import { getTagSummaries, getPostSummaries } from "@/lib/posts";
 import type { SearchDataMode } from "@/lib/search-stress-fixtures";
 import { urlFromBase } from "@/lib/server-utils";
+import { searchX } from "@/lib/icons";
+import Icon from "@/components/Icon.astro";
 
 const dataModes = ["demo", "worst", "empty", "one", "large"] as const;
 interface Props {
@@ -61,7 +63,13 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
   <!-- Tag filters (horizontally scrollable) -->
   <div class="tags-row" id="tags-row">
     {tags.map((tag) => (
-      <button type="button" class="tags-row__tag" data-tag={tag.name} aria-pressed="false">
+      <button
+        type="button"
+        class="us-badge"
+        data-size="lg"
+        data-tag={tag.name}
+        aria-pressed="false"
+      >
         {tag.name}
       </button>
     ))}
@@ -77,8 +85,15 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
       aria-atomic="true"
     ></p>
     <PostList posts={posts} id="tags-results-list" />
-    <div class="tags-results__empty" id="tags-results-empty" hidden>
-      No posts match. Try another search or tag.
+    <div class="us-empty" id="tags-results-empty" hidden>
+      <span class="us-empty__media">
+        <Icon svg={searchX} />
+      </span>
+      <p class="us-empty__title">No posts match</p>
+      <p>Try fewer words or another tag.</p>
+      <button type="button" class="us-button" data-size="sm" id="tags-results-clear">
+        Clear search
+      </button>
     </div>
   </div>
 
@@ -216,32 +231,6 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     display: none;
   }
 
-  .tags-row__tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.35em 0.75em;
-    border: 1px solid var(--border);
-    border-radius: 9999px;
-    background-color: var(--us-raised);
-    color: var(--foreground);
-    font-family: var(--font-ui);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1;
-    white-space: nowrap;
-    flex-shrink: 0;
-    cursor: pointer;
-    transition:
-      color 150ms ease,
-      background-color 150ms ease;
-  }
-
-  .tags-row__tag.is-active {
-    border-color: var(--primary);
-    background-color: var(--accent);
-    color: var(--primary-hover);
-  }
-
   /* ── Results ── */
   .tags-results {
     padding-top: 0.5rem;
@@ -252,14 +241,6 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     color: var(--muted-foreground);
     font-family: var(--font-ui);
     font-size: 0.8rem;
-  }
-
-  .tags-results__empty {
-    padding-block: 2rem;
-    text-align: center;
-    font-family: var(--font-ui);
-    font-size: 0.85rem;
-    color: var(--muted-foreground);
   }
 </style>
 
@@ -397,7 +378,6 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
     function updateTagButtons() {
       for (const button of tagButtons) {
         const active = selectedTags.has(button.dataset.tag ?? "");
-        button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
       }
     }
@@ -495,6 +475,17 @@ const searchBase = urlFromBase(import.meta.env.BASE_URL, "tags");
       input!.focus();
     });
     syncClear();
+
+    // No match can come from the words, the tags or both, so this clears both.
+    document.getElementById("tags-results-clear")?.addEventListener("click", () => {
+      input!.value = "";
+      selectedTags.clear();
+      syncClear();
+      syncTagUrl();
+      updateTagButtons();
+      renderResults();
+      input!.focus();
+    });
 
     input.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;

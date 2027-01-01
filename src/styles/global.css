@@ -335,6 +335,20 @@
     }
   }
 
+  /* Icon.astro */
+  .icon {
+    display: inline-block;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .icon > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
   .article-rule {
     background: linear-gradient(to right, var(--border) 0%, var(--border) 61.8%, transparent 100%);
   }
@@ -596,15 +610,28 @@
   }
 
   .prose .code-block:hover .code-block__copy,
-  .prose .code-block__copy:focus-visible {
+  .prose .code-block__copy:is(:focus-visible, [data-copied]) {
     opacity: 1;
     pointer-events: auto;
   }
 
   .prose .code-block__icon {
     grid-area: 1 / 1;
-    display: flex;
+    width: 1rem;
+    height: 1rem;
     pointer-events: none;
+  }
+
+  .prose .code-block__icon--done,
+  .prose [data-copied] > .code-block__icon {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  .prose [data-copied] > .code-block__icon--done {
+    color: var(--primary);
+    opacity: 1;
+    scale: 1;
   }
 
   @media (hover: none) {
@@ -625,6 +652,11 @@
     margin-inline: auto;
     outline: 1px solid light-dark(oklch(0 0 0 / 0.1), oklch(1 0 0 / 0.1));
     outline-offset: -1px;
+  }
+
+  /* image-lightbox.svelte puts each picture in a button, which takes over its margins. */
+  .prose .us-enlarge > img {
+    margin-block: 0;
   }
 
   .prose details {
@@ -886,7 +918,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   a,
-  button,
+  button:where(:not(.us-lightbox__image)),
   input,
   select,
   textarea,
@@ -897,8 +929,9 @@
     transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }
 
-  .prose .code-block__copy {
-    transition-property: opacity, color;
+  .prose .code-block__copy,
+  .prose .code-block__icon {
+    transition-property: opacity, color, scale;
     transition-duration: 150ms;
     transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
   }

@@ -51,8 +51,8 @@
   },
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.10.12",
-    "@iconify-json/lucide": "^1.2.149",
-    "@iconify-json/material-symbols": "^1.2.97",
+    "@iconify-json/keyline-icons": "^1.2.34",
+    "@iconify-json/simple-icons": "^1.2.108",
     "@internationalized/date": "^3.12.4",
     "@tailwindcss/typography": "^0.5.15",
     "@types/node": "^24.19.2",

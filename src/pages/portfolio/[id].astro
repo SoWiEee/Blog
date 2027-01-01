@@ -4,7 +4,8 @@ import PageHeading from "@/components/PageHeading.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { fullTitle, linkIcons, workImage, works, type Work } from "@/lib/portfolio";
 import { urlFromBase } from "@/lib/server-utils";
-import lucide from "@iconify-json/lucide/icons.json";
+import Icon from "@/components/Icon.astro";
+import { arrowLeft, quote } from "@/lib/icons";
 
 export function getStaticPaths() {
   return works.map((work, index) => ({
@@ -27,7 +28,7 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
 
 <BaseLayout pageTitle={`${title} · Portfolio`} description={work.points[0]} lang="zh-Hant">
   <a class="work-back" href={`${urlFromBase(base, "portfolio")}#works`}>
-    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={lucide.icons["arrow-left"].body} />
+    <Icon svg={arrowLeft} />
     所有作品
   </a>
 
@@ -63,12 +64,9 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     </ul>
 
     <blockquote class="work-reflection">
-      <svg
-        class="work-quote-mark"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        set:html={lucide.icons.quote.body}
-      />
+      <span class="work-quote-mark">
+        <Icon svg={quote} />
+      </span>
       <p>{work.learning}</p>
     </blockquote>
 
@@ -81,12 +79,7 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
             target="_blank"
             rel="noopener noreferrer"
           >
-            <svg
-              class="work-link-icon"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              set:html={linkIcons[link.kind]}
-            />
+            <Icon svg={linkIcons[link.kind]} />
             {link.label}
             <span class="sr-only">（{title}，另開新分頁）</span>
           </a>
@@ -120,11 +113,6 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     color: var(--muted-foreground);
     font-size: var(--text-meta);
     text-decoration: none;
-  }
-
-  .work-back svg {
-    inline-size: 1rem;
-    block-size: 1rem;
   }
 
   .work {
@@ -227,12 +215,6 @@ const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .work-link-icon {
-    flex: none;
-    inline-size: 1rem;
-    block-size: 1rem;
   }
 
   .work-link {
