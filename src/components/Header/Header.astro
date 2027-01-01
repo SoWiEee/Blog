@@ -6,8 +6,8 @@ import { getPostSummaries } from "@/lib/posts";
 import { urlFromBase } from "@/lib/server-utils";
 
 interface NavigationItem {
-  name: "home" | "about" | "portfolio" | "blog" | "archive" | "tags";
-  label: "Home" | "About" | "Portfolio" | "Blog" | "Archive" | "Search";
+  name: "home" | "portfolio" | "articles" | "archive" | "tags";
+  label: "Home" | "Portfolio" | "Articles" | "Archive" | "Search";
   url: string;
 }
 
@@ -15,9 +15,8 @@ const posts = getPostSummaries();
 const base = import.meta.env.BASE_URL;
 const navigation: NavigationItem[] = [
   { name: "home", label: "Home", url: urlFromBase(base, "/") },
-  { name: "about", label: "About", url: urlFromBase(base, "about") },
   { name: "portfolio", label: "Portfolio", url: urlFromBase(base, "portfolio") },
-  { name: "blog", label: "Blog", url: urlFromBase(base, "blog") },
+  { name: "articles", label: "Articles", url: urlFromBase(base, "articles") },
   { name: "archive", label: "Archive", url: urlFromBase(base, "archive") },
   { name: "tags", label: "Search", url: urlFromBase(base, "tags") },
 ];
@@ -27,10 +26,10 @@ const currentPath = normalize(Astro.url.pathname);
 function isCurrent(item: NavigationItem) {
   const destination = normalize(item.url);
 
-  if (item.name === "home" || item.name === "about") {
+  if (item.name === "home") {
     return currentPath === destination;
   }
-  if (item.name === "blog" && /\/posts(?:\/|$)/.test(currentPath)) return true;
+  if (item.name === "articles" && /\/posts(?:\/|$)/.test(currentPath)) return true;
 
   return currentPath === destination || currentPath.startsWith(`${destination}/`);
 }

@@ -325,6 +325,16 @@
     max-width: min(64rem, max(52rem, 62vw));
   }
 
+  .site-shell--wide {
+    max-width: min(80rem, 94vw);
+  }
+
+  @media (max-width: 63.999rem) {
+    .site-shell--wide {
+      max-width: none;
+    }
+  }
+
   .article-rule {
     background: linear-gradient(to right, var(--border) 0%, var(--border) 61.8%, transparent 100%);
   }

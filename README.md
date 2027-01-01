@@ -35,7 +35,7 @@ For a handwritten personal aside inside a post, wrap Markdown in a reflection bl
 <aside class="reflection">這次最大的收穫是……</aside>
 ```
 
-Top-level Markdown posts appear in the blog index, search, tags, and RSS. Add article images to `public/` and edit `public/selfie.md` for the About page.
+Top-level Markdown posts appear in the blog index, search, tags, and RSS. Add article images to `public/` and edit `public/selfie.md` for the introduction at the top of the Portfolio page.
 
 ## Build and preview
 

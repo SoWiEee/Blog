@@ -12,8 +12,8 @@
   import { cn } from "$lib/utils.js";
 
   interface PageLink {
-    name: "home" | "about" | "portfolio" | "blog" | "archive" | "tags";
-    label: "Home" | "About" | "Portfolio" | "Blog" | "Archive" | "Search";
+    name: "home" | "portfolio" | "articles" | "archive" | "tags";
+    label: "Home" | "Portfolio" | "Articles" | "Archive" | "Search";
     url: string;
     current: boolean;
   }

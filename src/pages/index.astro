@@ -11,9 +11,8 @@ import "@/styles/self-esteem-home.css";
 const url = (path: string) => urlFromBase(import.meta.env.BASE_URL, path);
 const navigation = [
   { label: "Home", href: url("/") },
-  { label: "About", href: url("about") },
   { label: "Portfolio", href: url("portfolio") },
-  { label: "Blog", href: url("blog") },
+  { label: "Articles", href: url("articles") },
   { label: "Archive", href: url("archive") },
   { label: "Search", href: url("tags") },
 ];
@@ -41,7 +40,7 @@ const featured = remaining.slice(0, 5);
         </div>
         <div class="menu-utilities">
           <div class="mention">
-            <a href={url("about")} class="blog-menu mention-link">
+            <a href={url("portfolio")} class="blog-menu mention-link">
               @{profile.author}
             </a>
             <ThemeToggle client:load />
@@ -105,7 +104,7 @@ const featured = remaining.slice(0, 5);
             <h2 id="featured-heading" class="blog-right-title">
               Recent
             </h2>
-            <a href={url("blog")} class="blog-menu rounded">
+            <a href={url("articles")} class="blog-menu rounded">
               All articles
             </a>
           </div>

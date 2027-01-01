@@ -8,7 +8,7 @@ import type { PostSummary } from "@/lib/types";
 import { yearSectionId } from "@/lib/utils";
 
 const posts = getPostSummaries({ includeExcerpt: true });
-const pageTitle = "Blog";
+const pageTitle = "Articles";
 
 function postYear(pubDate: string) {
   return /^(\d{4})/.exec(pubDate.trim())?.[1] ?? "Undated";
@@ -40,7 +40,7 @@ for (const { year, posts: yearPosts } of yearGroups) {
 ---
 
 <BaseLayout pageTitle={pageTitle}>
-  <PageHeading title="Blog" />
+  <PageHeading title={pageTitle} />
   <div id="blog-archive" class="relative">
     <BlogYears {years} client:load />
 

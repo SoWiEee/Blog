@@ -9,6 +9,8 @@ interface Props {
   lang?: string;
   mainClass?: string;
   showFooter?: boolean;
+  /** An overview that sets several columns side by side, not a page of reading. */
+  wide?: boolean;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   lang = "en",
   mainClass = "py-8 sm:py-10",
   showFooter = true,
+  wide = false,
 } = Astro.props;
 ---
 
@@ -26,7 +29,12 @@ const {
     <a class="skip-link" href="#content">
       skip to content
     </a>
-    <div class="site-shell mx-auto flex min-h-dvh w-full flex-col px-5 sm:px-6">
+    <div
+      class:list={[
+        "site-shell mx-auto flex min-h-dvh w-full flex-col px-5 sm:px-6",
+        { "site-shell--wide": wide },
+      ]}
+    >
       <Header />
       <main id="content" class={`w-full min-w-0 flex-1 ${mainClass}`} tabindex="-1">
         <slot />

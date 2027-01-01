@@ -1,29 +1,175 @@
 ---
 import { Image } from "astro:assets";
-import PageHeading from "@/components/PageHeading.astro";
+import TitleText from "@/components/TitleText.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { fullTitle, workImage, works } from "@/lib/portfolio";
+import { awards, certificates, experiences } from "@/lib/experience";
+import { fullTitle, linkIcons, workImage, works } from "@/lib/portfolio";
+import { getPostSummaries } from "@/lib/posts";
 import { urlFromBase } from "@/lib/server-utils";
+import { compiledContent, frontmatter as profile } from "#/selfie.md";
+import lucide from "@iconify-json/lucide/icons.json";
 
 const base = import.meta.env.BASE_URL;
+const avatarUrl = urlFromBase(base, "images/profile.jpg");
+const postUrl = (id: string) => urlFromBase(base, `posts/${id}`);
+const workUrl = (id: string) => urlFromBase(base, `portfolio/${id}`);
+// This page titles the introduction itself, so selfie.md's own "# About Me" is left out.
+const introduction = (await compiledContent()).replace(/<h1\b[^>]*>.*?<\/h1>/s, "");
+const [featured, ...otherWorks] = works;
+const recentPosts = getPostSummaries().slice(0, 4);
+const sections = [
+  { id: "about", label: "關於我" },
+  { id: "experience", label: "經歷" },
+  { id: "awards", label: "獲獎" },
+  { id: "works", label: "作品" },
+  { id: "articles", label: "文章" },
+  { id: "contact", label: "聯絡" },
+];
+const contacts = [
+  { label: "GitHub", href: profile.github, icon: linkIcons.github },
+  { label: "Discord", href: profile.discord, icon: lucide.icons["message-circle"].body },
+];
 ---
 
 <BaseLayout
   pageTitle="Portfolio"
   description="從資安實作出發，走向系統建造與可量測的 GPU AI Infrastructure 研究。"
   lang="zh-Hant"
+  wide
 >
-  <PageHeading title="Portfolio">
-    從資安實作出發，走向系統建造與可量測的 GPU AI Infrastructure 研究。
-  </PageHeading>
+  <header class="hero">
+    <h1 lang="en">
+      <span class="sr-only">{profile.author}</span>
+      <span class="name-stage" aria-hidden="true">
+        <span class="name-letters" data-name-stage data-name-seat="2">
+          {[...profile.author].map((letter) => (
+            <span class="name-letter" data-name-letter set:text={letter} />
+          ))}
+          <span class="name-baseline" data-name-baseline />
+          <img
+            class="name-cat"
+            src={avatarUrl}
+            alt=""
+            width="160"
+            height="160"
+            decoding="async"
+            draggable="false"
+            data-name-cat
+          />
+        </span>
+      </span>
+    </h1>
+    <div class="hero-text">
+      <p class="hero-tagline">
+        從資安實作出發，走向系統建造與可量測的 GPU AI Infrastructure 研究。
+      </p>
+      <p class="hero-bio" lang="en">
+        {profile.bio}
+      </p>
+      <nav class="hero-nav" aria-label="本頁內容">
+        <ul role="list">
+          {sections.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
 
   <div class="portfolio-page">
-    <section class="portfolio-work" aria-labelledby="portfolio-work-title">
-      <h2 id="portfolio-work-title">作品與研究</h2>
+    <div class="columns person">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">關於我</h2>
+        <div class="prose about-content" set:html={introduction} />
+      </section>
+
+      <section id="experience" class="record" aria-labelledby="experience-title">
+        <h2 id="experience-title">經歷</h2>
+        <ol class="timeline" role="list">
+          {experiences.map((item) => (
+            <li>
+              <time datetime={item.date}>{item.when}</time>
+              <div>
+                <h3>{item.post ? <a href={postUrl(item.post)}>{item.title}</a> : item.title}</h3>
+                <p>{item.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="awards" class="record" aria-labelledby="awards-title">
+        <h2 id="awards-title">獲獎與證照</h2>
+        <ul class="awards" role="list">
+          {awards.map((item) => (
+            <li>
+              <h3>{item.result}</h3>
+              <p>
+                {item.post ? <a href={postUrl(item.post)}>{item.title}</a> : item.title}
+                <time datetime={item.date}>{item.when}</time>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <ul class="certificates" role="list" aria-label="證照">
+          {certificates.map(({ name, href }) => (
+            <li>
+              <a class="us-button" data-size="sm" href={href}>
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+
+    <section id="works" aria-labelledby="works-title">
+      <h2 id="works-title">作品與研究</h2>
       <ul class="work-grid" role="list">
-        {works.map((work) => (
+        {featured && (
+          <li class="work-featured">
+            <article class="featured us-surface">
+              <span class="work-preview">
+                <Image
+                  src={workImage(featured.id)}
+                  alt=""
+                  width={960}
+                  sizes="(min-width: 40rem) 32rem, 100vw"
+                />
+              </span>
+              <div class="featured-text">
+                <p class="work-tile-type" lang="en">
+                  {featured.type}
+                </p>
+                <h3>
+                  <a href={workUrl(featured.id)}>
+                    <TitleText title={fullTitle(featured)} />
+                  </a>
+                </h3>
+                <p>{featured.points.at(-1)}</p>
+                <ul class="featured-links" role="list">
+                  {featured.links.map((link) => (
+                    <li>
+                      <a class="us-button" href={link.href}>
+                        <svg
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                          set:html={linkIcons[link.kind]}
+                        />
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </li>
+        )}
+        {otherWorks.map((work) => (
           <li>
-            <a class="work-tile us-surface" href={urlFromBase(base, `portfolio/${work.id}`)}>
+            <a class="work-tile us-surface" href={workUrl(work.id)}>
               <span class="work-preview">
                 <Image
                   src={workImage(work.id)}
@@ -40,81 +186,307 @@ const base = import.meta.env.BASE_URL;
           </li>
         ))}
       </ul>
-    </section>
-
-    <section class="portfolio-overview" aria-labelledby="portfolio-overview-title">
-      <h2 id="portfolio-overview-title">關於這些作品</h2>
       <p class="portfolio-lead">
         我喜歡把抽象問題做成可以操作、可以檢驗的系統。資安解題教我從線索重建過程；入侵偵測與多人遊戲讓我碰到模組整合的真實摩擦；GPU
         排程研究則逼我回答：改進在實機上是否仍然成立？
       </p>
-      <p class="portfolio-note">
-        上面的作品各自從一個我想釐清的問題出發，留下關鍵實作、可觀察的結果，以及下一次會帶著走的方法。
-      </p>
     </section>
+
+    <div class="columns closing">
+      <section id="articles" aria-labelledby="articles-title">
+        <div class="section-heading">
+          <h2 id="articles-title">最近的文章</h2>
+          <a href={urlFromBase(base, "articles")}>所有文章</a>
+        </div>
+        <ul class="recent" role="list">
+          {recentPosts.map((post) => (
+            <li>
+              <a href={post.url}>{post.title}</a>
+              <time datetime={post.pubDate} lang="en">
+                {post.formattedDate}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="contact" class="contact us-surface" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">聯絡</h2>
+          <p>我活在 Discord，想聊作品或研究都可以從那裡找我。</p>
+        </div>
+        <ul role="list">
+          {contacts.map(({ label, href, icon }) => (
+            <li>
+              <a class="us-button" href={href} lang="en">
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon} />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </div>
 </BaseLayout>
 
+<script src="@/scripts/name-stage.ts"></script>
+
 <style>
-  .portfolio-page {
-    --portfolio-rule: color-mix(in oklab, var(--primary) 30%, var(--border));
-
-    display: grid;
-    gap: 3rem;
-    padding-block-end: 3rem;
-  }
-
-  .portfolio-overview h2,
-  .portfolio-work h2 {
-    margin: 0 0 1rem;
-    color: var(--foreground);
-    font-family: var(--font-editorial);
-    font-size: var(--text-section);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
-
-  /* The work leads; the overview follows it as the reasoning behind the set. */
-  .portfolio-overview {
-    padding-block-start: 2rem;
-    border-block-start: 3px double var(--portfolio-rule);
-  }
-
-  .portfolio-lead {
-    max-inline-size: 64ch;
-    margin: 0;
-    font-family: var(--font-iansui);
-    font-size: 1.2rem;
-    line-height: 1.9;
-  }
-
-  .portfolio-note {
-    max-inline-size: 64ch;
-    margin: 1rem 0 0;
-    color: var(--muted-foreground);
-    line-height: 1.8;
-  }
-
-  /* A contact sheet: picture, title and field, the write-up a click away. */
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-    gap: 1rem;
+  /* Type here is five sizes: the name, 1.75rem, 1.125rem, --text-ui and --text-meta. Spacing is in steps of 4px. */
+  ul,
+  ol {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* The page opens on the person: the portrait sits on the name (name-stage.ts lets it hop). */
+  .hero {
+    display: grid;
+    gap: 1.5rem 3rem;
+    padding-block-end: 3rem;
+  }
+
+  .hero h1 {
+    min-inline-size: 0;
+    margin: 0;
+    container-type: inline-size;
+  }
+
+  .name-stage {
+    display: block;
+    padding-block-start: calc(100cqi / 3.9 * 0.36);
+    font-family: var(--font-editorial);
+    font-size: calc(100cqi / 3.9);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .name-letters {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .name-letter {
+    display: inline-block;
+    margin-inline-end: -0.035em;
+  }
+
+  /* The letter it starts on, already pressed (REST in name-stage.ts). */
+  .name-letter:nth-child(3) {
+    transform: translateY(0.05em);
+  }
+
+  .name-baseline {
+    display: inline-block;
+  }
+
+  .name-cat {
+    position: absolute;
+    inset-block-end: 0.785em;
+    inset-inline-start: 1.28em;
+    inline-size: 0.5em;
+    max-inline-size: none;
+    block-size: 0.5em;
+    border-radius: 0.11em;
+    object-fit: cover;
+    transform-origin: 50% 100%;
+  }
+
+  .hero-text {
+    align-self: end;
+  }
+
+  .hero-tagline {
+    margin: 0;
+    font-family: var(--font-iansui);
+    font-size: 1.125rem;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .hero-bio {
+    margin: 0.5rem 0 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-ui);
+    text-wrap: pretty;
+  }
+
+  .hero-nav {
+    margin-block-start: 0.75rem;
+  }
+
+  .hero-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+
+  .hero-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--primary);
+    font-size: var(--text-ui);
+    font-weight: 500;
+  }
+
+  .portfolio-page {
+    display: grid;
+    gap: 4rem;
+    padding-block-end: 4rem;
+  }
+
+  .columns {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .portfolio-page section {
+    min-inline-size: 0;
+    scroll-margin-block-start: 5rem;
+  }
+
+  .portfolio-page h2 {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-editorial);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .portfolio-page h3 {
+    margin: 0;
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  /* selfie.md, the author's introduction. */
+  .about-content {
+    font-size: var(--text-ui);
+    line-height: 1.7;
+  }
+
+  .about-content :global(.about-highlight) {
+    margin: 0 0 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background-color: var(--us-raised);
+    box-shadow: var(--us-inset), var(--us-shadow-sm);
+  }
+
+  .about-content :global(.about-highlight__label) {
+    margin: 0 0 0.25rem;
+    color: var(--primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+
+  /* The author's own line: handwriting. */
+  .about-content :global(.about-highlight__text) {
+    margin: 0;
+    font-family: var(--font-iansui);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .record p {
+    margin: 0.25rem 0 0;
+    color: var(--muted-foreground);
+    font-size: var(--text-ui);
+    line-height: 1.65;
+  }
+
+  .record time,
+  .recent time {
+    color: var(--muted-foreground);
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .record a:not(.us-button) {
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 0.3em;
+  }
+
+  .timeline,
+  .awards {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .awards h3 {
+    font-family: var(--font-editorial);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .awards time {
+    margin-inline-start: 0.5rem;
+  }
+
+  .certificates,
+  .featured-links,
+  .contact ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .certificates {
+    margin-block-start: 1.5rem;
+  }
+
+  .portfolio-page .us-button {
+    block-size: auto;
+    min-block-size: var(--us-size);
+    padding-block: 0.25rem;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .portfolio-page svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  /* A contact sheet: picture, title and field, the write-up a click away. The first work leads at four
+     times the size, and with six others the five columns come out even. */
+  .work-grid {
+    display: grid;
+    gap: 0.75rem;
+  }
+
   .work-grid > li {
     display: grid;
+    min-inline-size: 0;
+  }
+
+  .work-tile,
+  .featured {
+    display: grid;
+    padding: 0.5rem;
+    border-radius: 20px;
   }
 
   .work-tile {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 0.35rem;
-    padding: 0.5rem 0.5rem 0.85rem;
-    border-radius: 20px;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 0.5rem;
     color: var(--foreground);
     text-decoration: none;
     cursor: pointer;
@@ -128,31 +500,83 @@ const base = import.meta.env.BASE_URL;
   .work-preview {
     display: block;
     overflow: hidden;
-    margin-block-end: 0.4rem;
     aspect-ratio: 16 / 11;
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--background);
+  }
+
+  .work-tile .work-preview {
+    grid-row: 1 / -1;
+    align-self: center;
   }
 
   .work-preview img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
-    transition: transform 400ms cubic-bezier(0.2, 0, 0, 1);
+    object-fit: contain;
   }
 
   .work-tile-title {
-    padding-inline: 0.35rem;
+    grid-row: 2;
+    padding-inline: 0.25rem;
     font-family: var(--font-iansui);
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     line-height: 1.45;
     overflow-wrap: anywhere;
   }
 
   .work-tile-type {
-    padding-inline: 0.35rem;
+    padding-inline: 0.25rem;
     color: var(--muted-foreground);
     font-size: var(--text-meta);
+  }
+
+  .work-tile .work-tile-type {
+    grid-row: 3;
+  }
+
+  .featured {
+    position: relative;
+    grid-template-rows: 1fr auto;
+  }
+
+  .featured-text {
+    padding: 0.75rem 0.5rem 0.5rem;
+  }
+
+  .featured-text .work-tile-type {
+    margin: 0;
+    padding: 0;
+  }
+
+  .featured h3 {
+    margin-block: 0.25rem 0.5rem;
+    font-family: var(--font-iansui);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  /* The title's link covers the card; the buttons sit above it. */
+  .featured h3 a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    content: "";
+  }
+
+  .featured-text > p:not(.work-tile-type) {
+    margin: 0;
+    font-size: var(--text-ui);
+    line-height: 1.7;
+  }
+
+  .featured-links {
+    position: relative;
+    inline-size: fit-content;
+    margin-block-start: 1rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -160,22 +584,155 @@ const base = import.meta.env.BASE_URL;
       color: var(--foreground);
     }
 
-    .work-tile:hover .work-preview img {
-      transform: scale(1.04);
-    }
-
     .work-tile:hover .work-tile-title {
       color: var(--primary);
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .work-preview img {
-      transition: none;
+  .portfolio-lead {
+    margin: 1.5rem 0 0;
+    font-family: var(--font-iansui);
+    font-size: 1.125rem;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+  }
+
+  .section-heading a {
+    color: var(--primary);
+    font-size: var(--text-ui);
+  }
+
+  .recent li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--border);
+  }
+
+  .recent a {
+    flex: 1 1 16rem;
+    min-inline-size: 0;
+    font-size: var(--text-ui);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .contact {
+    align-self: start;
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .portfolio-page .contact h2 {
+    margin: 0;
+  }
+
+  .contact p {
+    margin: 0.5rem 0 1rem;
+    font-size: var(--text-ui);
+  }
+
+  @media (min-width: 30rem) {
+    .timeline > li {
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: 1rem;
+      align-items: baseline;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .work-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .work-tile:hover .work-preview img {
-      transform: none;
+    .work-featured {
+      grid-column: 1 / -1;
+    }
+
+    .featured {
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      column-gap: 1rem;
+      align-items: center;
+    }
+
+    .work-tile {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr auto;
+      row-gap: 0.25rem;
+      padding-block-end: 0.75rem;
+    }
+
+    .work-tile .work-preview {
+      grid-row: 1;
+      margin-block-end: 0.25rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+
+    .person {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .closing {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 71.999rem) {
+    #awards {
+      grid-column: 1 / -1;
+    }
+
+    .awards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .person {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.25fr) minmax(0, 0.8fr);
+    }
+
+    .person .timeline > li {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+    }
+
+    .work-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .work-featured {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .featured {
+      grid-template-rows: 1fr auto;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .featured .work-preview {
+      aspect-ratio: auto;
+      min-block-size: 0;
     }
   }
 </style>

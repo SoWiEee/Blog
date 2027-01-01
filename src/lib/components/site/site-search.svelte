@@ -15,7 +15,7 @@
   import type { PostSummary } from "$lib/types";
 
   interface PageLink {
-    name: "home" | "about" | "portfolio" | "blog" | "archive" | "tags";
+    name: "home" | "portfolio" | "articles" | "archive" | "tags";
     url: string;
   }
 
@@ -26,17 +26,15 @@
 
   const pageLabels = {
     home: "Home",
-    about: "About",
     portfolio: "Portfolio",
-    blog: "Blog",
+    articles: "Articles",
     archive: "Archive",
     tags: "Search",
   };
   const pageDescriptions = {
     home: "Featured and recent posts",
-    about: "About this blog",
-    portfolio: "Projects and research",
-    blog: "All posts",
+    portfolio: "About me, projects and research",
+    articles: "All blog posts",
     archive: "Posts by year",
     tags: "Search posts and filter by tag",
   };
